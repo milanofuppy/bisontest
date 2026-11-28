@@ -242,6 +242,18 @@ button{font-family:var(--font);color:var(--ink)}
 #zpop[hidden]{display:none}
 #zpop .card{padding-top:4px}
 @media(prefers-reduced-motion:reduce){.tzh .sp{animation:none}}
+
+#over .card{padding-top:10px}
+#over .face{height:84px;margin:0 auto 0}
+#over h2{font-size:22px;margin-bottom:6px}
+#over .stats{padding:6px 12px;gap:2px 10px;margin-bottom:8px}
+#over .tzm{margin-bottom:6px;padding:5px 10px 6px}
+#over .tzl{margin-left:0;gap:0 8px;font-size:10px}
+#over .tzb{margin:18px -18px 10px;padding:22px 14px 8px}
+#over .tzb p{min-height:3.4em}
+.btns.three{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.12fr);gap:6px}
+.btns.three .btn{padding:8px 2px;min-height:44px;font-size:14px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.btns.three .btn:first-child{padding:8px 9px}
 </style>
 </head>
 <body>
@@ -302,7 +314,7 @@ button{font-family:var(--font);color:var(--ink)}
 <div class="layer dim" id="cont" hidden><div class="card"><img class="face" id="contface" alt=""><h2>つづきがあるよ</h2><p id="continfo"></p><div class="btns"><button class="btn" id="cgo">つづきから</button><button class="btn sub" id="cnew">はじめから</button><button class="btn sub" id="ctop">タイトルへ</button></div></div></div>
 <div class="layer dim" id="pmenu" hidden><div class="card"><h2>一時停止</h2><div class="btns"><button class="btn" id="resume">つづける</button><button class="btn sub" id="snap">この画面を写真に保存</button><button class="btn sub" id="restart">さいしょから</button><button class="btn sub" id="totitle">タイトルへ</button></div><div class="tzb" id="ptips"></div></div></div>
 
-<div class="layer dim" id="over" hidden><div class="card lose"><img class="face" id="oface" alt=""><h2>家がこわされた…</h2><div class="stats" id="ostats"></div><div class="tzm" id="omoney"></div><div class="tzb" id="otips"></div><div class="btns two"><button class="btn" id="osnap">村の様子を写真に保存</button><button class="btn sub" id="retry">もう一回</button><button class="btn sub" id="otitle">タイトルへ</button></div></div></div>
+<div class="layer dim" id="over" hidden><div class="card lose"><img class="face" id="oface" alt=""><h2>家がこわされた…</h2><div class="stats" id="ostats"></div><div class="tzm" id="omoney"></div><div class="tzb" id="otips"></div><div class="btns three"><button class="btn" id="osnap" aria-label="村の様子を写真に保存">📷 保存</button><button class="btn sub" id="retry">もう一回</button><button class="btn sub" id="otitle">タイトルへ</button></div></div></div>
 
 <div class="layer dim" id="clear" hidden><div class="card win"><img class="face" id="cface" alt=""><h2>村を守りきった!</h2><div class="stars" id="stars"></div><div class="tzh" id="chero"></div><div class="stats" id="stats"></div><div class="tzm" id="cmoney"></div><div class="btns two"><button class="btn" id="reward">ごほうびを見る</button><button class="btn sub" id="again">もう一回あそぶ</button><button class="btn sub" id="ctitle">タイトルへ</button></div></div></div>
 
@@ -1149,6 +1161,10 @@ $('rtips').onclick=openTipz;$('zback').onclick=()=>{openRecs()};
 $('ztabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.click();tzF=b.dataset.f;tzDraw()};
 $('zgrid').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;S.click();const i=+b.dataset.z;$('ztip').innerHTML=tipHTML(i);$('zpop').hidden=false;const k=TZ.n.indexOf(i);if(k>=0){TZ.n.splice(k,1);tzSave();b.classList.remove('nw')}};
 $('zclose').onclick=()=>{S.click();$('zpop').hidden=true};$('zpop').onclick=e=>{if(e.target.id=='zpop')$('zpop').hidden=true};
+
+function fitCard(id){const L=$(id);if(!L||L.hidden)return;const c=L.querySelector('.card');if(!c)return;c.style.zoom='';const cs=getComputedStyle(L),av=L.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-8,h=c.offsetHeight+6;if(h>av&&av>0)c.style.zoom=Math.max(.6,av/h).toFixed(3)}
+{const _sh=show;show=function(id){_sh(id);if(id=='over'||id=='clear'||id=='pmenu'){fitCard(id);requestAnimationFrame(()=>fitCard(id));setTimeout(()=>fitCard(id),400)}}}
+addEventListener('resize',()=>{for(const id of['over','clear','pmenu'])fitCard(id)});
 function gameOver(){recFlush();clearSave();lastShot=snapGame();$('ostats').innerHTML=stats([['たどりついたWAVE',G.wave.n],['プレイ時間',fmt(G.t)],['たおしたバイソン',G.kills+'頭'],['たおれた回数',G.faints+'回'+(G.ex.l>=1?' <small>(落とした ¥'+Math.round(G.ex.l).toLocaleString()+')</small>':'')]]);
  $('omoney').innerHTML=moneyHTML(1);$('otips').innerHTML=tipHTML(pickTip());
  show('over')}
@@ -1335,10 +1351,10 @@ function startBattle(){S.taikoGo();begin()}
 $('pgo').onclick=()=>{if(G.state=='plan')startBattle()};
 function begin(){recFlush();$('recs').hidden=true;planT=-1;$('pcd').textContent='';S.click();$('saver').hidden=true;$('gallery').hidden=true;$('snd').classList.remove('hint');init();shownMoney=0;paused=false;mus.mood='calm';mus.step=0;show(null);clearSave();recStart();toast('WAVEは全部で'+LASTW+'回!草を刈って備えよう',3.4)}
 function toTitle(){recFlush();planT=-1;$('pcd').textContent='';if(G&&G.state=='play')saveGame();S.click();$('saver').hidden=true;$('gallery').hidden=true;init();G.state='title';paused=false;$('toast').classList.remove('on');show('title')}
-const PROTO=false;
+const PROTO=true;
 function openStages(){S.click();REC=recGet();const ok=REC.clears>0;$('stg2').classList.toggle('locked',!ok&&!PROTO);$('slock').hidden=false;
- $('stg2t').innerHTML=ok?'雪をかいて、冬のバイソンと女王に立ち向かう':(PROTO?'雪をかいて冬の村を守る<span class="proto">試作中</span>':'ステージ1をクリアすると遊べる');
- $('snote').textContent=ok||!PROTO?'':'※本番ではステージ1をクリアすると解放されます(今は試作なので遊べます)';show('stages')}
+ $('stg2t').innerHTML=ok?'雪をかいて、冬のバイソンと女王に立ち向かう':(PROTO?'雪をかいて冬の村を守る<span class="proto">テスト版</span>':'ステージ1をクリアすると遊べる');
+ $('snote').textContent=ok||!PROTO?'':'※公開版ではステージ1をクリアすると解放されます(このテスト版では遊べます)';show('stages')}
 $('sim1').style.backgroundImage='url('+IMGSRC.bg_title+')';$('sim2').style.backgroundImage='url('+IMGSRC.bg_winter+')';$('sim2').style.backgroundPosition='70% 88%';
 $('shome').onclick=toTitle;
 $('stg2').onclick=()=>{if(!(REC.clears>0||PROTO)){S.pop();toast('ステージ1をクリアすると遊べるよ',2.4);return}S.click();goPage('winter.html')};
