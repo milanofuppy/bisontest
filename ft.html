@@ -917,8 +917,9 @@ function bossEnter(b,f){if(!f||!G.fence.includes(f)){let bd=1e9;for(const o of G
  if(!best)return false;if(!f.broken){f.snow=0;hitFence(f,99999)}
  burst(b.x,b.y-60,16,['#FFFFFF','#E8D6FF'],220,.6);b.x=best[0];b.y=best[1];b.out=false;b.busy=false;b.st='walk';b.stT=0;b.cd=Math.max(b.cd,1);b.oD=0;b.outT=0;b.usT=0;b.usN=0;b.usx=null;
  burst(b.x,b.y-60,20,['#FFFFFF','#FFE36A'],240,.7);G.shake=.6;S.boom&&S.boom();pop(f.cx,f.cy-60,'ドガァン!',{c:'#FF7A5C',s:28,big:1});return true}
-function bossForce(b,dt){if(!b.out){b.oD=0;b.outT=0;b.lh=b.hp;return}b.outT=(b.outT||0)+dt;b.oD=(b.oD||0)+Math.max(0,(b.lh==null?b.hp:b.lh)-b.hp);b.lh=b.hp;
- if(b.oD>=b.max*.2||b.outT>=18){if(!bossEnter(b,b.fs)){b.oD=0;b.outT=12}}}
+function rvWarpIn(b){let sp=rvSpots();if(!sp.length)sp=rvSpots(0).slice(0,1);if(!sp.length)return false;const[x,y]=sp[Math.random()*sp.length|0];burst(b.x,b.y-60,24,['#FFFFFF','#DDE6EE'],240,.7);b.x=x;b.y=y;b.out=false;b.rvOut=0;b.st='walk';b.stT=0;b.kx=b.ky=0;b.oD=0;b.outT=0;burst(x,y-60,30,['#FFFFFF','#DDE6EE'],260,.8);G.shake=Math.max(G.shake,.2);pop(x,y-b.h-20,'ズドン!',{c:'#FFE36A',s:26,big:1});S.boom&&S.boom();return true}
+function bossForce(b,dt){if(!b.out){b.oD=0;b.outT=0;b.lh=b.hp;b.rvOut=0;return}b.outT=(b.outT||0)+dt;b.oD=(b.oD||0)+Math.max(0,(b.lh==null?b.hp:b.lh)-b.hp);b.lh=b.hp;
+ if(b.oD>=b.max*.05){if(!rvWarpIn(b)&&!bossEnter(b,b.fs)){b.oD=0;b.outT=12}}else if(b.outT>=(b.rvOut?3:18)){if(!bossEnter(b,b.fs)){b.oD=0;b.outT=12}}}
 function bossUnstick(b,dt){if(['aim','dash','rest','stomp','faim','fire','raim','ring'].includes(b.st)){b.usT=0;b.usx=b.x;b.usy=b.y;return}
  if(b.usx==null||hyp(b.x-b.usx,b.y-b.usy)>40){b.usx=b.x;b.usy=b.y;b.usT=0;return}b.usT+=dt;if(b.usT<6)return;
  if(!bossEnter(b,b.fs)){b.usx=b.x;b.usy=b.y;b.usT=3}}
@@ -996,8 +997,8 @@ function hurtPlayer(dm,fx,fy,kb){const p=G.p;if(p.inv>0||p.dead>0)return;p.hp-=d
  if(p.hp<=0){p.dead=G.clinic.built?6:10;p.stack=[];G.faints++;const lost=Math.floor(G.money*.25);G.money-=lost;G.ex.l+=lost;S.faint();pop(p.x,p.y-70,'バタンキュー…',{s:22,d:1.5});toast('やられた!荷物と¥'+lost+'を落とした…'+Math.ceil(p.dead)+'秒動けない',3,1);G.hs=.15}}
 function hitStruct(s,v){if(s.tw){const t=s.tw;t.hp-=v;if(t.hp<=0&&!t.broken){t.broken=true;t.rep=0;G.solids=buildSolids();S.boom();burst(t.x,t.y-50,24,['#7A4C25','#B97C43','#ccc'],180,.8);toast({w:'物見櫓',t:'討伐の塔',d:'おとり雪だるま',b:'雪玉大砲'}[t.kind]+'が壊された!近くに立って修理しよう',2.6,1)}}
  else if(!(G.houseInv>0))G.house.hp-=v}
-function hitFence(f,v){if(f.broken)return;if(f.snow>0){const a=Math.min(f.snow,v);f.snow-=a;v-=a;if(G.wave.active)G.swAbs=(G.swAbs||0)+a;if(Math.random()<.3)G.parts.push({x:f.cx+rnd(-24,24),y:f.cy-14,vx:rnd(-40,40),vy:-rnd(40,120),t:0,d:.5,c:'#FFFFFF',g:420,s:4});if(v<=0){f.sh=.1;return}}f.hp-=v;f.sh=.2;if(Math.random()<v*.08)S.thud();
- if(f.hp<=0){f.broken=true;f.hp=0;f.rep=0;S.crack();G.shake=Math.max(G.shake,.25);const col=[['#9A6B45','#D9A86A'],['#A9A8A0','#D8D6CC'],['#4A4E54','#7A8088']][G.wallLv];burst(f.cx,f.cy-16,22,col,200,.8);pop(f.cx,f.cy-40,'バキィッ!',{c:'#FF9A6A',s:24,d:1.2});
+function hitFence(f,v){if(f.broken)return;if(f.snow>0){const a=Math.min(f.snow,v);f.snow-=a;v-=a;if(G.wave.active)G.swAbs=(G.swAbs||0)+a;if(Math.random()<.3)G.parts.push({x:f.cx+rnd(-24,24),y:f.cy-14,vx:rnd(-40,40),vy:-rnd(40,120),t:0,d:.5,c:'#FFFFFF',g:420,s:4});if(v<=0){f.sh=.1;return}}if(f.easy)v*=25;f.hp-=v;f.sh=.2;if(Math.random()<v*.08)S.thud();
+ if(f.hp<=0){f.broken=true;f.hp=0;f.rep=0;f.easy=0;S.crack();G.shake=Math.max(G.shake,.25);const col=[['#9A6B45','#D9A86A'],['#A9A8A0','#D8D6CC'],['#4A4E54','#7A8088']][G.wallLv];burst(f.cx,f.cy-16,22,col,200,.8);pop(f.cx,f.cy-40,'バキィッ!',{c:'#FF9A6A',s:24,d:1.2});
   if(!G.flags.fence){G.flags.fence=1;toast('柵が壊された!中に入ってくるぞ',2.6,1)}}}
 function playerUpd(dt){const p=G.p;
  let ix=0,iy=0;if(joy){const dx=joy.x-joy.bx,dy=joy.y-joy.by,d=hyp(dx,dy);if(d>6){const m=Math.min(1,d/50);ix=dx/d*m;iy=dy/d*m}if(d>60){joy.bx=joy.x-dx/d*60;joy.by=joy.y-dy/d*60}}
@@ -1540,9 +1541,9 @@ const PEN=60;
 const penV=()=>PEN;
 const recScore=(r,p)=>r.t+(r.rv||0)*(p||PEN);
 function revAsk(){if(G.test){gameOver();return}$('rface').src=IMGSRC[STG==2?'bison':'fbison'];$('revn').innerHTML=(G.rv?'これまでの復活 '+(G.rv|0)+'回<br>':'')+'復活すると記録に +'+PEN/60+'分';show('rev')}
-function rvSpots(){const H=G.house,hx=H.x+H.w/2,hy=H.y+H.h/2;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const f of G.fence){x0=Math.min(x0,f.cx);x1=Math.max(x1,f.cx);y0=Math.min(y0,f.cy);y1=Math.max(y1,f.cy)}
+function rvSpots(minD=700){const H=G.house,hx=H.x+H.w/2,hy=H.y+H.h/2;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const f of G.fence){x0=Math.min(x0,f.cx);x1=Math.max(x1,f.cx);y0=Math.min(y0,f.cy);y1=Math.max(y1,f.cy)}
  const out=[];for(const [cx,cy] of [[x0,y0],[x1,y0],[x0,y1],[x1,y1]]){const d=hyp(hx-cx,hy-cy);for(let k=130;k<d;k+=25){const x=cx+(hx-cx)/d*k,y=cy+(hy-cy)/d*k;if(okT(x,y)&&okPos(x,y,45)&&!G.solids.some(s=>x>s.x-50&&x<s.x+s.w+50&&y>s.y-50&&y<s.y+s.h+50)){out.push([x,y]);break}}}
- return out.filter(p=>hyp(p[0]-hx,p[1]-hy)>=700)}
+ return out.filter(p=>hyp(p[0]-hx,p[1]-hy)>=minD).sort((a,b)=>hyp(b[0]-hx,b[1]-hy)-hyp(a[0]-hx,a[1]-hy))}
 function rvOutSpot(){const H=G.house,hx=H.x+H.w/2,hy=H.y+H.h/2,f=[...G.fence].sort((a,b)=>hyp(b.cx-hx,b.cy-hy)-hyp(a.cx-hx,a.cy-hy))[0];let x=f.cx+f.nx*240,y=f.cy+f.ny*240,k=0;while(okT(x,y)&&k<12){x+=f.nx*T;y+=f.ny*T;k++}return{x,y,f}}
 function rvSaveRow(b){const o=rvOutSpot();return[b.type,b.name,o.x|0,o.y|0,Math.round(b.hp),b.max,1,o.f.key]}
 function revGo(){S.click();if(typeof rvPre=='function')rvPre();const H=G.house,p=G.p;G.rv=(G.rv||0)+1;H.hp=H.max;G.houseInv=4;if('roof' in G)G.roof=0;
@@ -1559,7 +1560,7 @@ function revGo(){S.click();if(typeof rvPre=='function')rvPre();const H=G.house,p
 function rvHoldTick(dt){const R=G.rvHold;R.t-=dt;if(R.t<=3&&!R.warn){R.warn=1;toast('来るぞ!',1.4,1)}if(R.t>0)return;G.rvHold=null;if(!R.list.length)return;
  const sp=rvSpots(),OS=sp.length?null:rvOutSpot(),[x,y]=OS?[OS.x,OS.y]:sp[Math.random()*sp.length|0];
  for(const b of R.list){let px=x,py=y;if(b.type!='boss'){for(let t=0;t<20;t++){const a=Math.random()*6.283,r=70+Math.random()*90,nx=x+Math.cos(a)*r,ny=y+Math.sin(a)*r;if(OS?!okT(nx,ny):(okT(nx,ny)&&okPos(nx,ny,Math.min(b.r,30)))){px=nx;py=ny;break}}}
-  b.x=px;b.y=py;b.out=!!OS;if(OS){b.fs=OS.f;b.st='walk'};G.bis.push(b);burst(px,py-30,14,['#FFFFFF','#DDE6EE'],200,.6)}
+  b.x=px;b.y=py;b.out=!!OS;if(OS){b.fs=OS.f;b.st='walk';OS.f.easy=1;if(b.type=='boss')b.rvOut=1};G.bis.push(b);burst(px,py-30,14,['#FFFFFF','#DDE6EE'],200,.6)}
  const q=R.list.find(b=>b.type=='boss');S.boom&&S.boom();G.shake=.3;pop(x,y-160,q?'マリナ女王 再出現!':'バイソン出現!',{c:'#FFE36A',s:26,big:1});toast(q?'マリナ女王が再出現!':'バイソンが現れた!',2.2,1)}
 /* ================= バイソン F1RST TAKE ================= */
 const FT_TEST=1,FT_SEED=20261130,FTK='wara-kusakari-bison-ft-done';
