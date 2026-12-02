@@ -1967,7 +1967,7 @@ function ftStampDraw(dt){const M=G.stamp,H=G.house,p=G.p;M.t+=dt;const t=M.t,fro
  // 土ぼこり
  if(any&&Math.random()<.9){G.ftDust=G.ftDust||[];for(let i=0;i<3;i++)if(G.ftDust.length<180){const x=Math.max(front,Math.min(back,G.cam.x+rnd(-VW/2/Z,VW/2/Z)));G.ftDust.push({x,y:rnd(M.y0-200,M.y1+200),vx:rnd(40,120),vy:rnd(-30,-5),t:0,d:rnd(1.2,2.2),c:['#E6DAC6','#CDBBA0','#F4F1EA'][Math.random()*3|0],s:rnd(18,34)})}}
  const vl=G.cam.x-VW/2/Z;if(!M.st&&back<vl-150)M.st={x:G.cam.x+VW/2/Z+140,t:0,v:(VW/Z)/2.4,hit:0};
- if(M.st&&!M.st.done){const s=M.st;s.t+=dt;s.x-=s.v*dt;const w=120*Z,h=w*411/425,bob=Math.abs(Math.sin(s.t*Math.PI/.14))*3*Z,[sx,sy]=ws(s.x,p.y);ftStrip('pizzab',9,Math.floor(s.t/.07),sx-w/2,sy-h*.82-bob,w,h);
+ if(M.st&&!M.st.done){const s=M.st;s.t+=dt;s.x-=s.v*dt;const w=200*Z,h=w*411/425,bob=Math.abs(Math.sin(s.t*Math.PI/.14))*5*Z,[sx,sy]=ws(s.x,p.y);ftStrip('pizzab',9,Math.floor(s.t/.07),sx-w/2,sy-h*.85-bob,w,h);
   if(!s.hit&&s.x<p.x+30){s.hit=1;FTE.bishi();pop(p.x,p.y-90,'ビシッ!',{c:'#FFE36A',s:36,big:1,d:1.3});burst(p.x,p.y-30,18,['#FFE36A','#FFFFFF'],260,.6);p.hurt=.4;G.shake=.22}
   if(s.x<vl-260)s.done=1}
  if(!M.st||!M.st.done)any=true;
