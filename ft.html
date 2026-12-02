@@ -1470,7 +1470,7 @@ function draw(){const p=G.p,PL=G.state=='plan';if(PL)planView();const Z=PL?PV.z:
  const CIN=['horn','finale','stamp','orb'].includes(G.state)||!!G.stamp||!!G.stSnap;const arrows=(CIN?[]:G.bis).filter(b=>!b.dead&&!(b.out&&!seeOut)).map(b=>({b,sx:(b.x-cx)*Z+VW/2,sy:(b.y-30-cy)*Z+VH/2})).filter(o=>!(o.sx>0&&o.sx<VW&&o.sy>0&&o.sy<VH)).sort((u,v)=>hyp(u.sx-VW/2,u.sy-VH/2)-hyp(v.sx-VW/2,v.sy-VH/2)).slice(0,5);
  for(const{b,sx,sy}of arrows){const ex=clamp(sx,22,VW-22),ey=clamp(sy,top,VH-22),a=Math.atan2(sy-ey,sx-ex);ctx.save();ctx.translate(ex,ey);ctx.rotate(a);ctx.fillStyle=b.type=='boss'?'#9A3FA0':b.out?'#F2A05A':'#E0623A';ctx.beginPath();ctx.moveTo(22,0);ctx.lineTo(12,-8);ctx.lineTo(12,8);ctx.closePath();ctx.fill();ink(2);ctx.beginPath();ctx.arc(0,0,b.type=='boss'?16:12,0,7);ctx.fill();ink(2.5);ctx.restore();txt(b.type=='boss'?'マ':'!',ex,ey+1,12,CREAM,null)}
  const H=G.house,hsx=(H.x+H.w/2-cx)*Z+VW/2,hsy=(H.y+H.h/2-cy)*Z+VH/2;if((hsx<0||hsx>VW||hsy<0||hsy>VH)&&G.bis.some(b=>b.atHouse)){const ex=clamp(hsx,30,VW-30),ey=clamp(hsy,top,VH-30);ctx.fillStyle=Math.floor(G.t*6)%2?'#E0623A':CREAM;ctx.beginPath();ctx.arc(ex,ey,18,0,7);ctx.fill();ink(3);txt('家',ex,ey+1,14,INK,null)}
- drawMini(seeOut);
+ if(!CIN)drawMini(seeOut);
  if(CIN){}else if(joy){ctx.globalAlpha=.6;ctx.fillStyle=CREAM;ctx.beginPath();ctx.arc(joy.bx,joy.by,54,0,7);ctx.fill();ink(3);ctx.globalAlpha=.95;ctx.fillStyle='#FFE29A';ctx.beginPath();const dx=joy.x-joy.bx,dy=joy.y-joy.by,d=Math.min(1,50/Math.max(1,hyp(dx,dy)));ctx.arc(joy.bx+dx*d,joy.by+dy*d,24,0,7);ctx.fill();ink(3);ctx.globalAlpha=1}
  else if(!G.flags.moved){const hx=VW/2+Math.cos(G.t*3)*40,hy=VH*.76+Math.sin(G.t*3)*24;ctx.globalAlpha=.6;ctx.fillStyle=CREAM;ctx.beginPath();ctx.arc(VW/2,VH*.76,54,0,7);ctx.fill();ink(3);ctx.globalAlpha=1;ctx.fillStyle='#FFE29A';ctx.beginPath();ctx.arc(hx,hy,24,0,7);ctx.fill();ink(3);tag('ドラッグで移動',VW/2,VH*.76+80,15)}
 }
@@ -1696,7 +1696,7 @@ function ftOverlay(){const now=performance.now(),dt=Math.min(.05,(now-(ftLT||now
  if(G&&G.horn&&G.horn.mv>=0&&G.state=='horn'){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ftHornMovie(dt);ctx.restore();return}
  if(G&&G.fin&&G.state=='finale'){ctx.save();ftFinaleDraw(dt);ctx.restore()}
  if(G&&G.stamp&&G.state=='stamp'){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ftStampDraw(dt);ctx.restore()}
- if(G&&G.ftGogo){const g=G.ftGogo;g.t+=dt;const k=g.t/2.4,[x,y]=[VW/2+(g.x-G.cam.x)*SC,VH/2+(g.y-G.cam.y)*SC-k*30];ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=k>.7?(1-k)/.3:1;txt('ゴゴゴゴ…',x,y,40*(k<.12?.6+k*3.3:1),INK,CREAM,7);ctx.restore();ctx.globalAlpha=1;if(k>=1)G.ftGogo=null}
+ if(G&&G.ftGogo){const g=G.ftGogo;g.t+=dt;const k=g.t/2.4,[x,y]=[VW/2+(g.x-G.cam.x)*SC,VH/2+(g.y-G.cam.y)*SC-k*30];if(k>=1){G.ftGogo=null}else{ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=Math.max(0,k>.7?(1-k)/.3:1);txt('ゴゴゴゴ…',x,y,40*(k<.12?.6+k*3.3:1),INK,CREAM,7);ctx.restore();ctx.globalAlpha=1}}
  const O=G&&G.orb;if(!O)return;
  const Z=SC,cx=G.cam.x,cy=G.cam.y,ws=(x,y)=>[VW/2+(x-cx)*Z,VH/2+(y-cy)*Z],sky=ftSky(),b=G.boss;
  ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -1817,10 +1817,10 @@ const MAPW=TW*T;
 function ftStampDraw(dt){const M=G.stamp,H=G.house,p=G.p;M.t+=dt;const t=M.t,front=M.F0-M.V*Math.max(0,t-1.2);
  // カメラ:村 → 右の広い雪原(群れ)→ 群れの先頭を追って村へ → 村の全景 → 最後に家
  let tx=M.cx,ty=M.cy,tz=M.sc;
- if(t<1.6){tx=M.PL.x;ty=M.PL.y}
- else if(front>M.x1+300){tx=Math.max(M.cx,Math.min(M.PL.x,front-(VW/2/M.sc)*.25+600));ty=t<3?M.PL.y+300:M.cy}
+ const ss=Math.max(0,Math.min(1,(t-1.2)/1.6)),sm=ss*ss*(3-2*ss);
+ if(front>M.x1+300){tx=Math.max(M.cx,Math.min(M.PL.x,front-(VW/2/M.sc)*.25+600));if(t<2.8)tx=M.PL.x+(tx-M.PL.x)*sm;ty=M.PL.y+(M.cy-M.PL.y)*sm}
  const back=front+M.L;
- const k=Math.min(1,dt*(t<2.6?1.2:2.2));G.cam.x+=(tx-G.cam.x)*k;G.cam.y+=(ty-G.cam.y)*k;M.zc+=(tz-M.zc)*Math.min(1,dt*2);SC=M.zc;
+ const k=Math.min(1,dt*1.8);G.cam.x+=(tx-G.cam.x)*k;G.cam.y+=(ty-G.cam.y)*k;M.zc+=(tz-M.zc)*Math.min(1,dt*2);SC=M.zc;
  const Z=SC,ws=(x,y)=>[VW/2+(x-G.cam.x)*Z,VH/2+(y-G.cam.y)*Z];
  if(t>.3&&!M.gogo&&!M.pre){M.gogo=1;pop(M.PL.x-120,M.PL.y+120,'ゴゴゴゴ…',{c:'#FFE36A',s:44,big:1,d:1.8})}
  // 村の外の雪原の木
@@ -1842,7 +1842,7 @@ function ftStampDraw(dt){const M=G.stamp,H=G.house,p=G.p;M.t+=dt;const t=M.t,fro
   if(x<vx0||x>vx1)continue;b.f+=dt*10;const[sx,sy]=ws(x,y),w=185*b.s*Z,h=w*181/361;ftStrip('runb',6,Math.floor(b.f)%6,sx-w/2,sy-h*.8,w,h)}
  // 土ぼこり
  if(any&&Math.random()<.9){G.ftDust=G.ftDust||[];for(let i=0;i<3;i++)if(G.ftDust.length<180){const x=Math.max(front,Math.min(back,G.cam.x+rnd(-VW/2/Z,VW/2/Z)));G.ftDust.push({x,y:rnd(M.y0-200,M.y1+200),vx:rnd(40,120),vy:rnd(-30,-5),t:0,d:rnd(1.2,2.2),c:['#E6DAC6','#CDBBA0','#F4F1EA'][Math.random()*3|0],s:rnd(18,34)})}}
- G.shake=any&&t>1?(front<M.x1+400?.1:.05):Math.max(0,G.shake-dt);
+ G.shake=any?(front<M.x1+400?.1:.08):Math.max(0,G.shake-dt);
  if(!any){M.end+=dt;if(M.end>3.4){G.stamp=null;G.plat=null;G.state='play';G.houseInv=0;H.hp=0;G.camOv={x:G.cam.x,y:G.cam.y};G.keepSC=SC;$('hud').style.visibility='';G.shake=.28}}}
 function ftStampRestore(){if(G.keepSC){G.keepSC=0;G.camOv=null;resize()}G.ruin=0;const S0=G.stSnap;if(!S0)return;G.towers.forEach((t,i)=>{const v=S0.tw[i];if(v){t.hp=v[0];t.broken=v[1];t.rep=v[2]}});G.fence.forEach((f,i)=>{const v=S0.fe[i];if(v){f.hp=v[0];f.broken=v[1];f.rep=v[2];f.snow=v[3]}});G.stSnap=null;G.solids=buildSolids()}
 
@@ -1890,9 +1890,11 @@ function ftFinaleDraw(dt){const F=G.fin;F.t+=dt;F.T=Math.max(0,F.T-dt);const t=F
  const G0=J1+1.2,GD=2,GS=['sc1','sc3','sc4','sc2'],G1=G0+GD*4,CU0=G1+1.4;
  if(t>=G0-.3&&!F.ep){F.ep=1;ftEpic(now()+.25,1.15)}
  if(t>=G0-.35&&t<G1+.5){const a0=Math.min(1,(t-G0+.35)/.35),a1=t>G1?Math.max(0,1-(t-G1)/.5):1;ctx.fillStyle='rgba(8,12,24,'+(a0*a1)+')';ctx.fillRect(0,0,VW,VH);
-  for(let i=0;i<4;i++){const s0=G0+i*GD;if(t<s0||t>s0+GD+.3)continue;const kk=(t-s0)/GD,a=Math.min(1,(t-s0)/.3)*(t>s0+GD?Math.max(0,1-(t-s0-GD)/.3):1);ftCover(GS[i],9,Math.floor((t-s0)/.2),1.02+kk*.1,a)}}
+  for(let i=0;i<4;i++){const s0=G0+i*GD;if(t<s0||t>s0+GD+.3)continue;const kk=(t-s0)/GD,a=Math.min(1,(t-s0)/.3)*(t>s0+GD?Math.max(0,1-(t-s0-GD)/.3):1);ftCover(GS[i],9,Math.floor((t-s0)/.2),1.02+kk*.1,a)}
+  if(t>G0+.2&&t<G0+GD*3)ftCap('全バイソンを統べる者の呼び声',Math.min(1,(t-G0-.2)*3)*Math.min(1,(G0+GD*3-t)*3));
+  if(t>G0+GD*3+.2&&t<G1+.3)ftCap('すべては、女王マリナのために',Math.min(1,(t-G0-GD*3-.2)*3)*Math.min(1,(G1+.3-t)*3));}
  if(t>=G1&&!F.cu){F.cu=1;F.z0=SC;SC=F.z0*1.75;G.cam.x=P.x;G.cam.y=P.y-F.h*.5;ftStampMusic();S.alarm&&S.alarm();G.ftGogo={x:P.x,y:P.y+P.h*.9,t:0};F.mus=1}
- if(F.cu)G.shake=Math.max(G.shake,.08);
+ if(F.cu)G.shake=.08;
  if(F.cu){SC=F.z0*1.75;G.cam.x=P.x;G.cam.y=P.y-F.h*.5}
  if(t>=G1+1.6){G.fin=null;G.stMus=1;ftStampStart()}}
 
