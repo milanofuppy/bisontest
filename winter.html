@@ -286,7 +286,7 @@ button{font-family:var(--font);color:var(--ink)}
 <div class="layer" id="title">
   <div class="logo"><span class="outline">わらびーの</span><br><b class="outline">雪かきバイソン</b></div>
   <div class="btns"><button class="btn" id="start">はじめる</button><button class="btn sub" id="recbtn">記録</button></div>
-  <div class="ver">冬の村 Ver.1.0</div>
+  <div class="ver">冬の村 Ver.1.1</div>
 </div>
 
 <div class="layer" id="intro" hidden>
@@ -1072,7 +1072,7 @@ function update(dt){
  // waves
  const W=G.wave;
  if(G.clearT<=0){if(!W.active){W.t-=dt;if(W.t<warnT()&&!W.warned){W.warned=1;S.alarm();toast((G.bossPending?'何か大きいのが':'バイソンの群れが')+SIDEN[W.side]+(W.side2>=0?'と'+SIDEN[W.side2]:'')+'から来るぞ!',3,1)}if(W.t<=0)startWave()}
-  else{W.at=(W.at||0)+dt;if(W.at>150&&!W.q.length&&!G.bis.some(b=>!b.dead&&(!b.out||b.type=='boss')))G.bis.forEach(b=>{if(b.out&&!b.dead){b.dead=.01}});W.spT-=dt;if(W.q.length&&W.spT<=0){W.spT=W.boss?.8:.7;const side=W.side2>=0&&W.q.length%2?W.side2:W.side;spawnBison(W.q.shift(),side)}if(!W.q.length&&!G.bis.some(b=>!b.dead))endWave()}}
+  else{W.at=(W.at||0)+dt;if(W.at>150&&!W.q.length&&!G.bis.some(b=>!b.dead&&(!b.out||b.type=='boss')))G.bis.forEach(b=>{if(b.out&&!b.dead){b.dead=.01}});W.spT-=dt;if(W.q.length&&W.spT<=0&&!G.rvHold){W.spT=W.boss?.8:.7;const side=W.side2>=0&&W.q.length%2?W.side2:W.side;spawnBison(W.q.shift(),side)}if(!W.q.length&&!G.rvHold&&!G.bis.some(b=>!b.dead))endWave()}}
  // bisons
  const H=G.house;for(const b of G.bis){b.atHouse=false;if(b.dead){b.dead+=dt;continue}if(b.type=='boss'&&!b.rage&&b.hp<b.max*.5){b.rage=1;b.cd=Math.min(b.cd,1.2);banner('マリナ女王が本気になった!','火をふくぞ!気をつけろ');S.roar();G.shake=.8;G.bz.on=Math.max(G.bz.on,14);G.bz.big=1}const ox=b.x,oy=b.y;bisonUpd(b,dt,p);if(dt>0){b.vx=(b.vx||0)*.85+(b.x-ox)/dt*.15;b.vy=(b.vy||0)*.85+(b.y-oy)/dt*.15}if(b.roar>0)b.roar-=dt}
  for(const b of G.bis){if(b.dead)continue;for(const o of G.bis){if(o==b||o.dead||o.out!=b.out)continue;const dx=b.x-o.x,dy=b.y-o.y,dd=hyp(dx,dy),mn=(b.r+o.r)*.75;if(dd<mn&&dd>0){const px=dx/dd*(mn-dd)*.5,py=dy/dd*(mn-dd)*.5;if(b.out){if(!okT(b.x+px,b.y+py)){b.x+=px;b.y+=py}}else stepIn(b,px,py,6)}}}
@@ -1093,7 +1093,7 @@ function update(dt){
  for(const q of G.pops)q.t+=dt;G.pops=G.pops.filter(q=>q.t<q.d);
  for(const r of G.rings)r.t+=dt;G.rings=G.rings.filter(r=>r.t<r.d);
  for(const c of clouds){c.x+=c.v*dt;if(c.x>2500){c.x=-600;c.y=rnd(0,2200)}}
- G.shake=Math.max(0,G.shake-dt);
+ if(G.rvHold)rvHoldTick(dt);G.shake=Math.max(0,G.shake-dt);
  G.msT-=dt;if(G.msT<=0){G.msT=.25;updMission()}
  G.svT=(G.svT||0)+dt;if(G.svT>4){G.svT=0;saveGame()}
  if(G.clearT>0){G.clearT-=dt;if(G.clearT<=0&&G.state=='play'){G.state='clear';showClear()}}
@@ -1393,7 +1393,7 @@ function draw(){const p=G.p,PL=G.state=='plan';if(PL)planView();const Z=PL?PV.z:
  if(p.dead<=0&&p.hp/p.max<.35){const g=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.35,VW/2,VH/2,Math.max(VW,VH)*.7);g.addColorStop(0,'rgba(255,0,0,0)');g.addColorStop(1,'rgba(224,60,40,'+(.32+.14*Math.sin(G.t*8))+')');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH)}
  const seeOut=watchN()>0,top=150;
  const arrows=G.bis.filter(b=>!b.dead&&!(b.out&&!seeOut)).map(b=>({b,sx:(b.x-cx)*Z+VW/2,sy:(b.y-30-cy)*Z+VH/2})).filter(o=>!(o.sx>0&&o.sx<VW&&o.sy>0&&o.sy<VH)).sort((u,v)=>hyp(u.sx-VW/2,u.sy-VH/2)-hyp(v.sx-VW/2,v.sy-VH/2)).slice(0,5);
- for(const{b,sx,sy}of arrows){const ex=clamp(sx,22,VW-22),ey=clamp(sy,top,VH-22),a=Math.atan2(sy-ey,sx-ex);ctx.save();ctx.translate(ex,ey);ctx.rotate(a);ctx.fillStyle=b.type=='boss'?'#9A3FA0':b.out?'#F2A05A':'#E0623A';ctx.beginPath();ctx.moveTo(22,0);ctx.lineTo(12,-8);ctx.lineTo(12,8);ctx.closePath();ctx.fill();ink(2);ctx.beginPath();ctx.arc(0,0,b.type=='boss'?16:12,0,7);ctx.fill();ink(2.5);ctx.restore();txt(b.type=='boss'?'女':'!',ex,ey+1,12,CREAM,null)}
+ for(const{b,sx,sy}of arrows){const ex=clamp(sx,22,VW-22),ey=clamp(sy,top,VH-22),a=Math.atan2(sy-ey,sx-ex);ctx.save();ctx.translate(ex,ey);ctx.rotate(a);ctx.fillStyle=b.type=='boss'?'#9A3FA0':b.out?'#F2A05A':'#E0623A';ctx.beginPath();ctx.moveTo(22,0);ctx.lineTo(12,-8);ctx.lineTo(12,8);ctx.closePath();ctx.fill();ink(2);ctx.beginPath();ctx.arc(0,0,b.type=='boss'?16:12,0,7);ctx.fill();ink(2.5);ctx.restore();txt(b.type=='boss'?'マ':'!',ex,ey+1,12,CREAM,null)}
  const H=G.house,hsx=(H.x+H.w/2-cx)*Z+VW/2,hsy=(H.y+H.h/2-cy)*Z+VH/2;if((hsx<0||hsx>VW||hsy<0||hsy>VH)&&G.bis.some(b=>b.atHouse)){const ex=clamp(hsx,30,VW-30),ey=clamp(hsy,top,VH-30);ctx.fillStyle=Math.floor(G.t*6)%2?'#E0623A':CREAM;ctx.beginPath();ctx.arc(ex,ey,18,0,7);ctx.fill();ink(3);txt('家',ex,ey+1,14,INK,null)}
  drawMini(seeOut);
  if(joy){ctx.globalAlpha=.6;ctx.fillStyle=CREAM;ctx.beginPath();ctx.arc(joy.bx,joy.by,54,0,7);ctx.fill();ink(3);ctx.globalAlpha=.95;ctx.fillStyle='#FFE29A';ctx.beginPath();const dx=joy.x-joy.bx,dy=joy.y-joy.by,d=Math.min(1,50/Math.max(1,hyp(dx,dy)));ctx.arc(joy.bx+dx*d,joy.by+dy*d,24,0,7);ctx.fill();ink(3);ctx.globalAlpha=1}
@@ -1465,9 +1465,27 @@ const PEN=60;
 const penV=()=>PEN;
 const recScore=(r,p)=>r.t+(r.rv||0)*(p||PEN);
 function revAsk(){if(G.test){gameOver();return}$('rface').src=IMGSRC[STG==2?'bison':'fbison'];$('revn').innerHTML=(G.rv?'これまでの復活 '+(G.rv|0)+'回<br>':'')+'復活すると記録に +'+PEN/60+'分';show('rev')}
-function revGo(){S.click();const H=G.house;G.rv=(G.rv||0)+1;H.hp=H.max;G.houseInv=4;if('roof' in G)G.roof=0;
- const hx=H.x+H.w/2,hy=H.y+H.h/2;for(const b of G.bis){if(b.dead||b.out)continue;b.atHouse=false;const dx=b.x-hx,dy=b.y-hy,d=Math.max(1,hyp(dx,dy));if(d<300){for(let k=200;k>=40;k-=40){const nx=b.x+dx/d*k,ny=b.y+dy/d*k;if(okPos(nx,ny,b.r)){b.x=nx;b.y=ny;break}}}}
- burst(hx,hy-30,30,['#FFFFFF','#FFE36A','#8FD46A'],260,.9);G.state='play';paused=false;show(null);S.win&&S.win();toast('復活!家が元どおりになった('+G.rv+'回目)',2.6);saveGame()}
+function rvSpots(){const H=G.house,hx=H.x+H.w/2,hy=H.y+H.h/2;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const f of G.fence){x0=Math.min(x0,f.cx);x1=Math.max(x1,f.cx);y0=Math.min(y0,f.cy);y1=Math.max(y1,f.cy)}
+ const out=[];for(const [cx,cy] of [[x0,y0],[x1,y0],[x0,y1],[x1,y1]]){const d=hyp(hx-cx,hy-cy);for(let k=130;k<d;k+=25){const x=cx+(hx-cx)/d*k,y=cy+(hy-cy)/d*k;if(okT(x,y)&&okPos(x,y,45)&&!G.solids.some(s=>x>s.x-50&&x<s.x+s.w+50&&y>s.y-50&&y<s.y+s.h+50)){out.push([x,y]);break}}}
+ return out.filter(p=>hyp(p[0]-hx,p[1]-hy)>=700)}
+function rvOutSpot(){const H=G.house,hx=H.x+H.w/2,hy=H.y+H.h/2,f=[...G.fence].sort((a,b)=>hyp(b.cx-hx,b.cy-hy)-hyp(a.cx-hx,a.cy-hy))[0];let x=f.cx+f.nx*240,y=f.cy+f.ny*240,k=0;while(okT(x,y)&&k<12){x+=f.nx*T;y+=f.ny*T;k++}return{x,y,f}}
+function rvSaveRow(b){const o=rvOutSpot();return[b.type,b.name,o.x|0,o.y|0,Math.round(b.hp),b.max,1,o.f.key]}
+function revGo(){S.click();if(typeof rvPre=='function')rvPre();const H=G.house,p=G.p;G.rv=(G.rv||0)+1;H.hp=H.max;G.houseInv=4;if('roof' in G)G.roof=0;
+ const hx=H.x+H.w/2,hy=H.y+H.h/2;
+ if(p.dead>0){const cl=G.clinic;p.dead=0;p.x=cl.built?cl.zx:HOME.x;p.y=cl.built?cl.zy:HOME.y+30;p.kx=p.ky=0}p.hp=p.max;p.inv=2.5;
+ const mins=G.bis.filter(b=>!b.dead&&b.type!='boss').sort(()=>Math.random()-.5),keep=mins.slice(0,Math.ceil(mins.length/2));
+ for(const b of mins){burst(b.x,b.y-30,10,['#FFFFFF','#DDE6EE'],160,.6);if(!keep.includes(b))pop(b.x,b.y-b.h,'にげた!',{c:'#FFFFFF',s:16})}
+ const q=G.boss&&!G.boss.dead?G.boss:null;if(q)burst(q.x,q.y-60,30,['#FFFFFF','#DDE6EE'],260,.8);
+ const hold=keep.concat(q?[q]:[]);G.bis=G.bis.filter(b=>b.dead||(!mins.includes(b)&&b!==q));
+ for(const b of hold){b.stun=0;b.st=b.type=='boss'?'rest':'walk';b.stT=0;b.kx=b.ky=0;b.atHouse=false}
+ G.rvHold={t:13,list:hold,warn:0};if(typeof rvPost=='function')rvPost();
+ G.shake=.5;burst(hx,hy-30,60,['#FFFFFF','#CFE8FF','#FFE36A'],460,.9);pop(hx,hy-120,'ドーン!',{c:'#FFFFFF',s:30,big:1});
+ G.state='play';paused=false;show(null);S.win&&S.win();toast('復活!13秒で立て直せ!'+(q?'マリナ女王が':'バイソンが')+'どこかから現れるぞ',3);saveGame()}
+function rvHoldTick(dt){const R=G.rvHold;R.t-=dt;if(R.t<=3&&!R.warn){R.warn=1;toast('来るぞ!',1.4,1)}if(R.t>0)return;G.rvHold=null;if(!R.list.length)return;
+ const sp=rvSpots(),OS=sp.length?null:rvOutSpot(),[x,y]=OS?[OS.x,OS.y]:sp[Math.random()*sp.length|0];
+ for(const b of R.list){let px=x,py=y;if(b.type!='boss'){for(let t=0;t<20;t++){const a=Math.random()*6.283,r=70+Math.random()*90,nx=x+Math.cos(a)*r,ny=y+Math.sin(a)*r;if(OS?!okT(nx,ny):(okT(nx,ny)&&okPos(nx,ny,Math.min(b.r,30)))){px=nx;py=ny;break}}}
+  b.x=px;b.y=py;b.out=!!OS;if(OS){b.fs=OS.f;b.st='walk'};G.bis.push(b);burst(px,py-30,14,['#FFFFFF','#DDE6EE'],200,.6)}
+ const q=R.list.find(b=>b.type=='boss');S.boom&&S.boom();G.shake=.3;pop(x,y-160,q?'マリナ女王 再出現!':'バイソン出現!',{c:'#FFE36A',s:26,big:1});toast(q?'マリナ女王が再出現!':'バイソンが現れた!',2.2,1)}
 $('revgo').onclick=revGo;$('revno').onclick=()=>{S.click();gameOver()};
 
 let CF0=null;
@@ -1526,7 +1544,7 @@ function saveGame(){if(G&&G.test)return;if(G&&G.state=='play')recFlush();if(!G||
  house:G.house.hp,shops:[G.cg,G.cm].map(c=>[c.stock,c.pile,c.cashier?1:0,c.built?1:0]),grill:[G.grill.built?1:0,G.grill.inp,G.grill.out,G.grill.lv],clinic:G.clinic.built?1:0,
  wave:{n:W.n,t:W.t,active:W.active,q:W.q,side:W.side,side2:W.side2,cleared:W.cleared,warned:W.warned,boss:W.boss},c:[G.kills,G.cutN,G.hardN,G.soldG,G.soldY,G.faints,G.fixN],
  bossPending:G.bossPending,cutLv:G.cutLv,bagLv:G.bagLv,ms:G.ms,flags:G.flags,p:[G.p.x|0,G.p.y|0,Math.max(1,Math.round(G.p.hp)),G.p.stack.join('')],
- bis:G.bis.filter(b=>!b.dead).map(b=>[b.type,b.name,b.x|0,b.y|0,Math.round(b.hp),b.max,b.out?1:0,b.fs?b.fs.key:'']),drops:G.drops.map(m=>[m.x|0,m.y|0]),cw:[G.crowdOn,G.crowdRef,G.buyers||0,G.crowd.map(m=>[m.im,m.x|0,m.y|0])],roof:G.roof,bz:G.bz,laps:(G.laps||[]).map(v=>v==null?null:r1(v)),at:Date.now()};
+ bis:G.bis.filter(b=>!b.dead).map(b=>[b.type,b.name,b.x|0,b.y|0,Math.round(b.hp),b.max,b.out?1:0,b.fs?b.fs.key:'']).concat(G.rvHold?G.rvHold.list.filter(b=>!b.dead).map(rvSaveRow):[]),drops:G.drops.map(m=>[m.x|0,m.y|0]),cw:[G.crowdOn,G.crowdRef,G.buyers||0,G.crowd.map(m=>[m.im,m.x|0,m.y|0])],roof:G.roof,bz:G.bz,laps:(G.laps||[]).map(v=>v==null?null:r1(v)),at:Date.now()};
  localStorage.setItem(SKEY,JSON.stringify(d))}catch(e){}}
 function getSave(){try{return JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){return null}}
 function clearSave(){try{localStorage.removeItem(SKEY)}catch(e){}}
