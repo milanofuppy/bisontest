@@ -325,7 +325,7 @@ button{font-family:var(--font);color:var(--ink)}
 .ftaskc{width:min(330px,88%);background:linear-gradient(165deg,#f8fbff,#dfeaf6);border:3px solid #fff;box-shadow:0 0 0 2px #9fb8d2,0 10px 30px rgba(0,0,0,.4);border-radius:22px;padding:20px 16px 16px;text-align:center;color:#24405f;font-weight:800;font-size:14px;line-height:1.65}
 .ftaskt b{font-size:16px;color:#2b5a86}.ftaskt .fte{font-size:40px;line-height:1.2;margin-bottom:4px}
 .ftaskb{display:flex;gap:10px;margin-top:14px}.ftaskb .btn{flex:1;margin:0}.ftaskb .btn[hidden]{display:none}
-.barw.fttm{justify-content:center;font-size:14px;background:#2A0D3D;color:#F7DDFF;border-color:#1A0526;font-variant-numeric:tabular-nums}.barw.fttm[hidden]{display:none}.barw.fttm.red{color:#FF6A6A}
+.barw.fttm{justify-content:center;font-size:14px;background:#2A0D3D;color:#F7DDFF;border-color:#1A0526;font-variant-numeric:tabular-nums}.barw.fttm[hidden]{display:none}.barw.fttm.yel{color:#FFE36A}.barw.fttm.red{color:#FF5A4A;border-color:#FF5A4A;box-shadow:0 0 10px rgba(255,60,60,.7)}.barw.fttm{transition:color .3s}
 </style>
 </head>
 <body>
@@ -1470,7 +1470,7 @@ function draw(){const p=G.p,PL=G.state=='plan';if(PL)planView();const Z=PL?PV.z:
  const vg=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.45,VW/2,VH/2,Math.max(VW,VH)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(58,42,30,.22)');ctx.fillStyle=vg;ctx.fillRect(0,0,VW,VH);
  if(p.dead<=0&&p.hp/p.max<.35){const g=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.35,VW/2,VH/2,Math.max(VW,VH)*.7);g.addColorStop(0,'rgba(255,0,0,0)');g.addColorStop(1,'rgba(224,60,40,'+(.32+.14*Math.sin(G.t*8))+')');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH)}
  const seeOut=watchN()>0,top=150;
- const CIN=['horn','hcam','finale','stamp','orb'].includes(G.state)||!!G.stamp||!!G.stSnap;const arrows=(CIN?[]:G.bis).filter(b=>!b.dead&&!(b.out&&!seeOut)).map(b=>({b,sx:(b.x-cx)*Z+VW/2,sy:(b.y-30-cy)*Z+VH/2})).filter(o=>!(o.sx>0&&o.sx<VW&&o.sy>0&&o.sy<VH)).sort((u,v)=>hyp(u.sx-VW/2,u.sy-VH/2)-hyp(v.sx-VW/2,v.sy-VH/2)).slice(0,5);
+ const CIN=['horn','mintro','hcam','finale','stamp','orb'].includes(G.state)||!!G.stamp||!!G.stSnap;const arrows=(CIN?[]:G.bis).filter(b=>!b.dead&&!(b.out&&!seeOut)).map(b=>({b,sx:(b.x-cx)*Z+VW/2,sy:(b.y-30-cy)*Z+VH/2})).filter(o=>!(o.sx>0&&o.sx<VW&&o.sy>0&&o.sy<VH)).sort((u,v)=>hyp(u.sx-VW/2,u.sy-VH/2)-hyp(v.sx-VW/2,v.sy-VH/2)).slice(0,5);
  for(const{b,sx,sy}of arrows){const ex=clamp(sx,22,VW-22),ey=clamp(sy,top,VH-22),a=Math.atan2(sy-ey,sx-ex);ctx.save();ctx.translate(ex,ey);ctx.rotate(a);ctx.fillStyle=b.type=='boss'?'#9A3FA0':b.out?'#F2A05A':'#E0623A';ctx.beginPath();ctx.moveTo(22,0);ctx.lineTo(12,-8);ctx.lineTo(12,8);ctx.closePath();ctx.fill();ink(2);ctx.beginPath();ctx.arc(0,0,b.type=='boss'?16:12,0,7);ctx.fill();ink(2.5);ctx.restore();txt(b.type=='boss'?'マ':'!',ex,ey+1,12,CREAM,null)}
  const H=G.house,hsx=(H.x+H.w/2-cx)*Z+VW/2,hsy=(H.y+H.h/2-cy)*Z+VH/2;if((hsx<0||hsx>VW||hsy<0||hsy>VH)&&G.bis.some(b=>b.atHouse)){const ex=clamp(hsx,30,VW-30),ey=clamp(hsy,top,VH-30);ctx.fillStyle=Math.floor(G.t*6)%2?'#E0623A':CREAM;ctx.beginPath();ctx.arc(ex,ey,18,0,7);ctx.fill();ink(3);txt('家',ex,ey+1,14,INK,null)}
  if(!CIN)drawMini(seeOut);
@@ -1791,7 +1791,7 @@ function ftGiveUp(){S.click();ftStampStop();ftAsk('<b>F1RST TAKEは<br>やり直
 const ORB_T=80;let ftLT=0;
 function ftCast(){const b=G.boss;G.orbWant=0;const cw=b.h*322/488;G.orb={ph:'cast',t:0,sx:b.x+(.847-.5)*cw,sy:b.y-b.h+.107*b.h};b.st='cast';b.stT=0;b.kx=b.ky=0;G.camOv=null;G.state='orb';joy=null;$('toast').classList.remove('on');S.boom&&S.boom();}
 function ftOrbTick(dt){const O=G.orb,b=G.boss;
- if(G.enc&&b&&!b.dead&&!G.horn&&G.hornWant&&!G.rvHold){ftHornStart();return}
+ if(G.enc&&b&&!b.dead&&!G.horn&&G.hornWant&&!G.rvHold){ftMIntroStart();return}
  if(G.horn&&G.horn.mv<0&&!G.rvHold){G.horn.T-=dt;if(G.horn.T<=0){G.horn.T=0;if(b&&!b.dead)ftFinaleStart();else ftStampStart();return}}
  if(G.horn&&(!b||b.dead)){G.horn=null;G.hornDone=1}
  if(G.enc&&b&&!b.dead&&!O&&G.orbWant&&!G.rvHold)ftCast();
@@ -1799,9 +1799,17 @@ function ftOrbTick(dt){const O=G.orb,b=G.boss;
  if(O&&O.ph=='grow'&&!G.rvHold){O.T-=dt;if(O.T<=15&&!O.w15){O.w15=1;toast('空のほうから、イヤな気配が…',2.2,1)}if(O.T<=0){O.T=0;O.ph='fall';O.t=0;O.H=null;G.state='orb';joy=null;S.boom&&S.boom()}}}
 function ftSky(){return[VW/2,Math.max(150,VH*.21)]}
 function ftDrawOrb(x,y,r,a){const im=IMG.orb;if(!im||!im.width)return;const t=performance.now()/1000,s=r*2.7;ctx.save();ctx.globalAlpha=a??1;ctx.translate(x,y);ctx.rotate(t*.6);ctx.drawImage(im,-s/2,-s/2,s,s);ctx.restore()}
+
+/* ---- 角笛タイマーの予告:30秒=字幕 / 10秒=赤い数字+画面のふち / 3秒=大きい数字+音 ---- */
+function ftHornWarn(HT,pu){const H=G.horn;if(!H||G.state!='play')return;
+ if(HT<=30&&!H.w30){H.w30=1;toast('遠くから地鳴りが聞こえる…',2.6,1)}
+ if(HT<=10&&HT>0){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);const a=.22+.28*pu,g=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.32,VW/2,VH/2,Math.hypot(VW,VH)*.58);g.addColorStop(0,'rgba(255,30,30,0)');g.addColorStop(1,'rgba(220,10,10,'+a+')');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);ctx.restore()}
+ if(HT<=3&&HT>0){const n=Math.ceil(HT);if(H.cd!==n){H.cd=n;SFX(t=>{nz(t,.5,.7,80,'lowpass',0,{a:.004});nz(t,.12,.3,500,'bandpass',0,{a:.002,q:1.2})});G.shake=Math.max(G.shake||0,.2)}
+  const k=1-(HT-Math.floor(HT)||1),sc=k<.15?1.6-k/.15*.6:1,al=k>.75?Math.max(0,1-(k-.75)/.25):1;
+  ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=al;ctx.translate(VW/2,VH*.42);ctx.scale(sc,sc);ctx.font='900 120px '+FF;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=14;ctx.strokeStyle='rgba(40,6,6,.9)';ctx.strokeText(n,0,0);ctx.fillStyle='#FF5A4A';ctx.fillText(n,0,0);ctx.restore()}}
 function ftOverlay(){const now=performance.now(),dt=Math.min(.05,(now-(ftLT||now))/1000);ftLT=now;
  if(G&&G.wave){const we=$('wave'),tm=$('fttm'),O0=G.orb;we.style.display=G.wave.active&&G.wave.boss?'none':'';
-  const HT=G.fin?Math.max(0,G.fin.T):G.horn&&G.horn.mv<0?G.horn.T:null;if(HT!=null){const s=Math.ceil(HT);tm.textContent='📯 '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');tm.hidden=false;tm.classList.toggle('red',HT<=10&&Math.floor(now/250)%2==0)}else if(O0&&O0.ph=='grow'){const s=Math.ceil(O0.T);tm.textContent='⏳ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');tm.hidden=false;tm.classList.toggle('red',O0.T<=15&&Math.floor(now/250)%2==0)}else tm.hidden=true}
+  const HT=G.fin?Math.max(0,G.fin.T):G.horn&&G.horn.mv<0?G.horn.T:null;if(HT!=null){const s=Math.ceil(HT);tm.textContent='📯 '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');tm.hidden=false;tm.classList.toggle('yel',HT<=30&&HT>10);tm.classList.toggle('red',HT<=10);const fr=HT-Math.floor(HT),pu=HT<=10&&HT>0?Math.max(0,(fr-.72)/.28):0;tm.style.transform=pu?'scale('+(1+.28*pu)+')':'';if(!G.fin)ftHornWarn(HT,pu)}else if(O0&&O0.ph=='grow'){const s=Math.ceil(O0.T);tm.textContent='⏳ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');tm.hidden=false;tm.classList.toggle('red',O0.T<=15&&Math.floor(now/250)%2==0)}else{tm.hidden=true;tm.style.transform=''}}
  if(G&&G.ftFxT>0&&G.state!='play'){G.ftFxT-=dt;for(const q of G.parts){q.t+=dt;q.vy+=(q.g??380)*dt;q.x+=q.vx*dt;q.y+=q.vy*dt}G.parts=G.parts.filter(q=>q.t<q.d);for(const q of G.pops)q.t+=dt;G.pops=G.pops.filter(q=>q.t<q.d);if(G.orb)G.shake=Math.max(0,G.shake-dt)}
  if(G&&(G.ftDust||G.ftDmg)){const Z=SC,ws=(x,y)=>[VW/2+(x-G.cam.x)*Z,VH/2+(y-G.cam.y)*Z];ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);
   if(G.ftDust){for(const q of G.ftDust){q.t+=dt;q.vx*=Math.pow(.25,dt);q.vy*=Math.pow(.3,dt);q.x+=q.vx*dt;q.y+=q.vy*dt;const k=q.t/q.d,[x,y]=ws(q.x,q.y);ctx.globalAlpha=Math.max(0,.85*(1-k));ctx.fillStyle=q.c;ctx.beginPath();ctx.arc(x,y,q.s*Z*(1+k*1.6),0,7);ctx.fill()}
@@ -1810,6 +1818,7 @@ function ftOverlay(){const now=performance.now(),dt=Math.min(.05,(now-(ftLT||now
    ctx.globalAlpha=a;ctx.save();ctx.translate(x,y-Math.min(D.t,1)*14);ctx.scale(sc,sc);ctx.font='900 34px '+FF;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=9;ctx.strokeStyle='#FFFFFF';ctx.strokeText('-5,000,000',0,0);ctx.fillStyle='#E81E1E';ctx.fillText('-5,000,000',0,0);ctx.restore();if(D.t>3.1)G.ftDmg=null}
   ctx.globalAlpha=1;ctx.restore()}
  if(G&&G.horn&&G.horn.mv>=0&&G.state=='horn'){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ftHornMovie(dt);ctx.restore();return}
+ if(G&&G.mi&&G.state=='mintro'){ftMIntroDraw(dt)}
  if(G&&G.hcam&&G.state=='hcam'){ftHcamDraw(dt)}
  if(G&&G.fin&&G.state=='finale'){ctx.save();ftFinaleDraw(dt);ctx.restore()}
  if(G&&G.stamp&&G.state=='stamp'){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ftStampDraw(dt);ctx.restore()}
@@ -1911,11 +1920,49 @@ function ftCover(k,n,f,zoom,a){const im=IMG[k];if(!im||!im.width)return;const fw
 function ftCap(txt,a){ctx.globalAlpha=a;ctx.font='900 20px '+FF;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=7;ctx.strokeStyle='rgba(20,12,4,.85)';ctx.strokeText(txt,VW/2,VH*.86);ctx.fillStyle='#FFF3D6';ctx.fillText(txt,VW/2,VH*.86);ctx.globalAlpha=1}
 
 // ---- 笛のムービー ----
+
+/* ---- 最強マリナ登場 → 角笛ムービーへの前置き ---- */
+const MI_PAN=1.4,MI_WALK=3.2,MI_ROAR=1.8,MI_DARK=.5,MI_HOLD=1.6;
+function ftMIntroStart(){const b=G.boss,p=G.p;G.hornWant=0;
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const f of G.fence){x0=Math.min(x0,f.cx);x1=Math.max(x1,f.cx);y0=Math.min(y0,f.cy);y1=Math.max(y1,f.cy)}
+ const cx=(x0+x1)/2,cy=(y0+y1)/2;let dx=cx-b.x,dy=cy-b.y;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
+ const mg=230,inB=(x,y)=>x>x0-mg&&x<x1+mg&&y>y0-mg&&y<y1+mg;let sx=b.x,sy=b.y,dd=0;
+ if(!inB(sx,sy)){while(dd<L&&!inB(b.x+dx*(dd+20),b.y+dy*(dd+20)))dd+=20;sx=b.x+dx*dd;sy=b.y+dy*dd}
+ const wl=Math.max(480,Math.min(dd,650));
+ G.mi={t:0,ax:sx-dx*wl,ay:sy-dy*wl,bx:sx,by:sy,dx,dy,cx0:G.cam.x,cy0:G.cam.y,step:0,h:b.h};
+ b.ox=sx;b.oy=sy;b.x=-99999;b.y=-99999;b.kx=b.ky=0;
+ G.state='mintro';joy=null;$('toast').classList.remove('on');$('banner').classList.remove('on');$('hud').style.visibility='hidden';
+ // 流れていたステージの曲をブツッと止める
+ if(AC&&musBus){const g=musBus.gain,t=AC.currentTime,v=g.value;g.cancelScheduledValues(t);g.setValueAtTime(v,t);g.linearRampToValueAtTime(0,t+.012);g.setValueAtTime(0,t+.7);g.linearRampToValueAtTime(v,t+.75)}
+ SFX(t=>{nz(t,.05,.4,1800,'bandpass',0,{a:.001,q:.7});nz(t,.09,.35,180,'lowpass',0,{a:.001})})}
+function ftStomp(){SFX(t=>{nz(t,.45,.6,85,'lowpass',0,{a:.004});nz(t,.14,.3,320,'lowpass',0,{a:.002})})}
+function ftMIntroDraw(dt){const M=G.mi,b=G.boss,p=G.p;M.t+=dt;const t=M.t,T1=MI_PAN,T2=T1+MI_WALK,T3=T2+MI_ROAR,T4=T3+MI_DARK,T5=T4+MI_HOLD;
+ const sm=k=>{k=Math.max(0,Math.min(1,k));return k*k*(3-2*k)};
+ let mx=M.ax,my=M.ay,pz;
+ if(t<T1){pz=Math.abs(M.dy)>Math.abs(M.dx)*1.3?{k:M.dy>0?'F':'back'}:{k:'walk',f:0,flip:M.dx<0}}
+ else if(t<T2){const k=(t-T1)/MI_WALK;mx=M.ax+(M.bx-M.ax)*k;my=M.ay+(M.by-M.ay)*k;const tt=t-T1;
+  pz=Math.abs(M.dy)>Math.abs(M.dx)*1.3?(M.dy>0?{k:'fwalk',f:Math.floor(tt*12)%12}:{k:'back',bob:1}):{k:'walk',f:Math.floor(tt*10)%8,flip:M.dx<0};
+  const st=Math.floor(tt/.62);if(st>=M.step&&tt<MI_WALK-.2){M.step=st+1;ftStomp();G.shake=Math.max(G.shake||0,.28);burst(mx,my,10,['#FFFFFF','#DDE6EE'],150,.5)}}
+ else{mx=M.bx;my=M.by;const tt=t-T2;pz={k:'froar',f:Math.min(2,Math.floor(tt/.12))%3,shake:tt<1.1?1:0};if(!M.roar){M.roar=1;S.roar&&S.roar();G.shake=.45}}
+ // カメラ:わらびー → マリナ → 歩くマリナを追う
+ const tx=mx,ty=my-M.h*.35;if(t<T1){const e=sm(t/T1);G.cam.x=p.x+(M.ax-p.x)*e;G.cam.y=p.y+(M.ay-M.h*.35-p.y)*e}else{G.cam.x=tx;G.cam.y=ty}
+ if(G.shake>0)G.shake=Math.max(0,G.shake-dt*.6);
+ ftMarinaAt(mx,my,pz,0);
+ ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);
+ // 字幕「最強マリナ女王が現れた!」
+ if(t<T2){const a=Math.min(1,t*4)*Math.min(1,(T2-t)*2.5);ctx.globalAlpha=Math.max(0,a);ctx.font='900 26px '+FF;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=8;ctx.strokeStyle='rgba(40,10,10,.9)';ctx.strokeText('最強マリナ女王が現れた!',VW/2,VH*.2);ctx.fillStyle='#FFD95A';ctx.fillText('最強マリナ女王が現れた!',VW/2,VH*.2);ctx.globalAlpha=1}
+ // 暗転 → 角笛をくわえたマリナ+字幕
+ if(t>=T3){const a=Math.min(1,(t-T3)/MI_DARK);ctx.fillStyle='rgba(8,12,24,'+a+')';ctx.fillRect(0,0,VW,VH);
+  if(t>=T4-.25){const g=ctx.createRadialGradient(VW/2,VH*.45,10,VW/2,VH*.45,VH*.7);g.addColorStop(0,'rgba(60,80,140,'+(.9*Math.min(1,(t-T4+.25)/.4))+')');g.addColorStop(1,'rgba(8,12,24,0)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
+   const w=Math.min(VW*.92,VH*.55),h=w*444/407;ftStrip('horn',9,0,(VW-w)/2,VH*.45-h/2,w,h,Math.min(1,(t-T4+.25)/.4));
+   ftCap('マリナが角笛を取り出した…',Math.min(1,(t-T4)*3)*Math.min(1,(T5-t)*3))}}
+ ctx.restore();
+ if(t>=T5){b.x=M.bx;b.y=M.by;b.st='walk';b.stT=0;G.mi=null;G.shake=0;ftHornStart();G.horn.pre=1}}
 function ftHornStart(){G.hornWant=0;G.horn={T:HORN_T,mv:0};G.state='horn';joy=null;$('toast').classList.remove('on');$('banner').classList.remove('on');$('hud').style.visibility='hidden';ftHornMusic()}
 function ftHornMovie(dt){const H=G.horn;H.mv=(H.a0&&AC&&!muted)?Math.max(0,AC.currentTime-H.a0):H.mv+dt;const t=H.mv,SCN=['hr1','hr3','hr4','hr2','hr5'],S0=FTHS0,SD=FTHBAR;
- ctx.fillStyle='rgba(8,12,24,'+Math.min(1,t/.6)+')';ctx.fillRect(0,0,VW,VH);
- if(t<S0+.3){const g=ctx.createRadialGradient(VW/2,VH*.45,10,VW/2,VH*.45,VH*.7);g.addColorStop(0,'rgba(60,80,140,'+Math.min(.9,t)+')');g.addColorStop(1,'rgba(8,12,24,0)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
-  const f=t<.6?0:Math.min(8,Math.floor((t-.6)/.45)),w=Math.min(VW*.92,VH*.55),h=w*444/407,a=Math.min(1,(t-.3)*3)*(t>S0?Math.max(0,1-(t-S0)/.3):1);ftStrip('horn',9,f,(VW-w)/2,VH*.45-h/2,w,h,Math.max(0,a))}
+ ctx.fillStyle='rgba(8,12,24,'+(H.pre?1:Math.min(1,t/.6))+')';ctx.fillRect(0,0,VW,VH);
+ if(t<S0+.3){const g=ctx.createRadialGradient(VW/2,VH*.45,10,VW/2,VH*.45,VH*.7);g.addColorStop(0,'rgba(60,80,140,'+(H.pre?.9:Math.min(.9,t))+')');g.addColorStop(1,'rgba(8,12,24,0)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
+  const f=t<.6?0:Math.min(8,Math.floor((t-.6)/.45)),w=Math.min(VW*.92,VH*.55),h=w*444/407,a=(H.pre?1:Math.min(1,(t-.3)*3))*(t>S0?Math.max(0,1-(t-S0)/.3):1);ftStrip('horn',9,f,(VW-w)/2,VH*.45-h/2,w,h,Math.max(0,a))}
  for(let i=0;i<5;i++){const s0=S0+i*SD;if(t<s0||t>s0+SD+.35)continue;const k=(t-s0)/SD,a=Math.min(1,(t-s0)/.3)*(t>s0+SD?Math.max(0,1-(t-s0-SD)/.35):1);ftCoverF(SCN[i],9,Math.floor((t-s0)/.18),1+k*.05,a,FTFX[SCN[i]])}
  if(t>S0+.2&&t<S0+SD*2)ftCap('角笛の音色が、世界中にひびきわたる…',Math.min(1,(t-S0-.2)*3)*Math.min(1,(S0+SD*2-t)*3));
 
@@ -1967,7 +2014,7 @@ function ftStampDraw(dt){const M=G.stamp,H=G.house,p=G.p;M.t+=dt;const t=M.t,fro
  // 土ぼこり
  if(any&&Math.random()<.9){G.ftDust=G.ftDust||[];for(let i=0;i<3;i++)if(G.ftDust.length<180){const x=Math.max(front,Math.min(back,G.cam.x+rnd(-VW/2/Z,VW/2/Z)));G.ftDust.push({x,y:rnd(M.y0-200,M.y1+200),vx:rnd(40,120),vy:rnd(-30,-5),t:0,d:rnd(1.2,2.2),c:['#E6DAC6','#CDBBA0','#F4F1EA'][Math.random()*3|0],s:rnd(18,34)})}}
  const vl=G.cam.x-VW/2/Z;if(!M.st&&back<vl-150)M.st={x:G.cam.x+VW/2/Z+140,t:0,v:(VW/Z)/2.4,hit:0};
- if(M.st&&!M.st.done){const s=M.st;s.t+=dt;s.x-=s.v*dt;const w=200*Z,h=w*411/425,bob=Math.abs(Math.sin(s.t*Math.PI/.14))*5*Z,[sx,sy]=ws(s.x,p.y);ftStrip('pizzab',9,Math.floor(s.t/.07),sx-w/2,sy-h*.85-bob,w,h);
+ if(M.st&&!M.st.done){const s=M.st;s.t+=dt;s.x-=s.v*dt;const w=120*Z,h=w*411/425,bob=Math.abs(Math.sin(s.t*Math.PI/.14))*3*Z,[sx,sy]=ws(s.x,p.y);ftStrip('pizzab',9,Math.floor(s.t/.07),sx-w/2,sy-h*.82-bob,w,h);
   if(!s.hit&&s.x<p.x+30){s.hit=1;FTE.bishi();pop(p.x,p.y-90,'ビシッ!',{c:'#FFE36A',s:36,big:1,d:1.3});burst(p.x,p.y-30,18,['#FFE36A','#FFFFFF'],260,.6);p.hurt=.4;G.shake=.22}
   if(s.x<vl-260)s.done=1}
  if(!M.st||!M.st.done)any=true;
