@@ -417,7 +417,7 @@ function calcPlay(){bgm(true);$('rv').classList.remove('on');$('nc').classList.r
  $('cE').innerHTML=mz?'<small>WAVE</small>'+R.w:R.ok?Math.floor(R.t/60)+'<small>分</small>'+String(R.t%60).padStart(2,'0')+'<small>秒</small>':'失敗';
  $('cS').textContent=SM.SN[R.st]+(mz?' でたどりついたWAVE':R.ok?' のクリアタイム':' (進んだ分 '+R.p+'%)');
  $('l1a').textContent=mz?'たどりついたWAVE':R.ok?'基準タイム '+jt(SM.BASE[R.st])+' ÷ '+jt(R.t):'失敗したとき';$('l1b').textContent=mz?'× '+R.w:R.ok?'× '+(SM.BASE[R.st]/R.t).toFixed(3):'× 0.800';
- $('l2').querySelector('span').textContent=mz?'湖の村のがんばり度':'がんばり度';$('l2b').textContent='× '+(mz||R.ok?100:R.p)+'%';$('l3').querySelector('span').textContent=fl?'クリアボーナスつき':'えがお係数';$('l3').querySelector('b').textContent=mz?'× 160,000':'× 2,000,000';
+ $('l2').querySelector('span').textContent=mz?'春の村のがんばり度':'がんばり度';$('l2b').textContent='× '+(mz||R.ok?100:R.p)+'%';$('l3').querySelector('span').textContent=fl?'クリアボーナスつき':'えがお係数';$('l3').querySelector('b').textContent=mz?'× 160,000':'× 2,000,000';
  ['l1','l2','l3','cline','cpw','cgo'].forEach(x=>$(x).classList.remove('on'));$('cpw').classList.remove('done');$('cP').textContent='';$('cvb').style.visibility='visible';setTimeout(runCalc,250)}
 function runCalc(){[['l1',400],['l2',850],['l3',1300],['cline',1750]].forEach(([x,t])=>setTimeout(()=>{$(x).classList.add('on');se('pop')},t));
  setTimeout(()=>{$('cpw').classList.add('on');const from=R.st=='mz'?R.w:R.ok?+mmss(R.t).replace(':',''):Math.max(1,R.p);$('cP').textContent=fmt(from);
