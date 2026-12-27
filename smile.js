@@ -34,6 +34,8 @@ const nB=pw=>pw<1e8?4:pw<136e6?5:pw<176e6?6:pw<24e7?7:8;
 function play(r){try{const D=load();if(D.play.used)return;const pw=pwOf(r);if(!D.play.rec||pw>pwOf(D.play.rec)){D.play.rec=r;save(D)}}catch(e){}}
 const ready=D=>charge(D).n+(D.play.rec&&!D.play.used?1:0)+(D.pend?1:0);
 const img=(k,s)=>'img/sm/'+k+'_'+s+'.webp',rnd=a=>a[Math.floor(Math.random()*a.length)];
+/* 「○○笑」は「○○えみ」と読む。絵に名札が書いてある種類は、鏡文字になるので左右反転しない */
+const nm=(k,s)=>KM[k].s[(s||1)-1].replace(/笑$/,'<ruby>笑<rt>えみ</rt></ruby>'),canFlip=k=>k=='normal'||k=='star'||k=='pizza';
 const make=(k,s,nat)=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),k,s,nat:nat||rnd(NATK),d:day()});
 const pet=D=>{D=D||load();return D.box.find(b=>b.id==D.pet)||null};
 const fmt=n=>Math.round(n).toLocaleString('en-US');
@@ -50,4 +52,4 @@ function end(q){if(!T)return;const t=T;T=null;clearInterval(t.iv);t.e.remove();i
 /* ---- 本編の中で開いたページのつなぎ(BGMと音の設定は本編が持つ) ---- */
 let P=null;try{if(window.parent!==window&&parent.WARA)P=parent.WARA}catch(e){}
 if(P){const r=document.documentElement;const q=()=>{r.style.setProperty('--sat',P.sat()+'px');r.style.setProperty('--sab',P.sab()+'px')};q();if(P.pwa())r.classList.add('pwa')}
-return{TEST,KINDS,KM,RIGHT,AX,NAT,NATK,eff,day,load,save,charge,useCharge,left,CMAX,H4,BASE,SN,MZW,CLR,GOAL,pwOf,nB,play,ready,img,make,pet,fmt,rnd,talk,P}})();
+return{TEST,KINDS,KM,RIGHT,AX,NAT,NATK,eff,day,load,save,charge,useCharge,left,CMAX,H4,BASE,SN,MZW,CLR,GOAL,pwOf,nB,play,ready,img,nm,canFlip,make,pet,fmt,rnd,talk,P}})();

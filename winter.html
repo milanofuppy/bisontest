@@ -548,6 +548,7 @@ IMG.wara.onload=()=>WF=tint(IMG.wara,'#fff');
 IMG.bison.onload=()=>{const B=IMG.bison;BI={n:B,s:tint(B,'rgba(90,150,255,.42)'),c:tint(B,'rgba(224,98,58,.3)'),g:tint(B,'rgba(58,42,30,.4)'),boss:tint(B,'rgba(120,40,110,.25)'),f:tint(B,'#fff')}};
 
 /* ================= audio ================= */
+const zg=c=>{const g=c.createGain();g.gain.value=0;return g};
 let AC=null,muted=true,noiseBuf=null,master=null,musBus=null,sfxBus=null;
 function audioInit(){if(AC)return;try{AC=window.__AC||new (window.AudioContext||window.webkitAudioContext)();window.__AC=AC;master=AC.createGain();master.gain.value=.9;
  const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;master.connect(comp).connect(AC.destination);
@@ -556,9 +557,9 @@ function audioInit(){if(AC)return;try{AC=window.__AC||new (window.AudioContext||
 const NF=n=>{const m=/^([A-G])(#?)(\d)$/.exec(n);const i={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]?1:0);return 440*Math.pow(2,(i-9)/12+(+m[3]-4))};
 const oct=(n,o)=>n.replace(/\d/,d=>+d+o);
 function env(g,t,a,v,d,shape){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);if(shape=='lin')g.gain.linearRampToValueAtTime(.0001,t+d);else g.gain.exponentialRampToValueAtTime(.0001,t+d)}
-function osc(type,f,t,d,v,bus,{a=.005,f2,filt,q=1,det=0,shape}={}){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.detune.value=det;if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.9);env(g,t,a,v,d,shape);
+function osc(type,f,t,d,v,bus,{a=.005,f2,filt,q=1,det=0,shape}={}){if(!AC)return;const o=AC.createOscillator(),g=zg(AC);o.type=type;o.frequency.setValueAtTime(f,t);o.detune.value=det;if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.9);env(g,t,a,v,d,shape);
  let n=o;if(filt){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=filt;fl.Q.value=q;o.connect(fl);n=fl}n.connect(g).connect(bus||sfxBus);o.start(t);o.stop(t+d+.05)}
-function nz(t,d,v,fq,type='bandpass',bus,{a=.002,f2,q=1}={}){if(!AC)return;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseBuf;f.type=type;f.frequency.setValueAtTime(fq,t);f.Q.value=q;if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+d);env(g,t,a,v,d);s.connect(f).connect(g).connect(bus||sfxBus);s.start(t,Math.random()*.5);s.stop(t+d+.05)}
+function nz(t,d,v,fq,type='bandpass',bus,{a=.002,f2,q=1}={}){if(!AC)return;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=zg(AC);s.buffer=noiseBuf;f.type=type;f.frequency.setValueAtTime(fq,t);f.Q.value=q;if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+d);env(g,t,a,v,d);s.connect(f).connect(g).connect(bus||sfxBus);s.start(t,Math.random()*.5);s.stop(t+d+.05)}
 const now=()=>AC?AC.currentTime:0;
 const SFX=(fn)=>{if(!AC||muted)return;fn(now())};
 const S={
@@ -623,7 +624,7 @@ const I={
  hat:(t,open,v=.025)=>nz(t,open?.14:.03,v,9000,'highpass',MB()),
  snare:(t,v=.08)=>{nz(t,.12,v,2200,'bandpass',MB());osc('triangle',190,t,.08,v*.6,MB(),{f2:120})},
  sub:(n,t,d,v=.09)=>{osc('sawtooth',NF(n),t,d,v,MB(),{filt:420,a:.004});osc('sine',NF(n)/2,t,d,v*.8,MB())},
- saws:(ch,t,beat,v=.022)=>{if(!AC)return;const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=2600;const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+beat*.38);g.gain.linearRampToValueAtTime(v*.55,t+beat*.92);g.gain.linearRampToValueAtTime(.0001,t+beat);fl.connect(g).connect(MB());
+ saws:(ch,t,beat,v=.022)=>{if(!AC)return;const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=2600;const g=zg(AC);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+beat*.38);g.gain.linearRampToValueAtTime(v*.55,t+beat*.92);g.gain.linearRampToValueAtTime(.0001,t+beat);fl.connect(g).connect(MB());
   for(const n of ch)for(const dt of[-14,0,14]){const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=NF(oct(n,1));o.detune.value=dt;o.connect(fl);o.start(t);o.stop(t+beat+.02)}},
  arp:(n,t,v=.016)=>osc('square',NF(n),t,.11,v,MB(),{filt:2600}),
  pad:(ch,t,d,v=.018)=>ch.forEach(n=>osc('sawtooth',NF(oct(n,1)),t,d,v,MB(),{a:.4,filt:900,shape:'lin'})),
@@ -631,7 +632,7 @@ const I={
  crash:t=>nz(t,1.4,.09,4000,'highpass',MB()),
  siren:t=>{osc('square',660,t,.9,.02,MB(),{f2:990,filt:2200,a:.05});osc('square',990,t+.9,.9,.02,MB(),{f2:660,filt:2200})},
  reese:(n,t,d)=>{osc('sawtooth',NF(n),t,d,.05,MB(),{filt:650,det:-12});osc('sawtooth',NF(n),t,d,.05,MB(),{filt:650,det:12})},
- fue:(n,t,d,v=.06)=>{if(!AC)return;const f=NF(n),o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f*.96,t);o.frequency.linearRampToValueAtTime(f,t+.07);
+ fue:(n,t,d,v=.06)=>{if(!AC)return;const f=NF(n),o=AC.createOscillator(),g=zg(AC),l=AC.createOscillator(),lg=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f*.96,t);o.frequency.linearRampToValueAtTime(f,t+.07);
   l.frequency.value=5.2;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.014,t+d*.7);l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.setValueAtTime(v,t+d*.75);g.gain.linearRampToValueAtTime(.0001,t+d);
   o.connect(g).connect(MB());o.start(t);l.start(t);o.stop(t+d+.05);l.stop(t+d+.05);osc('triangle',f*2,t,d,v*.07,MB(),{a:.06,shape:'lin'});nz(t,.14,v*.45,f*2.2,'bandpass',MB(),{q:4})},
  koto:(n,t,v=.045)=>{const f=NF(n);osc('triangle',f,t,.9,v,MB(),{filt:5000});osc('sawtooth',f*1.003,t,.2,v*.35,MB(),{filt:3200});osc('sine',f*3,t,.1,v*.18,MB())},
@@ -650,8 +651,8 @@ const W={
  cel:(n,t,v=.03)=>{const f=NF(n);osc('sine',f*2,t,1.6,v,MB());osc('sine',f*8,t,.25,v*.18,MB());osc('triangle',f*4,t,.5,v*.12,MB())},
  bells:(t,v=.01)=>{for(let i=0;i<4;i++)nz(t+i*.035,.06,v*(1-i*.2),8500,'highpass',MB())},
  wind:(t,d,v=.02)=>nz(t,d,v,500,'bandpass',MB(),{a:d*.45,f2:1100,q:2.5}),
- pc:(n,t,d,v=.5)=>{const g=GB();if(!g)return;const f=NF(n);for(const[m,ty,dt]of[[1,'sawtooth',-7],[1,'square',7],[1.4983,'sawtooth',0],[2,'sawtooth',5]]){const o=AC.createOscillator(),e=AC.createGain();o.type=ty;o.frequency.value=f*m;o.detune.value=dt;e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(v*.25,t+.004);e.gain.setValueAtTime(v*.25,t+d*.8);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e).connect(g);o.start(t);o.stop(t+d+.02)}},
- lead:(n,t,d,v=.35)=>{const g=GB();if(!g)return;const f=NF(n),o=AC.createOscillator(),e=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.type='sawtooth';o.frequency.value=f;l.frequency.value=6;lg.gain.value=f*.012;l.connect(lg).connect(o.frequency);e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(v*.3,t+.01);e.gain.setValueAtTime(v*.3,t+d*.85);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e).connect(g);o.start(t);l.start(t);o.stop(t+d+.02);l.stop(t+d+.02)},
+ pc:(n,t,d,v=.5)=>{const g=GB();if(!g)return;const f=NF(n);for(const[m,ty,dt]of[[1,'sawtooth',-7],[1,'square',7],[1.4983,'sawtooth',0],[2,'sawtooth',5]]){const o=AC.createOscillator(),e=zg(AC);o.type=ty;o.frequency.value=f*m;o.detune.value=dt;e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(v*.25,t+.004);e.gain.setValueAtTime(v*.25,t+d*.8);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e).connect(g);o.start(t);o.stop(t+d+.02)}},
+ lead:(n,t,d,v=.35)=>{const g=GB();if(!g)return;const f=NF(n),o=AC.createOscillator(),e=zg(AC),l=AC.createOscillator(),lg=AC.createGain();o.type='sawtooth';o.frequency.value=f;l.frequency.value=6;lg.gain.value=f*.012;l.connect(lg).connect(o.frequency);e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(v*.3,t+.01);e.gain.setValueAtTime(v*.3,t+d*.85);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e).connect(g);o.start(t);l.start(t);o.stop(t+d+.02);l.stop(t+d+.02)},
  kick:(t,v=.5)=>{osc('sine',150,t,.16,v,MB(),{f2:45});nz(t,.012,.12,4000,'bandpass',MB())},
  snare:(t,v=.16)=>{nz(t,.16,v,1900,'bandpass',MB(),{q:.8});osc('triangle',200,t,.09,v*.7,MB(),{f2:150});nz(t,.08,v*.6,6000,'highpass',MB())},
  tom:(t,f=120,v=.3)=>osc('sine',f,t,.3,v,MB(),{f2:f*.6}),
@@ -719,10 +720,10 @@ const VM=(()=>{let bus=null,noise=null;
 const NF=n=>{const m=/^([A-G])(#?)(\d)$/.exec(n);return 440*Math.pow(2,({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]?1:0)-9)/12+(+m[3]-4))};
 const oct=(n,o)=>n.replace(/\d/,d=>+d+o);const rnd=(a,b)=>a+Math.random()*(b-a);
 function env(g,t,a,v,d,lin){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);if(lin)g.gain.linearRampToValueAtTime(.0001,t+d);else g.gain.exponentialRampToValueAtTime(.0001,t+d)}
-function osc(type,f,t,d,v,{a=.005,f2,filt,q=1,det=0,lin,vib}={}){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.detune.value=det;if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.9);env(g,t,a,v,d,lin);
+function osc(type,f,t,d,v,{a=.005,f2,filt,q=1,det=0,lin,vib}={}){const o=AC.createOscillator(),g=zg(AC);o.type=type;o.frequency.setValueAtTime(f,t);o.detune.value=det;if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.9);env(g,t,a,v,d,lin);
  if(vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5.5;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*vib,t+d*.6);l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+d+.05)}
  let n=o;if(filt){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=filt;fl.Q.value=q;o.connect(fl);n=fl}n.connect(g).connect(bus);o.start(t);o.stop(t+d+.05)}
-function nz(t,d,v,fq,type='bandpass',{a=.002,f2,q=1}={}){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noise;f.type=type;f.frequency.setValueAtTime(fq,t);f.Q.value=q;if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+d);env(g,t,a,v,d);s.connect(f).connect(g).connect(bus);s.start(t,Math.random()*.5);s.stop(t+d+.05)}
+function nz(t,d,v,fq,type='bandpass',{a=.002,f2,q=1}={}){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=zg(AC);s.buffer=noise;f.type=type;f.frequency.setValueAtTime(fq,t);f.Q.value=q;if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+d);env(g,t,a,v,d);s.connect(f).connect(g).connect(bus);s.start(t,Math.random()*.5);s.stop(t+d+.05)}
 const CH={'B':['B2','D#3','F#3'],C:['C3','E3','G3'],Dm:['D3','F3','A3'],Em:['E3','G3','B3'],F:['F3','A3','C4'],G:['G3','B3','D4'],Am:['A2','C3','E3'],Bb:['A#2','D3','F3'],E:['E3','G#3','B3'],D:['D3','F#3','A3'],Gm:['G2','A#2','D3'],Eb:['D#3','G3','A#3'],B:['B2','D#3','F#3'],Cm:['C3','D#3','G3'],A:['A2','C#3','E3'],'A#':['A#2','D3','F3']};
 const M=s=>s.replace(/\|/g,' ').split(/\s+/).filter(Boolean);
 /* ---- instruments (all soft-edged, no harsh highs) ---- */

@@ -244,7 +244,7 @@ html.pwa #app{height:100dvh}
 .tb{border:2px solid var(--ink);border-radius:10px;background:#fff;font-size:11px;font-weight:900;padding:4px 8px;margin-left:auto}
 #rvt .sn{font-size:13px;font-weight:800;color:#7A5E44}
 #rvt .neff{margin-top:2px}.neff u{margin:3px 2px 0}
-.bis .nw{font-size:22px}#ron{line-height:1.3;text-align:center}#ron small{font-size:12px}
+.bis .nw{font-size:22px}body.tku #rvb{top:29%}body.tku #rvt{top:48%}#rvb,#rvt{transition:top .3s}ruby{ruby-position:over}rt{font-size:.58em;font-weight:900;line-height:1;letter-spacing:0;-webkit-text-stroke:0}#ron{line-height:1.3;text-align:center}#ron small{font-size:12px}
 </style></head><body>
 <div id="app">
  <!-- 単色の青:バイソンパワー計算 / 教授コーナー / 発表 -->
@@ -302,22 +302,25 @@ const $=id=>document.getElementById(id);
 const {KINDS,KM,NAT,P:WP}=SM,fmt=SM.fmt;const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const PRE=['そういえば、','ちなみに、','あっ、'];
 const TRIV=[
- ['b','バイソンは牛の仲間で、食べた草をもう一度口にもどして、ゆっくりかみ直すんだって。…わたしもゆっくり食べたいな。'],
+ ['b','バイソンは牛の仲間で、食べた草をもう一度口にもどして、ゆっくりかみ直すんだって。…ぼくもゆっくり食べたいなぁ。'],
  ['b','バイソンの鳴き声は「ブオー」っていう低い声なんだって。遠くまでひびくらしいよ。'],
- ['b','オスのバイソンは、肩の高さが大人の背たけくらいまであるんだって。近くで見たら大きいよね。'],
+ ['b','オスのバイソンは、肩の高さが大人の背たけくらいまであるんだって。近くで見たら、すごい迫力だよ。'],
  ['b','バイソンの肩のもりあがりは、重たい頭をささえる大きな筋肉なんだって。'],
+ ['b','バイソンは、冬になると雪を食べて水分をとるんだって。…味はついてないらしいよ。'],
  ['n','脳の重さは体の2%くらいなのに、エネルギーは20%くらい使うんだって。…どうりで、おなかがすくわけだ。'],
  ['n','脳そのものは、痛みを感じないんだって。…じゃあ、この痛みはなに? あぁ、、脳がいたい…'],
- ['n','寝ているあいだに、脳はその日の記憶を整理しているらしいよ。だから寝るのは、りっぱな研究。…おやすみ。'],
- ['n','人の脳には、神経細胞が860億個くらいあるんだって。…かぞえようとしたら、脳がいたい。'],
- ['n','右の脳は体の左がわを、左の脳は体の右がわを動かしているんだって。…こんがらがって、脳がいたい。'],
+ ['n','寝ているあいだに、脳はその日の記憶を整理しているらしいよ。だから寝るのは、りっぱな研究なんだ。'],
+ ['n','人の脳には、神経細胞が860億個くらいあるんだって。…12個まで数えて、あきらめたよ。'],
+ ['n','右の脳は体の左がわを、左の脳は体の右がわを動かしているんだって。…いま、どっちの手をあげたか、わからなくなった。'],
  ['n','自分でくすぐってもくすぐったくないのは、脳が先に「くるぞ」って知ってるからなんだって。'],
  ['n','冷たいものを急に食べると頭がキーンとするよね。あれ、本当に「アイスクリーム頭痛」っていう名前なんだよ。あぁ、、脳がいたい…'],
- ['n','脳は、7〜8割くらいが水分なんだって。…お水、のもうね。'],
- ['n','いちばん集中しているときより、ぼーっとしているときに、いいことを思いつく人も多いらしいよ。…ふぁ。'],
+ ['n','いちばん集中しているときより、ぼーっとしているときに、いいことを思いつく人も多いらしいよ。…だからぼくは、いつもぼーっとしてるんだ。'],
+ ['w','ぼくの趣味は、水を1日に4L飲むことなんだ。…まねはしなくていいからね。'],
+ ['w','大人の体は、だいたい6割が水なんだって。…ぼくは、もうちょっと多いかも。'],
+ ['w','脳は、7〜8割くらいが水分なんだって。…そうだ。水、飲まなきゃ。'],
  ['s','笑顔はうつるんだって。だから、みんなマリナのまわりに集まるのかもね。'],
- ['s','口角を上げるだけで、気分が少し明るくなるって説があるよ。…ふふ。'],
- ['s','誰かといっしょにごはんを食べると、笑顔が増えるんだって。ピクニック、いいよね。'],
+ ['s','口角を上げるだけで、気分が少し明るくなるって説があるよ。'],
+ ['s','誰かといっしょにごはんを食べると、笑顔が増えるんだって。ピクニック、いいよなぁ。'],
  ['f','FANZAって、2018年に「DMM.R18」から名前が変わったんだって。…知ってた?'],
  ['f','FANZAには、同人作品のコーナーもあるらしいよ。…研究熱心な人もいるんだね。'],
  ['u','脳のしわは、ダジャレを1回言うたびに、1本ふえるんだって。'],['u','バイソンは、マリナに名前を呼ばれると、角が3ミリのびるんだって。'],
@@ -350,7 +353,7 @@ function saveImg(src,name,btn){const im=new Image();im.onload=()=>{const c=docum
 
 /* ===== 画面切替 ===== */
 function show(id){['np','fv','hb','bp','box'].forEach(x=>$(x).classList.toggle('on',x===id));document.body.classList.toggle('tl',id==='fv');document.body.classList.toggle('bl',id==='np'&&$('rv').classList.contains('on'))}
-const imgOf=o=>SM.img(o.k,o.s),dk=o=>o.k+'_'+o.s,known=o=>!!D.dex[dk(o)],flip=o=>!!SM.RIGHT[dk(o)];
+const imgOf=o=>SM.img(o.k,o.s),dk=o=>o.k+'_'+o.s,known=o=>!!D.dex[dk(o)],flip=o=>SM.canFlip(o.k)&&((o.x>MX)!==!!SM.RIGHT[dk(o)]);
 /* ===== 教授 ===== */
 let tq=[],tdone=null,typing=null;
 function talk(lines,cb){tq=lines.slice();tdone=cb;$('talk').classList.add('on');$('tapcatch').classList.add('on');nextLine()}
@@ -358,20 +361,23 @@ function nextLine(){se('click');if(typing){clearInterval(typing);typing=null;$('
  if(!tq.length){$('talk').classList.remove('on');$('tapcatch').classList.remove('on');const f=tdone;tdone=null;f&&f();return}
  const s=tq.shift(),el=$('tx');el.dataset.full=s;el.textContent='';let i=0;typing=setInterval(()=>{i++;el.textContent=s.slice(0,i);if(i>=s.length){clearInterval(typing);typing=null}},28)}
 $('tapcatch').onclick=nextLine;$('talk').onclick=nextLine;
+const SKL='種別によってスキルが変わるよ。性格は能力のバフ/デバフに影響するよ。';
 const TUT=['やあ…ノポリだよ。ふぁ…。笑顔リサーチへようこそ。',
- 'マリナとバイソンたちはね、実は毎日ひみつの広場で、笑顔でのんびり過ごしてるんだ。わたしは、その笑顔を研究してるの。',
+ 'マリナとバイソンたちは、実は毎日ひみつの広場で、笑顔でのんびり過ごしてるんだよ。ぼくは、その笑顔を研究してるんだ。',
  'リサーチは2つあるよ。1つ目は「4時間リサーチ」。4時間ごとに1回たまって、3回分までためておけるんだ。',
  '2つ目は「プレイリサーチ」。ゲームで1回遊ぶと、その日のいちばんいい記録で、1日1回できるよ。',
- 'どっちも「バイソンパワー」、つまりBPが高いほど、バイソンがたくさん集まるんだ。いっぱい考えたら…あぁ、、脳がいたい…',
- 'わからないことがあったら「教授に聞く」をおしてね。じゃあ、はじめよう。'];
+ 'どっちも「バイソンパワー」、つまりBPが高いほど、バイソンがたくさん集まるんだ。',
+ 'わからないことがあったら「教授に聞く」をおしてね。…いっぱい話したら、あぁ、、脳がいたい…'];
 const TUTR=['4時間リサーチのBPは、このルーレットで決めるよ。','「スタート」で回って「ストップ」でゆっくり止まる。すべる長さはいつも同じだから、よく見ればねらえるかも。','黄色いマスは8匹。…となりは5匹だけどね。ふふ。'];
 const TUTF=['ここがひみつの広場だよ。スワイプで見わたして、バイソンを見つけたらタップしてね。','ミニバイソンルーレットで「ゲット!」に止まれば、バイソンボックスに入るよ。はじめて見る笑顔には「NEW」がついてるよ。'];
-const TUTP=['つかまえた子は「バイソンボックス」にいるよ。気に入った子を「ペット」にすると、タイトルでわらびーのとなりに来てくれるんだ。','水やりバイソンには、そのペットがいっしょに来るよ。能力は種類で、とくいなことは性格で変わるんだ。','性格が合わないときは「ミント」。3匹をわたしに送ってくれたら、お礼に1つあげるね。','ミントを使うと、好きな1匹の性格を1回ひきなおせるよ。…説明しすぎて、脳がいたい…'];
-const ASK=[['リサーチは、いつできるの?',['4時間リサーチは、4時間ごとに1回分たまるよ。3回分までためておけるから、寝てるあいだもだいじょうぶ。','プレイリサーチは1日1回。どのステージでも、クリアするか、家がこわされるまで遊ぶとできるようになるよ。日付は朝の4時に変わるんだ。']],
- ['何匹あつまるの?',['BPで決まるよ。1億より下なら4匹、そこからふえて、2億4千万をこえると8匹。それがいちばん多いんだ。','プレイリサーチは、クリアしていれば、どんなに時間がかかっても6匹以上。リサーチの前に、もう一度遊んで記録をよくするのもいいね。']],
- ['★ってなに?',['★は、笑顔のめずらしさ。1種類につき4つの笑顔があって、★が多いほど出にくいんだ。','BPが高いと、★の多い笑顔が少し出やすくなるよ。★で能力の強さは変わらないから、安心してね。']],
- ['ペットと性格のこと',TUTP.slice(0,2).concat(['▲がついたものはとくいになって、▼はにがてになるよ。同じ種類でも、性格でけっこう変わるんだ。'])],
- ['ミントのこと',['ボックスの「教授に送る」で、3匹送ってくれるとミントが1つもらえるよ。送った子は、わたしが広場まで送りとどけるね。','ミントを使うと性格を1回ひきなおせるよ。前の性格と新しい性格、好きなほうを選んでいいからね。','だいじな子は「ロック」しておくと、まちがって送ることがないよ。']]];
+const TUTN=['バイソンの笑い方には、1つずつ名前があるんだ。','ふせたまま笑うのが「ふせ笑(えみ)」、のびをしながら笑うのが「のび笑(えみ)」。…かっこわらい、じゃないよ。','1つの種類に4つの笑顔があるから、ぜんぶ見つけてね。'];
+const TUTP=['つかまえた子は「バイソンボックス」にいるよ。気に入った子を「ペット」にすると、タイトルでわらびーのとなりに来てくれるんだ。','水やりバイソンには、そのペットがいっしょに来るよ。'+SKL,'性格が合わないときは「ミント」。3匹をぼくに送ってくれたら、お礼に1つあげるよ。','ミントを使うと、好きな1匹の性格を1回ひきなおせるよ。…ふぅ。のどがかわいた。水、飲まなきゃ。'];
+const ASK=[['リサーチは、いつできるの?',['4時間リサーチは、4時間ごとに1回分たまるよ。3回分までためておけるから、寝てるあいだもだいじょうぶ。','プレイリサーチは1日1回。どのステージでも、クリアするか、家がこわされるまで遊ぶとできるようになるよ。日付は朝の4時に変わるんだ。','…ぼくも4時間ごとに起きてるよ。ほんとだよ。']],
+ ['何匹あつまるの?',['BPで決まるよ。1億より下なら4匹、そこからふえて、2億4千万をこえると8匹。それがいちばん多いんだ。','プレイリサーチは、クリアしていれば、どんなに時間がかかっても6匹以上。リサーチの前に、もう一度遊んで記録をよくするのもいいよ。']],
+ ['「○○笑(えみ)」ってなに?',TUTN],
+ ['★ってなに?',['★は、笑顔のめずらしさ。1種類につき4つの笑顔があって、★が多いほど出にくいんだ。','BPが高いと、★の多い笑顔が少し出やすくなるよ。★で能力の強さは変わらないから、安心してね。','…ぼくの笑顔? ★5だよ。まだだれも見てないからね。']],
+ ['ペットと性格のこと',[TUTP[0],'水やりバイソンには、そのペットがいっしょに来るよ。'+SKL,'▲がついた能力はバフで上がって、▼はデバフで下がるよ。同じ種別でも、性格でけっこう変わるんだ。']],
+ ['ミントのこと',['ボックスの「教授に送る」で、3匹送ってくれるとミントが1つもらえるよ。送った子は、ぼくが広場まで送りとどけるよ。','ミントを使うと性格を1回ひきなおせるよ。前の性格と新しい性格、好きなほうを選んでいいからね。','だいじな子は「ロック」しておくと、まちがって送ることがないよ。']]];
 /* ===== 入り口 ===== */
 let PW=0,R=null;const todayGot=[];
 function bye(){if(WP)WP.close();else location.href='index.html'}
@@ -383,7 +389,7 @@ const recTx=r=>SM.SN[r.st]+' '+(r.st=='mz'?'WAVE '+r.w:r.ok?jt(r.t):'失敗(進�
 function hubTick(){if(!$('hb').classList.contains('on'))return;const c=SM.charge(D),l=Math.ceil(SM.left(D)/1000),pd=D.pend;[...document.querySelectorAll('.pips i')].forEach((e,i)=>e.classList.toggle('on',i<c.n));
  $('chT').textContent=c.n>=SM.CMAX?'まんたん!':'つぎまで '+Math.floor(l/3600)+':'+String(Math.floor(l%3600/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');
  $('goA').disabled=c.n<1&&!pd;$('goA').textContent=pd?'リサーチのつづきへ ▶':'BPルーレットへ ▶';if(pd)$('goB').disabled=true;
- const s=pd?'リサーチのとちゅうだったみたいだね。つづきからできるよ。':c.n?'バイソンたちが、広場にあつまってるよ。見にいく?':D.play.rec&&!D.play.used?'今日の記録で、リサーチができるよ。':'いまは、みんなお昼寝中。…わたしも、ふぁ…';if($('hbs').textContent!==s)$('hbs').textContent=s}
+ const s=pd?'リサーチのとちゅうだったみたいだね。つづきからできるよ。':c.n?'バイソンたちが、広場にあつまってるよ。見にいく?':D.play.rec&&!D.play.used?'今日の記録で、リサーチができるよ。':'いまは、みんなお昼寝中。…ぼくも、ふぁ…';if($('hbs').textContent!==s)$('hbs').textContent=s}
 setInterval(hubTick,1000);
 $('hbx').onclick=()=>{se('click');bye()};
 $('goA').onclick=()=>{se('click');D=SM.load();if(D.pend){if(D.pend.pw)return resume();}else{if(!SM.useCharge(D))return hub();D.pend={pw:0,src:'r'};save()}openBP()};
@@ -446,7 +452,7 @@ function startField(){show('fv');
  trees=[];guard=0;while(trees.length<26&&guard++<5000){const x=60+Math.random()*(WW-120),y=200+Math.random()*(WH-200);
   if(Math.hypot(x-MX,(y-MY)*1.2)<420||!far(x,y,list,170)||!far(x,y,trees,190))continue;trees.push({x,y,s:.75+Math.random()*.6})}
  trees.forEach(t=>{const d=document.createElement('div');d.className='tree';d.style.left=t.x+'px';d.style.top=t.y+'px';d.style.width=(110*t.s)+'px';d.style.zIndex=Math.round(t.y);d.innerHTML='<img src="img/tree.webp" alt="">';w.appendChild(d)});
- list.forEach((o,i)=>{const d=document.createElement('div');d.className='bis'+((o.x>MX)!==flip(o)?' flip':'')+(o.done===2?' away':'');d.style.left=o.x+'px';d.style.top=o.y+'px';d.style.zIndex=Math.round(o.y);d.dataset.i=i;d.innerHTML='<img src="'+imgOf(o)+'" alt="">';o.el=d;if(o.done===1)gotTag(o);if(o.done===2)d.style.display='none';w.appendChild(d)});
+ list.forEach((o,i)=>{const d=document.createElement('div');d.className='bis'+(flip(o)?' flip':'')+(o.done===2?' away':'');d.style.left=o.x+'px';d.style.top=o.y+'px';d.style.zIndex=Math.round(o.y);d.dataset.i=i;d.innerHTML='<img src="'+imgOf(o)+'" alt="">';o.el=d;if(o.done===1)gotTag(o);if(o.done===2)d.style.display='none';w.appendChild(d)});
  marks();
  cam={x:MX,y:MY-190,s:vw()/(WW*.36)};applyCam();
  $('fpw').textContent=fmt(PW);$('hud').style.opacity=0;$('hint').classList.remove('on');['zbtn','camB','skB'].forEach(x=>$(x).classList.remove('on'));canTouch=false;
@@ -471,14 +477,14 @@ function zoomAt(ns,mx,my){const wx=cam.x+(mx-vw()/2)/cam.s,wy=cam.y+(my-vh()/2)/
 $('zin').onclick=()=>{se('click');zoomAt(cam.s*1.35,vw()/2,vh()/2)};$('zout').onclick=()=>{se('click');zoomAt(cam.s/1.35,vw()/2,vh()/2)};
 addEventListener('resize',()=>{if($('fv').classList.contains('on'))applyCam()});
 /* ===== バイソンルーレット(結果発表動画と同じ盤面) ===== */
-const SEGS=[[0,144,'ゲット!',1],[144,180,'✕',0],[180,324,'ゲット!',1],[324,360,'✕',0]];
+const SEGS=[[0,144,'ゲット!',1],[144,180,'にげる',0],[180,324,'ゲット!',1],[324,360,'にげる',0]];
 const disc=new Image();disc.src='img/disc.webp';
 function drawWheel(ang,hl){const cv=$('rw'),c=cv.getContext('2d'),W=cv.width,R=W/2-40,rad=d=>d*Math.PI/180;c.clearRect(0,0,W,W);c.save();c.translate(W/2,W/2+14);
  c.fillStyle='#0d0d0f';c.beginPath();c.arc(0,0,R+18,0,7);c.fill();c.save();c.rotate(rad(ang));
  SEGS.forEach(([a,b,l,h],i)=>{c.beginPath();c.moveTo(0,0);c.arc(0,0,R,rad(a-90),rad(b-90));c.closePath();c.fillStyle=i===hl?'#F2C14E':(h?(i?'#3d2a1c':'#352418'):'#22222a');c.fill();c.strokeStyle='#8B5A2B';c.lineWidth=4;c.stroke()});
  c.strokeStyle='rgba(255,255,255,.06)';c.lineWidth=2;for(let r=R*.42;r<R;r+=14){c.beginPath();c.arc(0,0,r,0,7);c.stroke()}
- SEGS.forEach(([a,b,l,h],i)=>{c.save();c.rotate(rad((a+b)/2));c.translate(0,-R*(h?.7:.78));c.textAlign='center';c.textBaseline='middle';c.font='900 '+(h?R*.17:R*.13)+'px "Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif';
-  c.lineWidth=6;c.strokeStyle='#000';c.strokeText(l,0,0);c.fillStyle=i===hl?'#1f2027':h?'#F4EBDD':'#9FD0FF';if(i===hl){c.lineWidth=0}c.fillText(l,0,0);c.restore()});
+ SEGS.forEach(([a,b,l,h],i)=>{c.save();c.rotate(rad((a+b)/2));c.translate(0,-R*(h?.7:.78));c.textAlign='center';c.textBaseline='middle';c.font='900 '+(h?R*.17:R*.105)+'px "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif';
+  c.lineJoin='round';c.lineWidth=i===hl?10:7;c.strokeStyle=i===hl?'#FFF6E2':'#140d08';c.strokeText(l,0,0);c.fillStyle=i===hl?'#3A2A1E':h?'#F4EBDD':'#9FD0FF';c.fillText(l,0,0);c.restore()});
  c.restore();if(disc.complete&&disc.naturalWidth){c.save();c.beginPath();c.arc(0,0,R*.36,0,7);c.clip();const k=R*.36/(disc.width*.29);c.rotate(rad(ang));c.drawImage(disc,-disc.width*k/2,-disc.height*k/2,disc.width*k,disc.height*k);c.restore()}
  c.lineWidth=8;c.strokeStyle='#8B5A2B';c.beginPath();c.arc(0,0,R+18,0,7);c.stroke();
  c.fillStyle='#E0623A';c.beginPath();c.moveTo(0,-R-4);c.lineTo(-30,-R-62);c.lineTo(30,-R-62);c.closePath();c.fill();c.lineWidth=5;c.strokeStyle='#F4EBDD';c.stroke();c.restore()}
@@ -487,7 +493,7 @@ function roulette(arr,auto){roBusy=true;roQueue=arr.slice();roSkipAll=false;$('r
 let roAuto=false,roIdx=0,roTotal=0;
 let roCur=null;const lucky=()=>!D.box.length||Math.random()<.8; // はじめの1匹は、かならずつかまる
 function nextRo(){if(!roQueue.length){closeRo();return}const o=roQueue.shift();roCur=o;roIdx++;
- $('roc').textContent=roAuto?roIdx+' / '+roTotal:'';const b=$('rob');b.className='';b.querySelector('img').src=imgOf(o);void b.offsetWidth;b.classList.add('in');$('ron').innerHTML=KM[o.k].n+'<br><small>'+KM[o.k].s[o.s-1]+' '+'★'.repeat(o.s)+'</small>';
+ $('roc').textContent=roAuto?roIdx+' / '+roTotal:'';const b=$('rob');b.className='';b.querySelector('img').src=imgOf(o);void b.offsetWidth;b.classList.add('in');$('ron').innerHTML=KM[o.k].n+'<br><small>'+SM.nm(o.k,o.s)+' '+'★'.repeat(o.s)+'</small>';
  $('rres').textContent='';$('rres').className='';se('pop');
  const hit=lucky();const cand=SEGS.map((s,i)=>[s,i]).filter(([s])=>s[3]===(hit?1:0));const [sg,si]=cand[Math.floor(Math.random()*cand.length)];const m=hit?14:7;const tgt=sg[0]+m+Math.random()*(sg[1]-sg[0]-2*m);
  const dur=roAuto?1500:2300,turns=roAuto?3:5,fin=360*turns-tgt,t0=performance.now()+250;let lastSeg=-1;drawWheel(0,-1);
@@ -510,9 +516,9 @@ async function renderField(S,withText){const c=document.createElement('canvas');
  items.push({y:MY-1,draw:()=>{x.save();x.beginPath();x.ellipse(MX,MY-10,SW/2,SW*.18,0,0,7);x.clip();const q=22;for(let yy=MY-10-SW*.18;yy<MY-10+SW*.18;yy+=q)for(let xx=MX-SW/2;xx<MX+SW/2;xx+=q){x.fillStyle=((Math.floor((xx-MX)/q)+Math.floor(yy/q))&1)?'#E85C5C':'#FFF3EC';x.fillRect(xx,yy,q,q)}x.restore();
   x.strokeStyle='#7a3b2e';x.lineWidth=4;x.beginPath();x.ellipse(MX,MY-10,SW/2,SW*.18,0,0,7);x.stroke()}});
  items.push({y:MY,draw:()=>{if(mi){const h=mw*mi.height/mi.width;x.drawImage(mi,MX-mw/2,MY+20-h,mw,h)}}});
- for(const o of list){if(o.done===2)continue;const im=await ld(imgOf(o));items.push({y:o.y,draw:()=>{if(!im)return;x.save();x.translate(o.x,o.y);if((o.x>MX)!==flip(o))x.scale(-1,1);x.drawImage(im,-85,-170,170,170);x.restore()}})}
+ for(const o of list){if(o.done===2)continue;const im=await ld(imgOf(o));items.push({y:o.y,draw:()=>{if(!im)return;x.save();x.translate(o.x,o.y);if(flip(o))x.scale(-1,1);x.drawImage(im,-85,-170,170,170);x.restore()}})}
  items.sort((a,b)=>a.y-b.y).forEach(i=>i.draw());
- if(withText){x.setTransform(1,0,0,1,0,0);const W=c.width,H=c.height,F='"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif',t2=fmt(PW);x.font='900 44px '+F;
+ if(withText){x.setTransform(1,0,0,1,0,0);const W=c.width,H=c.height,F='"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif',t2=fmt(PW);x.font='900 44px '+F;
   const bw=Math.max(x.measureText(t2).width+40,300),bh=96,bx=W-bw-24,by=H-bh-24;x.fillStyle='rgba(255,246,226,.95)';x.strokeStyle='#3A2A1E';x.lineWidth=5;x.beginPath();x.roundRect(bx,by,bw,bh,22);x.fill();x.stroke();
   x.fillStyle='#3A2A1E';x.textAlign='right';x.font='900 22px '+F;x.fillText('バイソンパワー  '+dayKey(),bx+bw-20,by+34);
   x.font='900 44px '+F;x.lineWidth=6;x.strokeText(t2,bx+bw-20,by+80);x.fillStyle='#E2557A';x.fillText(t2,bx+bw-20,by+80);
@@ -527,16 +533,17 @@ $('phc').onclick=()=>{se('click');$('ph').classList.remove('on')};
 async function corner(){const bg=await renderField(.3,false);$('ncbg').style.backgroundImage='url('+bg.toDataURL('image/jpeg',.7)+')';
  $('cvb').style.display='none';$('cgo').classList.remove('on');show('np');$('nc').classList.add('on');document.body.classList.add('ncm');
  const g=todayGot.length;$('ncs').innerHTML='<div>出会った<b>'+list.length+'</b></div><div>ゲット<b>'+g+'</b></div><div class="p">バイソンパワー<b>'+fmt(PW)+'</b></div>';
-let pool=TRIV.filter(t=>t[0]!=='f'||Math.random()<.35);if(D.last!=null&&pool.length>1)pool=pool.filter(t=>t[1]!==D.last);const tv=SM.rnd(pool);D.last=tv[1];D.pend=null;save();
+let pool=TRIV.filter(t=>t[0]!=='f'||Math.random()<.35);/* 同じ種類の話は2回つづけない。種類ごとの数がちがうので、先に種類を選ぶ */const cs=[...new Set(pool.map(t=>t[0]))].filter(c=>c!==D.lastT),ct=SM.rnd(cs);pool=pool.filter(t=>t[0]===ct&&t[1]!==D.last);const tv=SM.rnd(pool);D.last=tv[1];D.lastT=ct;D.pend=null;save();
  const L=['おつかれさま…今日もリサーチに協力してくれて、ありがとう。','今回は'+list.length+'匹の笑顔に会って、'+g+'匹がバイソンボックスに入ったよ。',SM.rnd(PRE)+tv[1]];if(tv[0]==='u')L.push('…嘘だけどね。');L.push(g?'じゃあ、つかまえたバイソンたちを見てみようか。':'また会いにきてね…ふぁ…');
  setTimeout(()=>talk(L,()=>{if(g)reveal();else iris()}),500)}
 let vi=0;
 function reveal(){vi=0;$('nc').classList.remove('on');document.body.classList.remove('ncm');$('rv').classList.add('on');document.body.classList.add('bl');showOne()}
 function showOne(){const it=todayGot[vi],K=KM[it.k];$('rvc').textContent=(vi+1)+' / '+todayGot.length;
  const b=$('rvb');b.classList.remove('in');void b.offsetWidth;b.querySelector('img').src=imgOf(it);b.classList.add('in');
- $('rvt').innerHTML='<h3>'+K.n+'</h3><div class="sn">'+K.s[it.s-1]+' <span class="stars">'+'★'.repeat(it.s)+'</span></div><div class="nat"><i>せいかく</i>'+it.nat+'</div><div class="neff">'+SM.eff(it.nat)+'</div>'+(it.isNew?'<span class="tag new">NEW!</span>':'');
- se('reveal');$('rvNext').textContent=vi<todayGot.length-1?'つぎへ ▶':'おわる ▶'}
-const afterRv=()=>{if(D.tut.pet)return iris();D.tut.pet=1;save();talk(TUTP,iris)};
+ $('rvt').innerHTML='<h3>'+K.n+'</h3><div class="sn">'+SM.nm(it.k,it.s)+' <span class="stars">'+'★'.repeat(it.s)+'</span></div><div class="nat"><i>せいかく</i>'+it.nat+'</div><div class="neff">'+SM.eff(it.nat)+'</div>'+(it.isNew?'<span class="tag new">NEW!</span>':'');
+ se('reveal');$('rvNext').textContent=vi<todayGot.length-1?'つぎへ ▶':'おわる ▶';
+ clearTimeout(emiT);if(!D.tut.emi)emiT=setTimeout(()=>{if(D.tut.emi)return;document.body.classList.add('tku');talk(TUTN,()=>{D.tut.emi=1;save();document.body.classList.remove('tku')})},900)}
+let emiT=0;const afterRv=()=>{clearTimeout(emiT);if(!D.tut.emi){D.tut.emi=1;save();return talk(TUTN,afterRv)}if(D.tut.pet)return iris();D.tut.pet=1;save();talk(TUTP,iris)};
 $('rvNext').onclick=()=>{se('click');vi++;if(vi<todayGot.length)showOne();else afterRv()};
 $('rvSkip').onclick=()=>{se('click');afterRv()};
 /* ===== 4. 外から円状に暗くなって本編タイトルへ ===== */
@@ -548,7 +555,7 @@ const PSVG='<svg viewBox="0 0 24 24" fill="#fff"><circle cx="5.5" cy="11" r="2.6
 let boxTab='box',srt=0,sendM=false,pk=new Set(),fromT=false;const ORD=Object.fromEntries(KINDS.map((k,i)=>[k.k,i]));
 function openBox(tab){D=SM.load();boxTab=tab;sendM=false;pk.clear();show('box');drawBox();$('bxg').scrollTop=0}
 function drawBox(){const g=$('bxg'),dex=boxTab==='dex',n=Object.keys(D.dex).length;$('bxh').textContent=dex?'笑顔図鑑 '+n+' / 40':'ボックス '+D.box.length+'匹';$('bxbar').style.display=dex?'none':'flex';g.className=dex?'dx':'';$('mnt').textContent='× '+D.mint;$('srt').textContent=srt?'種類順':'新しい順';$('snd2').classList.toggle('on',sendM);
- $('sendb').classList.toggle('on',sendM&&!dex);if(dex){g.innerHTML=KINDS.map(K=>{const c=[1,2,3,4].filter(s=>D.dex[K.k+'_'+s]).length;return '<h3><span>'+(c?K.n:'？？？')+'</span><span>'+c+' / 4</span></h3>'+[1,2,3,4].map(s=>{const o=D.dex[K.k+'_'+s];return '<div class="it'+(o?'':' un')+'" data-d="'+K.k+'_'+s+'"><img src="'+SM.img(K.k,s)+'" alt="" loading="lazy">'+(o?K.s[s-1]:'？？？')+'<div class="stars">'+'★'.repeat(s)+'</div></div>'}).join('')}).join('');
+ $('sendb').classList.toggle('on',sendM&&!dex);if(dex){g.innerHTML=KINDS.map(K=>{const c=[1,2,3,4].filter(s=>D.dex[K.k+'_'+s]).length;return '<h3><span>'+(c?K.n:'？？？')+'</span><span>'+c+' / 4</span></h3>'+[1,2,3,4].map(s=>{const o=D.dex[K.k+'_'+s];return '<div class="it'+(o?'':' un')+'" data-d="'+K.k+'_'+s+'"><img src="'+SM.img(K.k,s)+'" alt="" loading="lazy">'+(o?SM.nm(K.k,s):'？？？')+'<div class="stars">'+'★'.repeat(s)+'</div></div>'}).join('')}).join('');
   g.querySelectorAll('.it:not(.un)').forEach(e=>e.onclick=()=>{se('click');const [k,s]=e.dataset.d.split('_');dexD(k,+s)});return}
  const L=D.box.slice().reverse();if(srt)L.sort((a,b)=>ORD[a.k]-ORD[b.k]||b.s-a.s);const pi=L.findIndex(b=>b.id===D.pet);if(pi>0)L.unshift(L.splice(pi,1)[0]);
  g.innerHTML=L.length?L.map(it=>{const p=it.id===D.pet;return '<div class="it'+(p?' pet':'')+(sendM&&(p||it.lk)?' no':'')+(pk.has(it.id)?' pick':'')+'" data-id="'+it.id+'">'+(p?'<span class="pm">'+PSVG+'</span>':'')+(it.lk?'<span class="lm">'+LSVG+'</span>':'')+'<img src="'+imgOf(it)+'" alt="" loading="lazy">'+KM[it.k].n+'<div class="stars">'+'★'.repeat(it.s)+'</div><i>'+it.nat+'</i></div>'}).join(''):'<div class="empty">まだバイソンがいません。<br>笑顔リサーチでつかまえよう!</div>';
@@ -558,9 +565,9 @@ $('srt').onclick=()=>{se('click');srt=srt?0:1;drawBox()};
 $('snd2').onclick=()=>{se('click');sendM=!sendM;pk.clear();drawBox();if(sendM&&!D.tut.send){D.tut.send=1;save();talk(['3匹送ってくれるごとに、ミントを1つあげるよ。種類や★は、なんでもいいからね。','ペットの子と、ロックした子は送れないようになってるよ。…送った子はもどってこないから、よく考えてね。'])}};
 $('sno').onclick=()=>{se('click');sendM=false;pk.clear();drawBox()};
 $('sgo').onclick=()=>{const L=D.box.filter(b=>pk.has(b.id));if(!L.length)return;se('click');const hi=L.filter(b=>b.s>=3).length;modal('<h3>'+L.length+'匹を教授に送る?</h3><p class="t">送ったバイソンは、もどってきません。'+(hi?'<br><b style="color:#C2331F">★3以上の子が'+hi+'匹います。</b>':'')+'</p><div class="g2"><button class="btn sub" id="mx">やめる</button><button class="btn" id="my">送る</button></div>');$('mx').onclick=()=>{se('click');closeM()};
- $('my').onclick=()=>{closeM();const t=D.sent+L.length,m=Math.floor(t/3);D.box=D.box.filter(b=>!pk.has(b.id));D.sent=t%3;D.mint+=m;save();sendM=false;pk.clear();drawBox();se(m?'hit':'pop');talk([L.length+'匹、たしかにあずかったよ。広場でのびのびしてもらうね。',m?'お礼に、ミントを'+m+'つどうぞ。…いいにおい。すこし、脳がすっきりした。':'あと'+(3-D.sent)+'匹で、ミントをあげるね。'])}};
+ $('my').onclick=()=>{closeM();const t=D.sent+L.length,m=Math.floor(t/3);D.box=D.box.filter(b=>!pk.has(b.id));D.sent=t%3;D.mint+=m;save();sendM=false;pk.clear();drawBox();se(m?'hit':'pop');talk([L.length+'匹、たしかにあずかったよ。広場でのびのびしてもらうね。',m?'お礼に、ミントを'+m+'つどうぞ。…あ、1枚だけ食べちゃった。ないしょだよ。':'あと'+(3-D.sent)+'匹で、ミントをあげるね。'])}};
 const natBox=n=>'<div class="kv"><b>せいかく: '+n+'</b><br>'+SM.eff(n)+'</div>';
-function detail(it){se('click');const K=KM[it.k],p=it.id===D.pet;modal('<img src="'+imgOf(it)+'" alt=""><h3>'+K.n+'<small>'+K.s[it.s-1]+' <span class="stars">'+'★'.repeat(it.s)+'</span></small></h3>'+natBox(it.nat)+'<div class="kv"><b>'+K.ab+'</b><p>'+K.d+'</p></div><p class="t" style="font-size:11.5px;color:#7A5E44">つかまえた日 '+it.d+'</p><div class="g2"><button class="btn w" id="bp1">'+(p?'ペットをやめる':'ペットにする')+'</button><button class="btn sub" id="bmi"'+(D.mint?'':' disabled')+'>ミントを使う<br><small>のこり '+D.mint+'</small></button><button class="btn sub" id="blk">'+(it.lk?'ロックをはずす':'ロックする')+'</button><button class="btn sub" id="bsv">画像を保存</button><button class="btn sub" id="mx">とじる</button></div>');
+function detail(it){se('click');const K=KM[it.k],p=it.id===D.pet;modal('<img src="'+imgOf(it)+'" alt=""><h3>'+K.n+'<small>'+SM.nm(it.k,it.s)+' <span class="stars">'+'★'.repeat(it.s)+'</span></small></h3>'+natBox(it.nat)+'<div class="kv"><b>'+K.ab+'</b><p>'+K.d+'</p></div><p class="t" style="font-size:11.5px;color:#7A5E44">つかまえた日 '+it.d+'</p><div class="g2"><button class="btn w" id="bp1">'+(p?'ペットをやめる':'ペットにする')+'</button><button class="btn sub" id="bmi"'+(D.mint?'':' disabled')+'>ミントを使う<br><small>のこり '+D.mint+'</small></button><button class="btn sub" id="blk">'+(it.lk?'ロックをはずす':'ロックする')+'</button><button class="btn sub" id="bsv">画像を保存</button><button class="btn sub" id="mx">とじる</button></div>');
  $('mx').onclick=()=>{se('click');closeM()};$('bsv').onclick=()=>{se('click');saveImg(imgOf(it),K.n+'_'+K.s[it.s-1]+'.png',$('bsv'))};
  $('blk').onclick=()=>{it.lk=it.lk?0:1;save();drawBox();detail(it)};
  $('bp1').onclick=()=>{D.pet=p?null:it.id;save();se(p?'pop':'reveal');closeM();drawBox();$('bxg').scrollTop=0;if(!p&&!D.tut.pet2){D.tut.pet2=1;save();talk([K.n+'が、きみのペットになったよ。タイトルと水やりバイソンで会えるからね。'])}};
@@ -569,7 +576,7 @@ function detail(it){se('click');const K=KM[it.k],p=it.id===D.pet;modal('<img src
 function mint(it){D=SM.load();it=D.box.find(b=>b.id===it.id);if(!it||D.mint<1)return;se('click');const K=KM[it.k];modal('<img src="'+imgOf(it)+'" alt=""><h3>'+K.n+'</h3>'+natBox(it.nat)+'<p class="t">ミントを1つ使って、性格をひきなおす?<br>新しい性格を見てから、どちらにするか選べるよ。</p><div class="g2"><button class="btn sub" id="mx">やめる</button><button class="btn" id="my">使う</button></div>');$('mx').onclick=()=>detail(it);
  $('my').onclick=()=>{D.mint--;const nn=SM.rnd(SM.NATK.filter(n=>n!==it.nat));it.mt=nn;save();se('reveal');mintSel(it)}}
 function mintSel(it){const nn=it.mt;modal('<img src="'+imgOf(it)+'" alt=""><h3>どっちにする?</h3><div class="cmp"><button id="mo"><small>いまのまま</small>'+it.nat+'<span class="neff">'+SM.eff(it.nat)+'</span></button><button id="mn"><small>新しい性格</small>'+nn+'<span class="neff">'+SM.eff(nn)+'</span></button></div>');const f=n=>()=>{it.nat=n;delete it.mt;save();drawBox();detail(it);if(n===nn)se('hit')};$('mo').onclick=f(it.nat);$('mn').onclick=f(nn)}
-function dexD(k,s){const K=KM[k],n=D.box.filter(b=>b.k===k&&b.s===s).length;modal('<img src="'+SM.img(k,s)+'" alt="" style="width:80%"><h3>'+K.n+'<small>'+K.s[s-1]+' <span class="stars">'+'★'.repeat(s)+'</span></small></h3><p class="t">いまボックスに '+n+'匹</p><div class="g2"><button class="btn sub" id="bsv">画像を保存</button><button class="btn sub" id="mx">とじる</button></div>');$('bsv').onclick=()=>saveImg(SM.img(k,s),K.n+'_'+K.s[s-1]+'.png',$('bsv'));$('mx').onclick=()=>{se('click');closeM()}}
+function dexD(k,s){const K=KM[k],n=D.box.filter(b=>b.k===k&&b.s===s).length;modal('<img src="'+SM.img(k,s)+'" alt="" style="width:80%"><h3>'+K.n+'<small>'+SM.nm(k,s)+' <span class="stars">'+'★'.repeat(s)+'</span></small></h3><p class="t">いまボックスに '+n+'匹</p><div class="g2"><button class="btn sub" id="bsv">画像を保存</button><button class="btn sub" id="mx">とじる</button></div>');$('bsv').onclick=()=>saveImg(SM.img(k,s),K.n+'_'+K.s[s-1]+'.png',$('bsv'));$('mx').onclick=()=>{se('click');closeM()}}
 $('toBox').onclick=()=>{se('click');fromT=false;openBox('box')};$('toDex').onclick=()=>{se('click');fromT=false;openBox('dex')};
 $('bxClose').onclick=()=>{se('click');fromT?bye():hub()};
 /* ===== テスト(SM.TEST=0で消える) ===== */
@@ -584,6 +591,8 @@ $('testb').onclick=()=>{se('click');const op=(a,f)=>a.map(x=>'<option value="'+f
  $('t6').onclick=e=>{if(!e.target.dataset.a){e.target.dataset.a=1;e.target.textContent='もう一度おすと消える';return}localStorage.removeItem('wara-smile-v3');D=SM.load();closeM();save();hub()}};
 setSnd();{const h=location.hash;if(h==='#box'){fromT=true;openBox('box')}else hub();const lost=D.box.find(b=>b.mt);if(lost){if(NAT[lost.mt]===undefined)delete lost.mt;else mintSel(lost)}}
 if(WP)WP.ready();
+
+try{document.fonts.load('900 40px "M PLUS Rounded 1c"','ゲット!にげる0123456789,バイソンパワー笑顔リサーチ')}catch(e){}
 
 </script>
 </body></html>
