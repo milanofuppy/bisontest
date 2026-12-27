@@ -836,7 +836,7 @@ function vWant(){if(mus.force&&mus.force!='off')return mus.force;if(!G)return'P3
  if(W.t<(pend?6.5:6))return pend?'C1B':'C1';if(W.t<warnT()+6||pend)return pend?'T2':'T1';return'P2'}
 function moodNow(){return vWant()||'P2'}
 function vSwitch(id,reset){mus.mood=id;if(reset)mus.step=0}
-setInterval(()=>{if(!alive())return;if(!AC||muted||!G||mus.force=='off'){mus.next=0;return}const w0=vWant();if(!w0||(paused&&G.state=='play'&&!mus.force)){mus.next=0;return}
+setInterval(()=>{if(!alive())return;if(document.hidden){mus.next=0;return}if(!AC||muted||!G||mus.force=='off'){mus.next=0;return}const w0=vWant();if(!w0||(paused&&G.state=='play'&&!mus.force)){mus.next=0;return}
  const nowT=AC.currentTime;if(mus.next<nowT)mus.next=nowT+.06;
  while(mus.next<nowT+.3){let want=vWant()||mus.mood;const m=mus.mood,k=mus.step,s=k%64,known=m=='plan'||VM.byId(m);
   if(!known)vSwitch(want,true);
@@ -850,7 +850,7 @@ setInterval(()=>{if(!alive())return;if(!AC||muted||!G||mus.force=='off'){mus.nex
   if(cm=='plan'){playStep('plan',ck%64,mus.next);mus.next+=60/BPM.plan/4}
   else{const tr=VM.byId(cm);const bpm=tr.ramp?tr.ramp[0]+(tr.ramp[1]-tr.ramp[0])*Math.min(1,ck/(tr.len||32)):tr.bpm+(tr.acc?Math.min(50,Math.floor(ck/64)*10):0),spb=60/bpm;VM.play(tr,ck,mus.next,spb);mus.next+=spb/4}
   mus.step++}},50);
-function setSound(on){audioInit();muted=!on;try{sessionStorage.setItem('wara-snd',on?'1':'0')}catch(e){}$('snd').classList.toggle('on',on);$('snd').classList.remove('hint');if(on&&AC){AC.resume&&AC.resume();mus.next=0;S.click()}}
+function setSound(on){audioInit();muted=!on;try{sessionStorage.setItem('wara-snd',on?'1':'0')}catch(e){}$('snd').classList.toggle('on',on);$('snd').classList.remove('hint');if(on&&AC){AC.resume&&AC.resume();mus.next=0;S.click();window.SM&&SM.au&&SM.au.fix()}}
 $('snd').onclick=()=>setSound(muted);
 
 /* ================= input ================= */
@@ -1725,7 +1725,10 @@ $('cnew').onclick=()=>{S.click();clearSave();show('intro');G.state='intro'};
 $('cgo').onclick=()=>{S.click();const d=getSave();$('snd').classList.remove('hint');$('saver').hidden=true;$('gallery').hidden=true;try{loadGame(d);G.rv=d.rv||0}catch(e){clearSave();init()}shownMoney=G.money;paused=false;mus.mood='P2';mus.step=0;show(null);toast('つづきから再開!',2.2)};
 $('go').onclick=showPlan;$('retry').onclick=()=>adMaybe(begin);$('again').onclick=()=>adMaybe(begin);$('restart').onclick=begin;
 let _adNext=null;try{if(/adtest/.test(location.search))sessionStorage.setItem('wara-adtest','1')}catch(e){}
-function adDuck(on){try{if(AC&&musBus){const t=AC.currentTime;musBus.gain.cancelScheduledValues(t);musBus.gain.setValueAtTime(musBus.gain.value,t);musBus.gain.linearRampToValueAtTime(on?0:.8,t+.4)}}catch(e){}}
+
+/* 音の通り道の作り直し */
+if(window.SM&&SM.au)SM.au.add(full=>{if(!alive()||!AC)return;try{master.disconnect()}catch(e){}AC=null;VBUS=null;GBUS=null;audioInit();if(full&&G&&G.encAt)G.encAt=0;if(window._adk||window._rkDuck)musBus.gain.value=0;mus.next=0});
+function adDuck(on){window._adk=on;try{if(AC&&musBus){const t=AC.currentTime;musBus.gain.cancelScheduledValues(t);musBus.gain.setValueAtTime(musBus.gain.value,t);musBus.gain.linearRampToValueAtTime(on?0:.8,t+.4)}}catch(e){}}
 function adMaybe(next,pr){let T=0;try{T=sessionStorage.getItem('wara-adtest')=='1'}catch(e){}if(!T&&Math.random()>=(pr||.7)){next();return}
  try{let n=0;try{n=+localStorage.getItem('wara-kusakari-bison-adn')||0;localStorage.setItem('wara-kusakari-bison-adn',String(n+1))}catch(e){}
  const k=['pote','bodi','renda','soap'][n%4];try{S.click()}catch(e){}let ov=document.getElementById('adov');if(!ov){ov=document.createElement('div');ov.id='adov';document.getElementById('stage').appendChild(ov)}

@@ -244,7 +244,7 @@ html.pwa #app{height:100dvh}
 .tb{border:2px solid var(--ink);border-radius:10px;background:#fff;font-size:11px;font-weight:900;padding:4px 8px;margin-left:auto}
 #rvt .sn{font-size:13px;font-weight:800;color:#7A5E44}
 #rvt .neff{margin-top:2px}.neff u{margin:3px 2px 0}
-.bis .nw{font-size:22px}body.tku #rvb{top:29%}body.tku #rvt{top:48%}#rvb,#rvt{transition:top .3s}ruby{ruby-position:over}rt{font-size:.58em;font-weight:900;line-height:1;letter-spacing:0;-webkit-text-stroke:0}#ron{line-height:1.3;text-align:center}#ron small{font-size:12px}
+.bis .nw{font-size:22px}#goAll{display:block;width:calc(100% - 24px);margin:12px 12px 0;font-size:18px;padding:9px 10px;background:#E0623A;line-height:1.3}#goAll[hidden]{display:none}#goAll small{display:block;font-size:11.5px;font-weight:800}.blk{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);font-size:13px;font-weight:900;white-space:nowrap;line-height:1.5;background:#E0623A;color:#FFF6E2;border:2.5px solid #3A2A1E;border-radius:999px;padding:1px 14px}.gl td{white-space:nowrap}.gl th,.gl td{padding-left:4px!important;padding-right:4px!important;font-size:12px}#bxg .it{padding-bottom:7px}#bxg .abp{display:block;width:fit-content;max-width:100%;margin:2px auto;background:#4E8E4A;color:#FFF6E2;border-radius:999px;font-size:9.5px;line-height:16px;padding:0 7px;white-space:nowrap}#bxg .e2{display:flex;justify-content:center;gap:3px;margin-top:2px}#bxg .e2 u{text-decoration:none;font-size:9.5px;line-height:15px;border:1.5px solid #3A2A1E;border-radius:999px;padding:0 5px;background:#FFFDF6;white-space:nowrap}#bxg .e2 .up{background:#CDEBB9}#bxg .e2 .dn{background:#FFD3CB}body.tku #rvb{top:29%}body.tku #rvt{top:48%}#rvb,#rvt{transition:top .3s}ruby{ruby-position:over}rt{font-size:.58em;font-weight:900;line-height:1;letter-spacing:0;-webkit-text-stroke:0}#ron{line-height:1.3;text-align:center}#ron small{font-size:12px}
 </style></head><body>
 <div id="app">
  <!-- 単色の青:バイソンパワー計算 / 教授コーナー / 発表 -->
@@ -278,6 +278,7 @@ html.pwa #app{height:100dvh}
  <!-- 入り口 -->
  <div class="layer" id="hb"><div class="hd2"><button class="round" id="hbx" aria-label="タイトルへ"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg></button><h1>笑顔リサーチ</h1><button class="tb" id="testb">テスト</button></div>
   <div class="pf"><div class="fc"></div><div class="sb"><span id="hbs"></span><br><button id="ask">教授に聞く</button></div></div>
+  <button class="btn" id="goAll" hidden></button>
   <div class="rc" id="rcA"><h2>4時間リサーチ</h2><div class="pips"><i></i><i></i><i></i><span id="chT"></span></div><button class="btn" id="goA">BPルーレットへ ▶</button></div>
   <div class="rc" id="rcB"><h2>プレイリサーチ<small>1日1回</small></h2><p id="plT"></p><button class="btn" id="goB">この記録でリサーチ ▶</button><button class="lk" id="goal">8匹あつまる基準を見る</button></div>
   <div class="bt2"><button id="toBox">バイソンボックス<small id="bbn"></small></button><button id="toDex">笑顔図鑑<small id="ddn"></small></button></div></div>
@@ -333,10 +334,11 @@ function marScale(pw){return Math.max(.42,Math.min(1,.36+.62*P1(pw)))}
 let AC=null,OUT=null,RSG=null,tm=0,bk=0,bt=0,bgmOn=false,mutedS=false;const snd=$('snd'),sndOn=()=>WP?WP.on():!mutedS;
 function ac(){if(!AC){try{AC=WP?WP.ac():new (window.AudioContext||window.webkitAudioContext)()}catch(e){}if(AC){OUT=AC.createGain();OUT.connect(AC.destination)}}else if(AC.state!=='running'&&AC.resume)AC.resume();return AC}
 function bgm(on){bgmOn=on;if(on&&sndOn()&&ac()){if(WP)WP.bgm(false);if(tm)return;const g=AC.createGain();g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(.8,AC.currentTime+.5);g.connect(OUT);RSG=WSUB.research(AC,g);RSG.g=g;bk=0;bt=AC.currentTime+.25;
-  tm=setInterval(()=>{if(!AC)return;if(bt<AC.currentTime-.3)bt=AC.currentTime+.06;while(bt<AC.currentTime+.3){RSG.step(bk,bt);bt+=RSG.q;bk=(bk+1)%RSG.n}},50)}
+  tm=setInterval(()=>{if(!AC||document.hidden)return;if(bt<AC.currentTime-.3)bt=AC.currentTime+.06;while(bt<AC.currentTime+.3){RSG.step(bk,bt);bt+=RSG.q;bk=(bk+1)%RSG.n}},50)}
  else{if(tm){clearInterval(tm);tm=0;const R=RSG,t=AC.currentTime;R.g.gain.cancelScheduledValues(t);R.g.gain.setValueAtTime(R.g.gain.value,t);R.g.gain.linearRampToValueAtTime(0,t+.45);setTimeout(()=>{R.off();R.g.disconnect()},700)}if(!on&&WP)WP.bgm(true)}}
+SM.au&&SM.au.add(()=>{if(!AC)return;const b=bgmOn&&tm;clearInterval(tm);tm=0;try{OUT.disconnect()}catch(e){}AC=null;ac();if(b)bgm(true)});
 function setSnd(){snd.classList.toggle('on',sndOn());snd.classList.toggle('hint',!sndOn())}
-snd.onclick=()=>{const v=!sndOn();if(WP)WP.sound(v);else mutedS=!v;setSnd();if(v)ac();bgm(bgmOn);if(v)se('click')};
+snd.onclick=()=>{const v=!sndOn();if(WP)WP.sound(v);else mutedS=!v;setSnd();if(v)ac();if(v&&!WP&&SM.au)SM.au.fix();bgm(bgmOn);if(v)se('click')};
 function tone(f,t0,d,type,v,f2){if(!AC||!sndOn())return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.15,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(OUT);o.start(t);o.stop(t+d+.05)}
 function se(n){if(!sndOn()||!ac())return;
  ({click:()=>tone(880,0,.06,'triangle',.08),tick:()=>tone(1500,0,.03,'square',.03),pop:()=>tone(520,0,.12,'sine',.18,1040),
@@ -370,11 +372,11 @@ const TUT=['やあ…ノポリだよ。ふぁ…。笑顔リサーチへよう�
  'わからないことがあったら「教授に聞く」をおしてね。…いっぱい話したら、あぁ、、脳がいたい…'];
 const TUTR=['4時間リサーチのBPは、このルーレットで決めるよ。','「スタート」で回って「ストップ」でゆっくり止まる。すべる長さはいつも同じだから、よく見ればねらえるかも。','黄色いマスは8匹。…となりは5匹だけどね。ふふ。'];
 const TUTF=['ここがひみつの広場だよ。スワイプで見わたして、バイソンを見つけたらタップしてね。','ミニバイソンルーレットで「ゲット!」に止まれば、バイソンボックスに入るよ。はじめて見る笑顔には「NEW」がついてるよ。'];
-const TUTN=['バイソンの笑い方には、1つずつ名前があるんだ。','ふせたまま笑うのが「ふせ笑(えみ)」、のびをしながら笑うのが「のび笑(えみ)」。…かっこわらい、じゃないよ。','1つの種類に4つの笑顔があるから、ぜんぶ見つけてね。'];
+const TUTN=['バイソンの笑い方には、1つずつ名前があるんだ。','ふせたまま笑うのが「ふせ笑(え)」、のびをしながら笑うのが「のび笑(え)」。…かっこわらい、じゃないよ。','1つの種類に4つの笑顔があるから、ぜんぶ見つけてね。'];
 const TUTP=['つかまえた子は「バイソンボックス」にいるよ。気に入った子を「ペット」にすると、タイトルでわらびーのとなりに来てくれるんだ。','水やりバイソンには、そのペットがいっしょに来るよ。'+SKL,'性格が合わないときは「ミント」。3匹をぼくに送ってくれたら、お礼に1つあげるよ。','ミントを使うと、好きな1匹の性格を1回ひきなおせるよ。…ふぅ。のどがかわいた。水、飲まなきゃ。'];
 const ASK=[['リサーチは、いつできるの?',['4時間リサーチは、4時間ごとに1回分たまるよ。3回分までためておけるから、寝てるあいだもだいじょうぶ。','プレイリサーチは1日1回。どのステージでも、クリアするか、家がこわされるまで遊ぶとできるようになるよ。日付は朝の4時に変わるんだ。','…ぼくも4時間ごとに起きてるよ。ほんとだよ。']],
  ['何匹あつまるの?',['BPで決まるよ。1億より下なら4匹、そこからふえて、2億4千万をこえると8匹。それがいちばん多いんだ。','プレイリサーチは、クリアしていれば、どんなに時間がかかっても6匹以上。リサーチの前に、もう一度遊んで記録をよくするのもいいよ。']],
- ['「○○笑(えみ)」ってなに?',TUTN],
+ ['「○○笑(え)」ってなに?',TUTN],
  ['★ってなに?',['★は、笑顔のめずらしさ。1種類につき4つの笑顔があって、★が多いほど出にくいんだ。','BPが高いと、★の多い笑顔が少し出やすくなるよ。★で能力の強さは変わらないから、安心してね。','…ぼくの笑顔? ★5だよ。まだだれも見てないからね。']],
  ['ペットと性格のこと',[TUTP[0],'水やりバイソンには、そのペットがいっしょに来るよ。'+SKL,'▲がついた能力はバフで上がって、▼はデバフで下がるよ。同じ種別でも、性格でけっこう変わるんだ。']],
  ['ミントのこと',['ボックスの「教授に送る」で、3匹送ってくれるとミントが1つもらえるよ。送った子は、ぼくが広場まで送りとどけるよ。','ミントを使うと性格を1回ひきなおせるよ。前の性格と新しい性格、好きなほうを選んでいいからね。','だいじな子は「ロック」しておくと、まちがって送ることがないよ。']]];
@@ -388,7 +390,7 @@ function hub(){D=SM.load();save();show('hb');hubTick();const p=D.play,r=p.rec,g=
 const recTx=r=>SM.SN[r.st]+' '+(r.st=='mz'?'WAVE '+r.w:r.ok?jt(r.t):'失敗(進んだ分 '+r.p+'%)'),jt=s=>Math.floor(s/60)+'分'+String(Math.floor(s%60)).padStart(2,'0')+'秒';
 function hubTick(){if(!$('hb').classList.contains('on'))return;const c=SM.charge(D),l=Math.ceil(SM.left(D)/1000),pd=D.pend;[...document.querySelectorAll('.pips i')].forEach((e,i)=>e.classList.toggle('on',i<c.n));
  $('chT').textContent=c.n>=SM.CMAX?'まんたん!':'つぎまで '+Math.floor(l/3600)+':'+String(Math.floor(l%3600/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');
- $('goA').disabled=c.n<1&&!pd;$('goA').textContent=pd?'リサーチのつづきへ ▶':'BPルーレットへ ▶';if(pd)$('goB').disabled=true;
+ $('goA').disabled=c.n<1&&!pd;$('goA').textContent=pd?'リサーチのつづきへ ▶':'BPルーレットへ ▶';if(pd)$('goB').disabled=true;const al=bulkN(),ga=$('goAll');ga.hidden=al<2||!D.tut.first;if(al>1)ga.innerHTML='まとめてリサーチ('+al+'回分)<small>BPルーレットはおまかせ・つかまえた子をすぐ見る</small>';
  const s=pd?'リサーチのとちゅうだったみたいだね。つづきからできるよ。':c.n?'バイソンたちが、広場にあつまってるよ。見にいく?':D.play.rec&&!D.play.used?'今日の記録で、リサーチができるよ。':'いまは、みんなお昼寝中。…ぼくも、ふぁ…';if($('hbs').textContent!==s)$('hbs').textContent=s}
 setInterval(hubTick,1000);
 $('hbx').onclick=()=>{se('click');bye()};
@@ -396,6 +398,11 @@ $('goA').onclick=()=>{se('click');D=SM.load();if(D.pend){if(D.pend.pw)return res
 $('goB').onclick=()=>{se('click');D=SM.load();const p=D.play;if(!p.rec||p.used||D.pend)return hub();R=p.rec;PW=SM.pwOf(R);p.used=1;D.pend={pw:PW,src:'p'};save();todayGot.length=0;calcPlay()};
 /* 途中で閉じても、同じBP・同じバイソンのつづきから */
 function resume(){PW=D.pend.pw;todayGot.length=0;for(const [id,nw] of D.pend.got||[]){const b=D.box.find(x=>x.id===id);if(b)todayGot.push({...b,isNew:!!nw})}bgm(true);toField()}
+/* まとめてリサーチ: たまっている分を一度に終わらせて、つかまえた子の発表へ */
+const bulkN=()=>D.pend?0:D.ch.n+(D.play.rec&&!D.play.used?1:0);
+$('goAll').onclick=()=>{D=SM.load();if(bulkN()<2)return hub();se('hit');const pws=[];if(D.play.rec&&!D.play.used){pws.push(SM.pwOf(D.play.rec));D.play.used=1}while(SM.useCharge(D))pws.push(BPV[Math.floor(Math.random()*BN)]);
+ todayGot.length=0;let met=0;for(const pw of pws){PW=pw;for(let i=nBison(pw);i>0;i--){const o=pick();met++;if(!lucky())continue;const it=SM.make(o.k,o.s);it.isNew=!known(o);D.dex[dk(o)]=1;const{isNew,...sv}=it;D.box.push(sv);todayGot.push(it)}}D.tut.bp=D.tut.bp||0;save();
+ bgm(true);$('cvb').style.display='none';$('cgo').classList.remove('on');show('np');BULK=pws.length+'回分・'+met+'匹に会って '+todayGot.length+'匹ゲット!';reveal()};
 function toField(){startField();if(!D.tut.field)setTimeout(()=>talk(TUTF,()=>{D.tut.field=1;save()}),4100)}
 function modal(h){$('bxc').innerHTML=h;$('bxd').classList.add('on');$('bxc').scrollTop=0}const closeM=()=>$('bxd').classList.remove('on');
 $('ask').onclick=()=>{se('click');modal('<h3>なにが知りたい?</h3><div class="tst" id="askl"></div><div class="g2"><button class="btn sub w" id="mx">とじる</button></div>');ASK.forEach(([q,a])=>{const b=document.createElement('button');b.className='btn sub';b.textContent=q;b.onclick=()=>{closeM();talk(a)};$('askl').appendChild(b)});$('mx').onclick=()=>{se('click');closeM()}};
@@ -535,15 +542,15 @@ async function corner(){const bg=await renderField(.3,false);$('ncbg').style.bac
  const g=todayGot.length;$('ncs').innerHTML='<div>出会った<b>'+list.length+'</b></div><div>ゲット<b>'+g+'</b></div><div class="p">バイソンパワー<b>'+fmt(PW)+'</b></div>';
 let pool=TRIV.filter(t=>t[0]!=='f'||Math.random()<.35);/* 同じ種類の話は2回つづけない。種類ごとの数がちがうので、先に種類を選ぶ */const cs=[...new Set(pool.map(t=>t[0]))].filter(c=>c!==D.lastT),ct=SM.rnd(cs);pool=pool.filter(t=>t[0]===ct&&t[1]!==D.last);const tv=SM.rnd(pool);D.last=tv[1];D.lastT=ct;D.pend=null;save();
  const L=['おつかれさま…今日もリサーチに協力してくれて、ありがとう。','今回は'+list.length+'匹の笑顔に会って、'+g+'匹がバイソンボックスに入ったよ。',SM.rnd(PRE)+tv[1]];if(tv[0]==='u')L.push('…嘘だけどね。');L.push(g?'じゃあ、つかまえたバイソンたちを見てみようか。':'また会いにきてね…ふぁ…');
- setTimeout(()=>talk(L,()=>{if(g)reveal();else iris()}),500)}
-let vi=0;
+ setTimeout(()=>talk(L,()=>{BULK='';if(g)reveal();else iris()}),500)}
+let vi=0,BULK='';
 function reveal(){vi=0;$('nc').classList.remove('on');document.body.classList.remove('ncm');$('rv').classList.add('on');document.body.classList.add('bl');showOne()}
-function showOne(){const it=todayGot[vi],K=KM[it.k];$('rvc').textContent=(vi+1)+' / '+todayGot.length;
+function showOne(){const it=todayGot[vi],K=KM[it.k];$('rvc').innerHTML=(vi+1)+' / '+todayGot.length+(BULK?'<small class="blk">'+BULK+'</small>':'');
  const b=$('rvb');b.classList.remove('in');void b.offsetWidth;b.querySelector('img').src=imgOf(it);b.classList.add('in');
  $('rvt').innerHTML='<h3>'+K.n+'</h3><div class="sn">'+SM.nm(it.k,it.s)+' <span class="stars">'+'★'.repeat(it.s)+'</span></div><div class="nat"><i>せいかく</i>'+it.nat+'</div><div class="neff">'+SM.eff(it.nat)+'</div>'+(it.isNew?'<span class="tag new">NEW!</span>':'');
  se('reveal');$('rvNext').textContent=vi<todayGot.length-1?'つぎへ ▶':'おわる ▶';
- clearTimeout(emiT);if(!D.tut.emi)emiT=setTimeout(()=>{if(D.tut.emi)return;document.body.classList.add('tku');talk(TUTN,()=>{D.tut.emi=1;save();document.body.classList.remove('tku')})},900)}
-let emiT=0;const afterRv=()=>{clearTimeout(emiT);if(!D.tut.emi){D.tut.emi=1;save();return talk(TUTN,afterRv)}if(D.tut.pet)return iris();D.tut.pet=1;save();talk(TUTP,iris)};
+ clearTimeout(emiT);if(!D.tut.yomi)emiT=setTimeout(()=>{if(D.tut.yomi)return;document.body.classList.add('tku');talk(TUTN,()=>{D.tut.yomi=1;save();document.body.classList.remove('tku')})},900)}
+let emiT=0;const afterRv=()=>{clearTimeout(emiT);if(!D.tut.yomi){D.tut.yomi=1;save();return talk(TUTN,afterRv)}if(D.tut.pet)return iris();D.tut.pet=1;save();talk(TUTP,iris)};
 $('rvNext').onclick=()=>{se('click');vi++;if(vi<todayGot.length)showOne();else afterRv()};
 $('rvSkip').onclick=()=>{se('click');afterRv()};
 /* ===== 4. 外から円状に暗くなって本編タイトルへ ===== */
@@ -558,7 +565,7 @@ function drawBox(){const g=$('bxg'),dex=boxTab==='dex',n=Object.keys(D.dex).leng
  $('sendb').classList.toggle('on',sendM&&!dex);if(dex){g.innerHTML=KINDS.map(K=>{const c=[1,2,3,4].filter(s=>D.dex[K.k+'_'+s]).length;return '<h3><span>'+(c?K.n:'？？？')+'</span><span>'+c+' / 4</span></h3>'+[1,2,3,4].map(s=>{const o=D.dex[K.k+'_'+s];return '<div class="it'+(o?'':' un')+'" data-d="'+K.k+'_'+s+'"><img src="'+SM.img(K.k,s)+'" alt="" loading="lazy">'+(o?SM.nm(K.k,s):'？？？')+'<div class="stars">'+'★'.repeat(s)+'</div></div>'}).join('')}).join('');
   g.querySelectorAll('.it:not(.un)').forEach(e=>e.onclick=()=>{se('click');const [k,s]=e.dataset.d.split('_');dexD(k,+s)});return}
  const L=D.box.slice().reverse();if(srt)L.sort((a,b)=>ORD[a.k]-ORD[b.k]||b.s-a.s);const pi=L.findIndex(b=>b.id===D.pet);if(pi>0)L.unshift(L.splice(pi,1)[0]);
- g.innerHTML=L.length?L.map(it=>{const p=it.id===D.pet;return '<div class="it'+(p?' pet':'')+(sendM&&(p||it.lk)?' no':'')+(pk.has(it.id)?' pick':'')+'" data-id="'+it.id+'">'+(p?'<span class="pm">'+PSVG+'</span>':'')+(it.lk?'<span class="lm">'+LSVG+'</span>':'')+'<img src="'+imgOf(it)+'" alt="" loading="lazy">'+KM[it.k].n+'<div class="stars">'+'★'.repeat(it.s)+'</div><i>'+it.nat+'</i></div>'}).join(''):'<div class="empty">まだバイソンがいません。<br>笑顔リサーチでつかまえよう!</div>';
+ g.innerHTML=L.length?L.map(it=>{const p=it.id===D.pet;return '<div class="it'+(p?' pet':'')+(sendM&&(p||it.lk)?' no':'')+(pk.has(it.id)?' pick':'')+'" data-id="'+it.id+'">'+(p?'<span class="pm">'+PSVG+'</span>':'')+(it.lk?'<span class="lm">'+LSVG+'</span>':'')+'<img src="'+imgOf(it)+'" alt="" loading="lazy">'+KM[it.k].n+'<div class="stars">'+'★'.repeat(it.s)+'</div><b class="abp">'+KM[it.k].ab+'</b><i>'+it.nat+'</i><div class="e2">'+SM.eff2(it.nat)+'</div></div>'}).join(''):'<div class="empty">まだバイソンがいません。<br>笑顔リサーチでつかまえよう!</div>';
  g.querySelectorAll('.it').forEach(e=>e.onclick=()=>{const it=D.box.find(b=>b.id===e.dataset.id);if(!it)return;if(!sendM)return detail(it);if(it.id===D.pet||it.lk){se('miss');return}se('click');pk.has(it.id)?pk.delete(it.id):pk.add(it.id);e.classList.toggle('pick');sendTx()});sendTx()}
 function sendTx(){const n=pk.size,t=D.sent+n;$('sgo').disabled=!n;$('sgo').innerHTML=n?n+'匹を送る<br><small>'+(t>=3?'ミント '+Math.floor(t/3)+'つ':'あと'+(3-t)+'匹でミント')+'</small>':'送る子をえらんでね'+(D.sent?'<br><small>あと'+(3-D.sent)+'匹でミント</small>':'')}
 $('srt').onclick=()=>{se('click');srt=srt?0:1;drawBox()};
@@ -582,7 +589,7 @@ $('bxClose').onclick=()=>{se('click');fromT?bye():hub()};
 /* ===== テスト(SM.TEST=0で消える) ===== */
 $('testb').style.display=SM.TEST?'':'none';
 $('testb').onclick=()=>{se('click');const op=(a,f)=>a.map(x=>'<option value="'+f(x)[0]+'">'+f(x)[1]+'</option>').join('');
- modal('<h3>テスト用</h3><div class="tst"><fieldset><legend>回数とミント</legend><button class="btn sub" id="t1">4時間リサーチ まんたん</button><button class="btn sub" id="t2">ミント +3</button></fieldset><fieldset><legend>今日の記録をつくる</legend><select id="ts">'+op([['s1','ステージ1'],['s2','ステージ2'],['ft','F1RST TAKE'],['mz','水やり']],x=>x)+'</select><input id="tv" value="12:30" aria-label="タイム"><button class="btn sub" style="grid-column:1/-1" id="t3">この記録にする</button></fieldset><fieldset><legend>好きなバイソンをもらう</legend><select id="tk">'+op(KINDS,k=>[k.k,k.n])+'</select><select id="tn">'+op(SM.NATK,n=>[n,n])+'</select><select id="tt">'+op([1,2,3,4],n=>[n,'★'.repeat(n)])+'</select><button class="btn sub" id="t4">もらう</button></fieldset><fieldset><legend>やりなおす</legend><button class="btn sub" id="t5">教授の説明をもう一度</button><button class="btn sub" id="t6">ぜんぶ消す</button></fieldset></div><div class="g2"><button class="btn sub w" id="mx">とじる</button></div>');
+ modal('<h3>テスト用</h3><div class="tst"><fieldset><legend>回数とミント</legend><button class="btn sub" id="t1">4時間リサーチ まんたん</button><button class="btn sub" id="t2">ミント +3</button></fieldset><fieldset><legend>今日の記録をつくる</legend><select id="ts">'+op([['s1','ステージ1'],['s2','ステージ2'],['ft','F1RST TAKE'],['mt','春の村 タイムアタック'],['mz','春の村 サバイバル']],x=>x)+'</select><input id="tv" value="12:30" aria-label="タイム"><button class="btn sub" style="grid-column:1/-1" id="t3">この記録にする</button></fieldset><fieldset><legend>好きなバイソンをもらう</legend><select id="tk">'+op(KINDS,k=>[k.k,k.n])+'</select><select id="tn">'+op(SM.NATK,n=>[n,n])+'</select><select id="tt">'+op([1,2,3,4],n=>[n,'★'.repeat(n)])+'</select><button class="btn sub" id="t4">もらう</button></fieldset><fieldset><legend>やりなおす</legend><button class="btn sub" id="t5">教授の説明をもう一度</button><button class="btn sub" id="t6">ぜんぶ消す</button></fieldset></div><div class="g2"><button class="btn sub w" id="mx">とじる</button></div>');
  const ok=t=>{save();se('hit');$('mx').textContent=t;hub()};$('mx').onclick=()=>{closeM();hub()};$('ts').onchange=()=>{$('tv').value=$('ts').value=='mz'?'15':'12:30'};
  $('t1').onclick=()=>{D.ch={n:SM.CMAX,t:Date.now()};ok('3回分たまったよ(とじる)')};$('t2').onclick=()=>{D.mint+=3;ok('ミント '+D.mint+'つ(とじる)')};
  $('t3').onclick=()=>{const v=$('tv').value.trim(),st=$('ts').value;let r;if(st=='mz')r={st,w:Math.max(1,parseInt(v)||1)};else{const m=v.split(':');const t=(+m[0]||0)*60+(+m[1]||0);r=t>0?{st,ok:1,t}:{st,ok:0,p:40}}D.play={day:SM.day(),rec:r,used:0};ok('記録をつくったよ(とじる)')};

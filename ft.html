@@ -944,7 +944,7 @@ function vWant(){if(mus.force&&mus.force!='off')return mus.force;if(!G)return'P3
  if(W.t<(pend?6.5:6))return pend?'C1B':'C1';if(W.t<warnT()+6||pend)return pend?'T2':'T1';return'P2'}
 function moodNow(){return vWant()||'P2'}
 function vSwitch(id,reset){mus.mood=id;if(reset)mus.step=0}
-setInterval(()=>{if(!alive())return;if(!AC||muted||!G||mus.force=='off'){mus.next=0;return}if(G.encAt){const nt=AC.currentTime;if(nt>G.encAt+.05)G.encAt=0;else if(nt<G.encAt-.28){mus.next=0;return}else{mus.next=G.encAt;vSwitch(G.boss&&G.boss.rage?'X9F':'X9E',true);G.encAt=0;G.encLive=1}}const w0=vWant()||(G.encLive&&(G.state=='hcam'||G.state=='horn')?mus.mood:null);if(!w0||(paused&&G.state=='play'&&!mus.force)){mus.next=0;return}
+setInterval(()=>{if(!alive())return;if(document.hidden){mus.next=0;return}if(!AC||muted||!G||mus.force=='off'){mus.next=0;return}if(G.encAt){const nt=AC.currentTime;if(nt>G.encAt+.05)G.encAt=0;else if(nt<G.encAt-.28){mus.next=0;return}else{mus.next=G.encAt;vSwitch(G.boss&&G.boss.rage?'X9F':'X9E',true);G.encAt=0;G.encLive=1}}const w0=vWant()||(G.encLive&&(G.state=='hcam'||G.state=='horn')?mus.mood:null);if(!w0||(paused&&G.state=='play'&&!mus.force)){mus.next=0;return}
  const nowT=AC.currentTime;if(mus.next<nowT)mus.next=nowT+.06;
  while(mus.next<nowT+.3){let want=vWant()||mus.mood;const m=mus.mood,k=mus.step,s=k%64,known=m=='plan'||VM.byId(m);
   if(!known)vSwitch(want,true);
@@ -958,7 +958,7 @@ setInterval(()=>{if(!alive())return;if(!AC||muted||!G||mus.force=='off'){mus.nex
   if(cm=='plan'){playStep('plan',ck%64,mus.next);mus.next+=60/BPM.plan/4}
   else{const tr=VM.byId(cm);const bpm=tr.ramp?tr.ramp[0]+(tr.ramp[1]-tr.ramp[0])*Math.min(1,ck/(tr.len||32)):tr.bpm+(tr.acc?Math.min(50,Math.floor(ck/64)*10):0),spb=60/bpm;VM.play(tr,ck,mus.next,spb);mus.next+=spb/4}
   mus.step++}},50);
-function setSound(on){audioInit();muted=!on;try{sessionStorage.setItem('wara-snd',on?'1':'0')}catch(e){}$('snd').classList.toggle('on',on);$('snd').classList.remove('hint');if(on&&AC){AC.resume&&AC.resume();mus.next=0;S.click()}}
+function setSound(on){audioInit();muted=!on;try{sessionStorage.setItem('wara-snd',on?'1':'0')}catch(e){}$('snd').classList.toggle('on',on);$('snd').classList.remove('hint');if(on&&AC){AC.resume&&AC.resume();mus.next=0;S.click();window.SM&&SM.au&&SM.au.fix()}}
 $('snd').onclick=()=>setSound(muted);
 
 /* ================= input ================= */
@@ -1749,7 +1749,7 @@ const CL={Em9:[52,55,59],D:[50,54,57],G2:[43,47,50],Am7:[45,48,52],Bm:[47,50,54]
    if(rage&&!raged){raged=true;TRANS=0;I.war(t,.6);TRANS=1}if(!rage)raged=false;
    FIESTA(k%128,t,q,'soft');const n=NG[k%32];if(n=='O')I.ngO(t,.5);if(n=='M')I.ngM(t,.3);if(n=='S')I.ngS(t,.32)},
   ng(t0,q,steps,v=1){ini();if(!M)return;const M0=M,g=zg(AC);g.gain.value=.55;const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=75;g.connect(hp).connect(musBus);M=g;TRANS=0;for(let k=0;k<steps;k++){const n=NG[k%32],t=t0+k*q,f=k<8?k/8:1;if(n=='O')I.ngO(t,.5*v*f);if(n=='M')I.ngM(t,.3*v*f);if(n=='S')I.ngS(t,.32*v*f)}M=M0},
-  bus(){ini();return M}}})();
+  bus(){ini();return M},off(){M=null}}})();
 /* ================= バイソン F1RST TAKE ================= */
 const FT_TEST=0,FT_SEED=20261130,FTK='wara-kusakari-bison-ft-done',FTU='wara-kusakari-bison-ft-used';
 function ftUsed(){try{return!!localStorage.getItem(FTU)}catch(e){return false}}
@@ -2404,7 +2404,10 @@ $('cnew').onclick=()=>{S.click();clearSave();show('intro');G.state='intro'};
 $('cgo').onclick=()=>{S.click();const d=getSave();$('snd').classList.remove('hint');$('saver').hidden=true;$('gallery').hidden=true;try{loadGame(d);G.rv=d.rv||0;ftLive=true;G.take=ftTakeGet()}catch(e){clearSave();init()}shownMoney=G.money;paused=false;mus.mood='P2';mus.step=0;show(null);toast('つづきから再開!',2.2)};
 $('go').onclick=showPlan;$('retry').onclick=$('again').onclick=()=>adMaybe(()=>startBattle());$('restart').onclick=()=>startBattle();
 let _adNext=null;try{if(/adtest/.test(location.search))sessionStorage.setItem('wara-adtest','1')}catch(e){}
-function adDuck(on){try{if(AC&&musBus){const t=AC.currentTime;musBus.gain.cancelScheduledValues(t);musBus.gain.setValueAtTime(musBus.gain.value,t);musBus.gain.linearRampToValueAtTime(on?0:.8,t+.4)}}catch(e){}}
+
+/* 音の通り道の作り直し */
+if(window.SM&&SM.au)SM.au.add(full=>{if(!alive()||!AC)return;try{master.disconnect()}catch(e){}AC=null;VBUS=null;VBH=null;ftStBus=null;GBUS=null;FTE.off();audioInit();if(full&&G&&G.encAt)G.encAt=0;if(window._adk||window._rkDuck)musBus.gain.value=0;mus.next=0});
+function adDuck(on){window._adk=on;try{if(AC&&musBus){const t=AC.currentTime;musBus.gain.cancelScheduledValues(t);musBus.gain.setValueAtTime(musBus.gain.value,t);musBus.gain.linearRampToValueAtTime(on?0:.8,t+.4)}}catch(e){}}
 function adMaybe(next,pr){let T=0;try{T=sessionStorage.getItem('wara-adtest')=='1'}catch(e){}if(!T&&Math.random()>=(pr||.7)){next();return}
  try{let n=0;try{n=+localStorage.getItem('wara-kusakari-bison-adn')||0;localStorage.setItem('wara-kusakari-bison-adn',String(n+1))}catch(e){}
  const k=['pote','bodi','renda','soap'][n%4];try{S.click()}catch(e){}let ov=document.getElementById('adov');if(!ov){ov=document.createElement('div');ov.id='adov';document.getElementById('stage').appendChild(ov)}
