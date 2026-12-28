@@ -21,12 +21,15 @@ const eff=n=>{const v=NAT[n];return v=='all'?'<u class="up">成長のほか す�
 /* ---- 保存 ---- */
 const day=(t=Date.now())=>{const d=new Date(t-H4);return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()};
 function load(){let D=null;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}D=D&&typeof D=='object'?D:{};
- D.box=(Array.isArray(D.box)?D.box:[]).filter(b=>b&&KM[b.k]&&b.s>=1&&b.s<=4&&b.nat in NAT);D.dex=D.dex||{};D.tut=D.tut||{};D.mint=D.mint|0;D.sent=D.sent|0;D.ch=D.ch||{n:1,t:Date.now()};D.play=D.play||{};
+ D.box=(Array.isArray(D.box)?D.box:[]).filter(b=>b&&KM[b.k]&&b.s>=1&&b.s<=4&&b.nat in NAT);D.dex=D.dex||{};D.tut=D.tut||{};D.mint=D.mint|0;D.sent=D.sent|0;D.ch=D.ch||{n:1,t:Date.now()};D.play=D.play||{};D.cm={day:D.cm&&D.cm.day||'',n:Math.max(0,D.cm&&D.cm.n|0)};
  if(D.pet&&!D.box.some(b=>b.id==D.pet))D.pet=null;charge(D);if(D.play.day!=day())D.play={day:day(),rec:null,used:0};return D}
 function save(D){try{localStorage.setItem(KEY,JSON.stringify(D));return true}catch(e){return false}}
 /* 4時間に1回たまる。3回分まで */
 function charge(D,now=Date.now()){const c=D.ch;if(!(c.t<=now))c.t=now;if(c.n>=CMAX)return c;const k=Math.floor((now-c.t)/H4);if(k>0){c.n=Math.min(CMAX,c.n+k);c.t+=k*H4}return c}
-function useCharge(D){const c=charge(D);if(c.n<1)return false;if(c.n>=CMAX)c.t=Date.now();c.n--;return true}
+/* CMを見てもらった1回分(D.cm)は、3回の上限とは別。先にふつうの分から使う */
+const stock=D=>charge(D).n+D.cm.n,cmUsed=D=>D.cm.day==day();
+function giveCM(D,d=day()){if(D.cm.day==d)return false;D.cm={day:d,n:D.cm.n+1};return true}
+function useCharge(D){const c=charge(D);if(c.n<1){if(D.cm.n<1)return false;D.cm.n--;return true}if(c.n>=CMAX)c.t=Date.now();c.n--;return true}
 const left=D=>{const c=charge(D);return c.n>=CMAX?0:Math.max(0,c.t+H4-Date.now())};
 /* ---- バイソンパワー。8匹の基準: S1 13分・S2 17分・FT 19分・春の村 タイムアタック12分・サバイバルWAVE15 ---- */
 const BASE={s1:936,s2:1224,ft:1368,mt:864},SN={s1:'ステージ1',s2:'ステージ2',ft:'F1RST TAKE',mt:'春の村 タイムアタック',mz:'春の村 サバイバル'},MZW=16e6,CLR=136e6;
@@ -34,7 +37,7 @@ const GOAL=[['ステージ1','13分以内','17分43秒以内'],['ステージ2',
 function pwOf(r){if(r.st=='mz')return Math.round(Math.max(1,r.w)*MZW);if(!r.ok)return Math.round(.8*Math.max(1,Math.min(99,r.p))*2e6);return Math.max(CLR,Math.round(BASE[r.st]*2e8/Math.max(30,r.t)))}
 const nB=pw=>pw<1e8?4:pw<136e6?5:pw<176e6?6:pw<24e7?7:8;
 function play(r){try{const D=load();if(D.play.used)return;const pw=pwOf(r);if(!D.play.rec||pw>pwOf(D.play.rec)){D.play.rec=r;save(D)}}catch(e){}}
-const ready=D=>charge(D).n+(D.play.rec&&!D.play.used?1:0)+(D.pend?1:0);
+const ready=D=>stock(D)+(D.play.rec&&!D.play.used?1:0)+(D.pend?1:0);
 const img=(k,s)=>'img/sm/'+k+'_'+s+'.webp',rnd=a=>a[Math.floor(Math.random()*a.length)];
 /* 「○○笑」は「○○え」と読む。絵に名札が書いてある種類は、鏡文字になるので左右反転しない */
 const nm=(k,s)=>KM[k].s[(s||1)-1].replace(/笑$/,'<ruby>笑<rt>え</rt></ruby>'),canFlip=k=>k=='normal'||k=='star'||k=='pizza';
@@ -89,4 +92,4 @@ const au=(()=>{const root=P?(()=>{try{return parent.SM&&parent.SM.au}catch(e){re
  for(const n of['touchend','click','keydown'])document.addEventListener(n,touch,{capture:true});
  /* 音のボタンを入れ直したときは、かならず作り直す */
  return{add,touch,fix(){const a=cx();if(!a||a.currentTime<3)return;stale=1;busy=0;wake(true)}}})();
-return{au,TEST,KINDS,KM,RIGHT,AX,NAT,NATK,eff,eff2,day,load,save,charge,useCharge,left,CMAX,H4,BASE,SN,MZW,CLR,GOAL,pwOf,nB,play,ready,img,nm,canFlip,make,pet,fmt,rnd,talk,guide,P}})();
+return{au,TEST,KINDS,KM,RIGHT,AX,NAT,NATK,eff,eff2,day,load,save,charge,stock,cmUsed,giveCM,useCharge,left,CMAX,H4,BASE,SN,MZW,CLR,GOAL,pwOf,nB,play,ready,img,nm,canFlip,make,pet,fmt,rnd,talk,guide,P}})();

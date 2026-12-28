@@ -67,6 +67,13 @@ html,body{margin:0;height:100%;background:#111;font-family:-apple-system,"Hiragi
 #sheet b{display:block;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sheet em{display:block;font-style:normal;font-size:12px;color:#b5b5bd}
 #sget{flex:none;border-radius:999px;background:#8E8E96;color:#fff;text-decoration:none;font-size:16px;font-weight:700;padding:9px 20px}
+/* 最後まで見るともらえるCM(リサーチ) */
+#app.rw #chev{display:none}#app.rw #skip{opacity:1;background:rgba(255,255,255,.22)}#app.rw #skip svg{display:none}#app.rw #skip span{display:inline}
+#rask{position:absolute;inset:0;z-index:9;background:rgba(20,20,26,.72);display:none;align-items:center;justify-content:center;padding:20px}#rask.on{display:flex}
+#rask>div{background:#fff;color:#333;border-radius:24px;padding:26px 20px 20px;width:min(100%,320px);text-align:center}
+#rask b{display:block;font-size:18px;line-height:1.5}#rask p{font-size:13.5px;line-height:1.6;color:#555;margin:8px 0 18px;font-weight:600}
+#rask button{display:block;width:100%;border:0;border-radius:999px;font:inherit;font-size:16px;font-weight:700;padding:12px;margin-top:9px;cursor:pointer;background:#E6E6E8;color:#222}#rask #rgo{background:var(--blue);color:#fff}
+#rgot{display:none;position:absolute;right:10px;top:calc(env(safe-area-inset-top) + 16px);z-index:2;background:#FFE08A;color:#3A2A1E;border-radius:999px;padding:9px 12px;font-size:12.5px;font-weight:700;white-space:nowrap}#app.rw #rgot{display:block}
 </style></head><body>
 <div id="app">
  <div id="menu">
@@ -96,10 +103,11 @@ html,body{margin:0;height:100%;background:#111;font-family:-apple-system,"Hiragi
   </div>
   <div id="end">
    <div id="dim"></div>
-   <button id="close">閉じる</button>
+   <button id="close">閉じる</button><div id="rgot">リサーチ1回分をもらいました</div>
    <div id="modal"><img id="micon" alt=""><h2 id="mtitle"></h2><p id="mcopy"></p><div id="msrc">ブラウザで無料プレイ</div><a id="mget" target="_blank" rel="noopener">あそぶ</a></div>
    <div id="sheet"><img id="sicon" alt=""><div class="t"><small>🌐 Web</small><b id="sname"></b><em id="sgenre"></em></div><a id="sget" target="_blank" rel="noopener">プレイ</a></div>
   </div>
+  <div id="rask"><div><b>とちゅうで閉じると、<br>リサーチはもらえません</b><p>今日の分はへらないので、<br>あとでもう一度見られます。</p><button id="rgo">つづきを見る</button><button id="rno">閉じる</button></div></div>
  </div>
 </div>
 <script>
@@ -117,7 +125,7 @@ const ADS={
 const AD_LEN=32,SKIP_LEN=15;
 const SV_ON='<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const SV_OFF='<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9z"/><path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
-let lastN=0,idleAt=0,cur=null,W=null,tick=null,T0=0,ended=false,muted=true,order=0,phase='',wins=0,waitT=0,raf=0;
+let lastN=0,idleAt=0,cur=null,W=null,tick=null,T0=0,RW=false,asking=false,lastS=0,ended=false,muted=true,order=0,phase='',wins=0,waitT=0,raf=0;
 const ev=c=>{try{return W.eval(c)}catch(e){return undefined}};
 const now=()=>performance.now()/1000;
 function setMute(){$('mute').innerHTML=muted?SV_OFF:SV_ON}
@@ -141,7 +149,7 @@ function start(k){clearInterval(tick);
  setTimeout(()=>{$('gf').classList.add('vis');$('spin').style.display='none';T0=now();barLoop();
   if(k=='pote')setTimeout(()=>{if(phase=='wait')placePinHand()},700);else if(k=='bodi')jumpHand();else if(k=='renda')tapHand()},350);
  tick=setInterval(()=>step(k),100)}
-function barLoop(){const t=now()-T0;$('bar').firstElementChild.style.width=Math.min(100,t/SKIP_LEN*100)+'%';
+function barLoop(){const t=now()-T0;if(RW){if(!asking)$('bar').firstElementChild.style.width=Math.min(100,t/(ADS[cur].len||AD_LEN)*100)+'%';if(!ended)raf=requestAnimationFrame(barLoop);return}$('bar').firstElementChild.style.width=Math.min(100,t/SKIP_LEN*100)+'%';
  if(t>=SKIP_LEN)$('skip').classList.add('ok');else raf=requestAnimationFrame(barLoop)}
 function toStage(x,y){const fr=$('gf').getBoundingClientRect(),sr=$('stage').getBoundingClientRect();return[fr.left-sr.left+x,fr.top-sr.top+y]}
 function placePinHand(){if(ev('stageNo')!==0)return;const r=ev("(()=>{const r=cv.getBoundingClientRect();return[r.left,r.top,r.width,r.height]})()");if(!r)return;
@@ -150,7 +158,8 @@ function jumpHand(){const r=ev("(()=>{const r=document.getElementById('c').getBo
  const p=toStage(r[0]+r[2]*.62,r[1]+r[3]*.55);hand([p[0],p[1]])}
 function tapHand(){const r=ev('(()=>{const r=document.getElementById("gbig").getBoundingClientRect();return[r.left,r.top,r.width,r.height]})()');if(!r)return;
  const p=toStage(r[0]+r[2]*.52,r[1]+r[3]*.45);hand([p[0],p[1]]);$('hand').classList.add('fast')}
-function step(k){if(ended||!T0)return;const t=now()-T0;
+function step(k){if(ended||!T0)return;
+ /* 聞いている間や、ほかのアプリに移っている間は、見た時間に数えない */if(RW){const n=now(),d=n-(lastS||n);lastS=n;if(asking||document.hidden){T0+=d;return}if(d>1)T0+=d}const t=now()-T0;
  if(k=='renda'){const n=ev('G.n')||0;if(n!==lastN){lastN=n;idleAt=now();if(n>=6)hand(null)}else if(now()-(idleAt||T0)>2.5&&!$('hand').classList.contains('on'))tapHand()}
  if(k=='pote'){const s=ev('state');
   if(phase=='wait'){if(ev("pins.some(p=>!p.on)")){phase='play';hand(null)}else if(t>1.2&&!$('hand').classList.contains('on'))placePinHand()}
@@ -174,16 +183,17 @@ function showEnd(){if(ended&&$('end').classList.contains('on'))return;ended=true
  const A=ADS[cur];$('micon').src=$('sicon').src=A.icon;$('mtitle').innerHTML=A.title;$('mcopy').innerHTML=A.copy;
  $('sname').textContent=A.name;$('sgenre').textContent=A.genre;$('mget').href=$('sget').href=A.url;
  $('msrc').textContent=A.src2||'ブラウザで無料プレイ';$('mget').textContent=A.btn||'あそぶ';$('sget').textContent=A.sbtn||'プレイ';document.querySelector('#sheet small').textContent=A.small||'🌐 Web';
- const e=$('end');e.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('show')))}
+ if(RW){$('rask').classList.remove('on');try{parent.postMessage({ad:'done'},'*')}catch(x){}}const e=$('end');e.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('show')))}
 function close(){if(EMB){clearInterval(tick);ended=true;try{parent.postMessage({ad:'close'},'*')}catch(e){}return}clearInterval(tick);ended=true;T0=0;cancelAnimationFrame(raf);$('gf').src='about:blank';W=null;$('ad').classList.remove('on');$('menu').style.display='flex'}
 function kickSnd(){if(muted||!W)return;/* 実際のタップの中で一度オフ→オンにして、音の再生を確実に許可させる */if(cur=='soap'){ev('adSnd(true)');return}const id=cur=='renda'?'gmute':cur=='pote'?'snd':'m';const on=cur=='renda'?!!ev('G.bgm'):cur=='pote'?ev('!muted'):ev('!mute');if(on)ev("document.getElementById('"+id+"').click()");ev("document.getElementById('"+id+"').click()")}
 function syncMute(){if(!W)return;const want=!muted;if(cur=='soap'){ev('adSnd('+want+')')}else if(cur=='renda'){if(!!ev('G.bgm')!==want)ev("document.getElementById('gmute').click()")}else if(cur=='pote'){if(ev('!muted')!==want)ev("document.getElementById('snd').click()")}else{if(ev('!mute')!==want)ev("document.getElementById('m').click()")}}
-$('skip').onclick=()=>{if(!$('end').classList.contains('on'))showEnd()};
+$('rgo').onclick=()=>{asking=false;$('rask').classList.remove('on')};$('rno').onclick=close;
+$('skip').onclick=()=>{if(RW){if(!ended){asking=true;$('rask').classList.add('on')}return}if(!$('end').classList.contains('on'))showEnd()};
 $('close').onclick=close;
 $('chev').onclick=()=>showEnd();
 $('mute').onclick=()=>{muted=!muted;setMute();syncMute()};
 document.querySelectorAll('.mb').forEach(b=>b.onclick=()=>open(b.dataset.k));
 const Q=new URLSearchParams(location.search),EMB=Q.get('embed')=='1';
-if(EMB){$('menu').style.display='none';document.getElementById('app').style.width='100%';muted=Q.get('snd')!='1';open(ADS[Q.get('k')]?Q.get('k'):'pote')}
+if(EMB){$('menu').style.display='none';document.getElementById('app').style.width='100%';muted=Q.get('snd')!='1';RW=Q.get('rw')=='1';if(RW){document.getElementById('app').classList.add('rw');$('skip').querySelector('span').textContent='閉じる';$('skip').setAttribute('aria-label','閉じる');try{parent.postMessage({ad:'ready'},'*')}catch(e){}}open(ADS[Q.get('k')]?Q.get('k'):'pote')}
 </script>
 </body></html>

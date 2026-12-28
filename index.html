@@ -404,7 +404,7 @@ button{font-family:var(--font);color:var(--ink)}
   <div class="logo"><img id="tpet" alt="" hidden><span class="outline">わらびーの</span><br><b class="outline">草刈りバイソン</b></div>
   <div class="btns"><button class="btn" id="start">はじめる</button><button class="btn sub" id="recbtn">記録</button></div>
   <button class="tbt" id="bxb"><svg viewBox="0 0 32 32" fill="none" stroke="#3A2A1E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h24v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#C98F55"/><path d="M4 12l3-7h18l3 7z" fill="#E4B87C"/><path d="M12 12v5h8v-5" fill="#FFF6E2"/></svg>ボックス</button><button class="tbt" id="rsb"><svg viewBox="0 0 32 32" fill="none" stroke="#3A2A1E" stroke-width="2.6" stroke-linecap="round"><circle cx="14" cy="14" r="10" fill="#FFF6E2"/><path d="M21.5 21.5l7 7" stroke-width="4.4"/><path d="M10.5 12.4v.6M17.5 12.4v.6" stroke-width="2.8"/><path d="M9.6 16.6q4.4 4.6 8.8 0"/></svg>リサーチ<i hidden></i></button>
-  <div class="ver">Ver.13.2 テスト版</div>
+  <div class="ver">Ver.13.3 テスト版</div>
   <button class="round" id="newsb" aria-label="おしらせ"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="#FFF6E2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><i></i></button>
 </div>
 
@@ -1678,13 +1678,13 @@ let _adNext=null;try{if(/adtest/.test(location.search))sessionStorage.setItem('w
 /* 音の通り道の作り直し */
 if(window.SM&&SM.au)SM.au.add(full=>{if(!alive()||!AC)return;try{master.disconnect()}catch(e){}AC=null;VBUS=null;_ssb=null;for(const k in _ss)delete _ss[k];FTE.off();audioInit();if(full&&G&&G.encAt)G.encAt=0;if(window._adk||window._rkDuck||SUBM)musBus.gain.value=0;mus.next=0});
 function adDuck(on){window._adk=on;try{if(AC&&musBus){const t=AC.currentTime;musBus.gain.cancelScheduledValues(t);musBus.gain.setValueAtTime(musBus.gain.value,t);musBus.gain.linearRampToValueAtTime(on?0:.8,t+.4)}}catch(e){}}
-function adMaybe(next,pr){let T=0;try{T=sessionStorage.getItem('wara-adtest')=='1'}catch(e){}if(!T&&Math.random()>=(pr||.7)){next();return}
+function adMaybe(next){let T=0;try{T=sessionStorage.getItem('wara-adtest')=='1'}catch(e){}if(!T&&Math.random()>=.3){next();return}
  try{let n=0;try{n=+localStorage.getItem('wara-kusakari-bison-adn')||0;localStorage.setItem('wara-kusakari-bison-adn',String(n+1))}catch(e){}
  const k=['pote','bodi','renda','soap'][n%4];try{S.click()}catch(e){}let ov=document.getElementById('adov');if(!ov){ov=document.createElement('div');ov.id='adov';document.getElementById('stage').appendChild(ov)}
  ov.innerHTML='<iframe src="ad/index.html?embed=1&k='+k+'&snd='+(muted?0:1)+'&v='+Date.now()+'" title="広告" allow="autoplay"></iframe>';ov.hidden=false;_adNext=next;adDuck(1)}
  catch(err){if(T){const d=document.createElement('div');d.textContent='AD ERR: '+err;d.style.cssText='position:fixed;left:0;right:0;top:40%;z-index:99;background:#fff;color:#c00;padding:10px;font-size:13px';document.body.appendChild(d);setTimeout(()=>d.remove(),6000)}next()}}
 window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!='object'||d.ad!='close'||!_adNext&&!document.getElementById('adov'))return;const a=document.getElementById('adov');if(a){a.hidden=true;a.innerHTML=''}adDuck(0);const f=_adNext;_adNext=null;if(f)f()});
-$('totitle').onclick=()=>adMaybe(toTitle,1/3);$('otitle').onclick=()=>adMaybe(toTitle);$('ctitle').onclick=()=>adMaybe(toTitle);
+$('totitle').onclick=()=>toTitle();$('otitle').onclick=()=>adMaybe(toTitle);$('ctitle').onclick=()=>adMaybe(toTitle);
 $('pause').onclick=()=>{S.click();setPause(true)};$('resume').onclick=()=>{S.click();setPause(false)};
 
 /* おしらせ: news.json を読み、未読があれば手紙ボタンに赤い印 */
@@ -1873,6 +1873,7 @@ let subEl=null;
 function subInset(k){const d=document.createElement('div');d.style.cssText='position:fixed;height:env(safe-area-inset-'+k+');width:0;visibility:hidden';document.body.appendChild(d);const h=d.offsetHeight;d.remove();return h}
 window.WARA={ac(){audioInit();try{AC&&AC.state!='running'&&AC.resume&&AC.resume()}catch(e){}return AC},on:()=>!muted,sound(v){setSound(v)},
  bgm(on){if(on){if(!SUBM)return;SUBM=0;mus.step=0;mus.next=0;subRamp(.8,.6)}else{if(SUBM)return;SUBM=1;subRamp(0,.35)}},
+ duck(on){window._adk=on;subRamp(on||SUBM?0:.8,.4)},
  sat:()=>subInset('top'),sab:()=>subInset('bottom'),pwa:()=>document.documentElement.classList.contains('pwa'),
  ready(){if(subEl){subEl.classList.add('on');setTimeout(()=>{if(SUBON)SUBON=2},300);try{subEl.firstChild.focus()}catch(e){}}},
  close(){if(!subEl)return;const e=subEl;subEl=null;SUBON=1;titleSub();show('title');G.state='title';WARA.bgm(true);e.classList.remove('on');e.style.pointerEvents='none';setTimeout(()=>{e.remove();SUBON=subEl?SUBON:0},300)}};
@@ -1881,7 +1882,7 @@ function openSub(u){if(subEl)return;S.click();if(!muted){audioInit();try{AC.resu
 function titleSub(){if(!window.SM)return;try{const D=SM.load(),n=SM.ready(D),b=$('rsb').querySelector('i');SM.save(D);b.hidden=!n;b.textContent=n;const p=SM.pet(D),im=$('tpet');im.hidden=!p;if(p){im.src=SM.img(p.k,p.s);im.style.scale=SM.canFlip(p.k)&&!SM.RIGHT[p.k+'_'+p.s]?'-1 1':'1 1'}
  const w=mzBest(),ta=mzTA()[0];$('stg3t').textContent=ta||w?'ベスト '+[ta?fmtH(ta.t):'',w?'WAVE '+w:''].filter(Boolean).join('・'):'花を咲かせて、バイソンから守りぬく'}catch(e){}}
 $('rsb').onclick=()=>openSub('research.html');$('bxb').onclick=()=>openSub('research.html#box');$('stg3').onclick=()=>openSub('mizu.html');$('sim3').style.backgroundImage='url(mz_stage.webp)';$('sim3').style.backgroundPosition='50% 55%';
-{const _t=toTitle;toTitle=function(){const r=_t.apply(this,arguments);titleSub();return r};for(const k of['shome','rhome','mhome','ihome','phome','ctop'])$(k).onclick=toTitle;$('totitle').onclick=()=>adMaybe(toTitle,1/3);$('otitle').onclick=()=>adMaybe(toTitle);$('ctitle').onclick=()=>adMaybe(toTitle)}
+{const _t=toTitle;toTitle=function(){const r=_t.apply(this,arguments);titleSub();return r};for(const k of['shome','rhome','mhome','ihome','phome','ctop'])$(k).onclick=toTitle;$('totitle').onclick=()=>toTitle();$('otitle').onclick=()=>adMaybe(toTitle);$('ctitle').onclick=()=>adMaybe(toTitle)}
 titleSub();setInterval(()=>{if(alive()&&G&&G.state=='title'&&!subEl)titleSub()},20000);
 /* 記録に「水やり」のタブ */
 {const rc=$('rch'),tb=document.createElement('button');tb.dataset.c='4';tb.textContent='3 水やり';const ft=rc.querySelector('[data-c="3"]');rc.insertBefore(tb,ft||null);

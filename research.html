@@ -247,6 +247,8 @@ html.pwa #app{height:100dvh}
 #rvt .sn{font-size:13px;font-weight:800;color:#7A5E44}
 #rvt .neff{margin-top:2px}.neff u{margin:3px 2px 0}
 .bis .nw{font-size:22px}#goAll{display:block;width:calc(100% - 24px);margin:12px 12px 0;font-size:18px;padding:9px 10px;background:#E0623A;line-height:1.3}#goAll[hidden]{display:none}#goAll small{display:block;font-size:11.5px;font-weight:800}.blk{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);font-size:13px;font-weight:900;white-space:nowrap;line-height:1.5;background:#E0623A;color:#FFF6E2;border:2.5px solid #3A2A1E;border-radius:999px;padding:1px 14px}.gl td{white-space:nowrap}.gl th,.gl td{padding-left:4px!important;padding-right:4px!important;font-size:12px}#bxg .it{padding-bottom:7px}#bxg .abp{display:block;width:fit-content;max-width:100%;margin:2px auto;background:#4E8E4A;color:#FFF6E2;border-radius:999px;font-size:9.5px;line-height:16px;padding:0 7px;white-space:nowrap}#bxg .e2{display:flex;justify-content:center;gap:3px;margin-top:2px}#bxg .e2 u{text-decoration:none;font-size:9.5px;line-height:15px;border:1.5px solid #3A2A1E;border-radius:999px;padding:0 5px;background:#FFFDF6;white-space:nowrap}#bxg .e2 .up{background:#CDEBB9}#bxg .e2 .dn{background:#FFD3CB}body.tku #rvb{top:29%}body.tku #rvt{top:48%}#rvb,#rvt{transition:top .3s}ruby{ruby-position:over}rt{font-size:.58em;font-weight:900;line-height:1;letter-spacing:0;-webkit-text-stroke:0}#ron{line-height:1.3;text-align:center}#ron small{font-size:12px}
+#cmN{background:#E0362B;color:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:0 9px;line-height:1.6}#cmN[hidden]{display:none}.rc #goC{margin-top:10px;background:var(--yel);color:var(--ink);font-size:15.5px;padding:8px 6px;line-height:1.35}.rc #goC:disabled{background:#bbb;color:#eee}#goC small{display:block;font-size:11.5px;font-weight:800}
+#adov{position:absolute;inset:0;z-index:40;background:#000;padding:var(--sat,0px) 0 var(--sab,0px)}#adov[hidden]{display:none}#adov iframe{width:100%;height:100%;border:0;display:block}
 </style></head><body>
 <div id="app">
  <!-- 単色の青:バイソンパワー計算 / 教授コーナー / 発表 -->
@@ -281,7 +283,7 @@ html.pwa #app{height:100dvh}
  <div class="layer" id="hb"><div class="hd2"><button class="round" id="hbx" aria-label="タイトルへ"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg></button><h1>笑顔リサーチ</h1><button class="tb" id="testb">テスト</button></div>
   <div class="pf"><div class="fc"></div><div class="sb"><span id="hbs"></span><br><button id="ask">教授に聞く</button></div></div>
   <button class="btn" id="goAll" hidden></button>
-  <div class="rc" id="rcA"><h2>4時間リサーチ</h2><div class="pips"><i></i><i></i><i></i><span id="chT"></span></div><button class="btn" id="goA">BPルーレットへ ▶</button></div>
+  <div class="rc" id="rcA"><h2>4時間リサーチ</h2><div class="pips"><i></i><i></i><i></i><span id="chT"></span><span id="cmN" hidden></span></div><button class="btn" id="goA">BPルーレットへ ▶</button><button class="btn" id="goC"></button></div>
   <div class="rc" id="rcB"><h2>プレイリサーチ<small>1日1回</small></h2><p id="plT"></p><button class="btn" id="goB">この記録でリサーチ ▶</button><button class="lk" id="goal">8匹あつまる基準を見る</button></div>
   <div class="bt2"><button id="toBox">バイソンボックス<small id="bbn"></small></button><button id="toDex">笑顔図鑑<small id="ddn"></small></button></div></div>
  <!-- BPルーレット -->
@@ -335,7 +337,7 @@ function marScale(pw){return Math.max(.42,Math.min(1,.36+.62*P1(pw)))}
 /* ===== 音: 鳴らす元は本編と同じ。リサーチの曲が始まるまで、本編の曲がつづく ===== */
 let AC=null,OUT=null,RSG=null,tm=0,bk=0,bt=0,bgmOn=false,mutedS=false;const snd=$('snd'),sndOn=()=>WP?WP.on():!mutedS;
 function ac(){if(!AC){try{AC=WP?WP.ac():new (window.AudioContext||window.webkitAudioContext)()}catch(e){}if(AC){OUT=AC.createGain();OUT.connect(AC.destination)}}else if(AC.state!=='running'&&AC.resume)AC.resume();return AC}
-function bgm(on){bgmOn=on;if(on&&sndOn()&&ac()){if(WP)WP.bgm(false);if(tm)return;const g=AC.createGain();g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(.8,AC.currentTime+.5);g.connect(OUT);RSG=WSUB.research(AC,g);RSG.g=g;bk=0;bt=AC.currentTime+.25;
+function bgm(on){bgmOn=on;if(on&&sndOn()&&ac()){if(WP)WP.bgm(false);if(tm)return;const g=AC.createGain();g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(_ad?0:.8,AC.currentTime+.5);g.connect(OUT);RSG=WSUB.research(AC,g);RSG.g=g;bk=0;bt=AC.currentTime+.25;
   tm=setInterval(()=>{if(!AC||document.hidden)return;if(bt<AC.currentTime-.3)bt=AC.currentTime+.06;while(bt<AC.currentTime+.3){RSG.step(bk,bt);bt+=RSG.q;bk=(bk+1)%RSG.n}},50)}
  else{if(tm){clearInterval(tm);tm=0;const R=RSG,t=AC.currentTime;R.g.gain.cancelScheduledValues(t);R.g.gain.setValueAtTime(R.g.gain.value,t);R.g.gain.linearRampToValueAtTime(0,t+.45);setTimeout(()=>{R.off();R.g.disconnect()},700)}if(!on&&WP)WP.bgm(true)}}
 SM.au&&SM.au.add(()=>{if(!AC)return;const b=bgmOn&&tm;clearInterval(tm);tm=0;try{OUT.disconnect()}catch(e){}AC=null;ac();if(b)bgm(true)});
@@ -376,7 +378,7 @@ const TUTR=['4時間リサーチのBPは、このルーレットで決めるよ�
 const TUTF=['ここがひみつの広場だよ。スワイプで見わたして、バイソンを見つけたらタップしてね。','ミニバイソンルーレットで「ゲット!」に止まれば、バイソンボックスに入るよ。はじめて見る笑顔には「NEW」がついてるよ。'];
 const TUTN=['バイソンの笑い方には、1つずつ名前があるんだ。','ふせたまま笑うのが「ふせ笑(え)」、のびをしながら笑うのが「のび笑(え)」。…かっこわらい、じゃないよ。','1つの種類に4つの笑顔があるから、ぜんぶ見つけてね。'];
 const TUTP=['つかまえた子は「バイソンボックス」にいるよ。気に入った子を「ペット」にすると、タイトルでわらびーのとなりに来てくれるんだ。','水やりバイソンには、そのペットがいっしょに来るよ。'+SKL,'性格が合わないときは「ミント」。3匹をぼくに送ってくれたら、お礼に1つあげるよ。','ミントを使うと、好きな1匹の性格を1回ひきなおせるよ。…ふぅ。のどがかわいた。水、飲まなきゃ。'];
-const ASK=[['リサーチは、いつできるの?',['4時間リサーチは、4時間ごとに1回分たまるよ。3回分までためておけるから、寝てるあいだもだいじょうぶ。','プレイリサーチは1日1回。どのステージでも、クリアするか、家がこわされるまで遊ぶとできるようになるよ。日付は朝の4時に変わるんだ。','…ぼくも4時間ごとに起きてるよ。ほんとだよ。']],
+const ASK=[['リサーチは、いつできるの?',['4時間リサーチは、4時間ごとに1回分たまるよ。3回分までためておけるから、寝てるあいだもだいじょうぶ。','「CMを見て、もう1回リサーチ」をおすと、1日1回だけ、もう1回分もらえるよ。3回分たまっていても、べつにもらえるんだ。','CMは、最後まで見てね。とちゅうで閉じると、もらえないんだ。…ぼくは、だいたいとちゅうで寝ちゃうけど。','プレイリサーチは1日1回。どのステージでも、クリアするか、家がこわされるまで遊ぶとできるようになるよ。日付は朝の4時に変わるんだ。','…ぼくも4時間ごとに起きてるよ。ほんとだよ。']],
  ['何匹あつまるの?',['BPで決まるよ。1億より下なら4匹、そこからふえて、2億4千万をこえると8匹。それがいちばん多いんだ。','プレイリサーチは、クリアしていれば、どんなに時間がかかっても6匹以上。リサーチの前に、もう一度遊んで記録をよくするのもいいよ。']],
  ['「○○笑(え)」ってなに?',TUTN],
  ['★ってなに?',['★は、笑顔のめずらしさ。1種類につき4つの笑顔があって、★が多いほど出にくいんだ。','BPが高いと、★の多い笑顔が少し出やすくなるよ。★で能力の強さは変わらないから、安心してね。','…ぼくの笑顔? ★5だよ。まだだれも見てないからね。']],
@@ -392,16 +394,27 @@ function hub(){D=SM.load();save();show('hb');hubTick();const p=D.play,r=p.rec,g=
 const recTx=r=>SM.SN[r.st]+' '+(r.st=='mz'?'WAVE '+r.w:r.ok?jt(r.t):'失敗(進んだ分 '+r.p+'%)'),jt=s=>Math.floor(s/60)+'分'+String(Math.floor(s%60)).padStart(2,'0')+'秒';
 function hubTick(){if(!$('hb').classList.contains('on'))return;const c=SM.charge(D),l=Math.ceil(SM.left(D)/1000),pd=D.pend;[...document.querySelectorAll('.pips i')].forEach((e,i)=>e.classList.toggle('on',i<c.n));
  $('chT').textContent=c.n>=SM.CMAX?'まんたん!':'つぎまで '+Math.floor(l/3600)+':'+String(Math.floor(l%3600/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');
- $('goA').disabled=c.n<1&&!pd;$('goA').textContent=pd?'リサーチのつづきへ ▶':'BPルーレットへ ▶';if(pd)$('goB').disabled=true;const al=bulkN(),ga=$('goAll');ga.hidden=al<2||!D.tut.first;if(al>1)ga.innerHTML='まとめてリサーチ('+al+'回分)<small>BPルーレットはおまかせ・つかまえた子をすぐ見る</small>';
- const s=pd?'リサーチのとちゅうだったみたいだね。つづきからできるよ。':c.n?'バイソンたちが、広場にあつまってるよ。見にいく?':D.play.rec&&!D.play.used?'今日の記録で、リサーチができるよ。':'いまは、みんなお昼寝中。…ぼくも、ふぁ…';if($('hbs').textContent!==s)$('hbs').textContent=s}
+ const kn=SM.stock(D),cu=SM.cmUsed(D),cb=$('goC'),ch=cu?'また明日<small>朝の4時から、また見られるよ</small>':'CMを見て、もう1回リサーチ<small>1日1回・最後まで見るともらえるよ</small>';$('cmN').hidden=!D.cm.n;$('cmN').textContent='+'+D.cm.n;cb.disabled=cu;if(cb._h!==ch)cb.innerHTML=cb._h=ch;
+ $('goA').disabled=kn<1&&!pd;$('goA').textContent=pd?'リサーチのつづきへ ▶':'BPルーレットへ ▶';if(pd)$('goB').disabled=true;const al=bulkN(),ga=$('goAll');ga.hidden=al<2||!D.tut.first;if(al>1)ga.innerHTML='まとめてリサーチ('+al+'回分)<small>BPルーレットはおまかせ・つかまえた子をすぐ見る</small>';
+ const s=pd?'リサーチのとちゅうだったみたいだね。つづきからできるよ。':kn?'バイソンたちが、広場にあつまってるよ。見にいく?':D.play.rec&&!D.play.used?'今日の記録で、リサーチができるよ。':'いまは、みんなお昼寝中。…ぼくも、ふぁ…';if($('hbs').textContent!==s)$('hbs').textContent=s}
 setInterval(hubTick,1000);
 $('hbx').onclick=()=>{se('click');bye()};
 $('goA').onclick=()=>{se('click');D=SM.load();if(D.pend){if(D.pend.pw)return resume();}else{if(!SM.useCharge(D))return hub();D.pend={pw:0,src:'r'};save()}openBP()};
 $('goB').onclick=()=>{se('click');D=SM.load();const p=D.play;if(!p.rec||p.used||D.pend)return hub();R=p.rec;PW=SM.pwOf(R);p.used=1;D.pend={pw:PW,src:'p'};save();todayGot.length=0;calcPlay()};
+/* CMを見て、もう1回: 最後まで見た合図(done)が来たその場で1回分を残す。閉じる合図(close)では片づけるだけ */
+let _ad=null;
+function adDuck(on){if(WP&&WP.duck)WP.duck(on);if(tm&&RSG){const g=RSG.g.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(on?0:.8,t+.4)}}
+function adEnd(msg){if(!_ad)return;clearTimeout(_ad.w);const got=_ad.got;_ad=null;const a=$('adov');a.hidden=true;a.innerHTML='';adDuck(0);try{window.focus()}catch(e){}hub();if(got)se('hit');if(got||msg)talk([msg||'最後まで見てくれて、ありがとう。リサーチが1回分ふえたよ。'])}
+$('goC').onclick=()=>{if(_ad)return;D=SM.load();if(SM.cmUsed(D))return hub();se('click');let n=0;try{n=+localStorage.getItem('wara-kusakari-bison-adn')||0;localStorage.setItem('wara-kusakari-bison-adn',String(n+1))}catch(e){}
+ let ov=$('adov');if(!ov){ov=document.createElement('div');ov.id='adov';$('app').appendChild(ov)}
+ ov.innerHTML='<iframe src="ad/index.html?embed=1&rw=1&k='+['pote','bodi','renda','soap'][n%4]+'&snd='+(sndOn()?1:0)+'&v='+Date.now()+'" title="広告" allow="autoplay"></iframe>';ov.hidden=false;
+ _ad={day:dayKey(),got:false,w:setTimeout(()=>adEnd('…あれ、CMが出てこないみたい。今日の分はへってないから、あとでまた見てね。'),15000)};adDuck(1)};
+addEventListener('message',e=>{const d=e.data,f=$('adov')&&$('adov').querySelector('iframe');if(!_ad||!d||typeof d!='object'||!f||e.source!==f.contentWindow)return;
+ if(d.ad=='ready')clearTimeout(_ad.w);else if(d.ad=='done'){if(_ad.got)return;D=SM.load();_ad.got=SM.giveCM(D,_ad.day);save()}else if(d.ad=='close')adEnd()});
 /* 途中で閉じても、同じBP・同じバイソンのつづきから */
 function resume(){PW=D.pend.pw;todayGot.length=0;for(const [id,nw] of D.pend.got||[]){const b=D.box.find(x=>x.id===id);if(b)todayGot.push({...b,isNew:!!nw})}bgm(true);toField()}
 /* まとめてリサーチ: たまっている分を一度に終わらせて、つかまえた子の発表へ */
-const bulkN=()=>D.pend?0:D.ch.n+(D.play.rec&&!D.play.used?1:0);
+const bulkN=()=>D.pend?0:SM.stock(D)+(D.play.rec&&!D.play.used?1:0);
 $('goAll').onclick=()=>{D=SM.load();if(bulkN()<2)return hub();se('hit');const pws=[];if(D.play.rec&&!D.play.used){pws.push(SM.pwOf(D.play.rec));D.play.used=1}while(SM.useCharge(D))pws.push(BPV[Math.floor(Math.random()*BN)]);
  todayGot.length=0;let met=0;for(const pw of pws){PW=pw;for(let i=nBison(pw);i>0;i--){const o=pick();met++;if(!lucky())continue;const it=SM.make(o.k,o.s);it.isNew=!known(o);D.dex[dk(o)]=1;const{isNew,...sv}=it;D.box.push(sv);todayGot.push(it)}}D.tut.bp=D.tut.bp||0;save();
  bgm(true);$('cvb').style.display='none';$('cgo').classList.remove('on');show('np');BULK=pws.length+'回分・'+met+'匹に会って '+todayGot.length+'匹ゲット!';reveal()};
