@@ -77,6 +77,8 @@ body.bl .thanks{right:auto;left:8px}
 .bis{position:absolute;width:170px;transform:translate(-50%,-100%)}
 .bis img{width:100%;display:block;transform-origin:50% 100%;animation:bbob 1.7s ease-in-out infinite;filter:drop-shadow(0 6px 4px rgba(60,50,40,.25))}
 .bis.flip img{scale:-1 1}
+/* 子バイソンは、広場では少し小さい */
+.bis.kid img{scale:.85}.bis.kid.flip img{scale:-.85 .85}
 .bis.hop img{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bbob{50%{transform:translateY(-4%) scaleY(1.02)}}
 @keyframes hop{0%{transform:scale(1.05,.9)}35%{transform:translateY(-28%) scale(.95,1.08)}70%{transform:translateY(0) scale(1.06,.92)}100%{transform:none}}
@@ -286,7 +288,7 @@ html.pwa #app{height:100dvh}
  <div class="layer" id="bp"><h1>BPルーレット</h1><div id="bpw"><canvas id="bpc" width="1000" height="1060"></canvas></div><div id="bpr"></div><button class="btn" id="bpb">スタート</button></div>
  <!-- ボックス・図鑑 -->
  <div class="layer" id="box"><div class="top"><div class="hd2"><button class="round" id="bxClose" aria-label="もどる"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="bxh"></h1></div>
-  <div class="bar2" id="bxbar"><span class="mn"><svg viewBox="0 0 24 24" fill="#8FD46A" stroke="#3A2A1E" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21C5 17 4 9 5 4c5 0 8 2 9 6M12 21c0-7 3-12 8-13 0 7-2 11-8 13z"/></svg>ミント <b id="mnt"></b></span><button id="srt">種類順</button><button id="snd2">教授に送る</button></div></div>
+  <div class="bar2" id="bxbar"><span class="mn"><svg viewBox="0 0 24 24" fill="#8FD46A" stroke="#3A2A1E" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21C5 17 4 9 5 4c5 0 8 2 9 6M12 21c0-7 3-12 8-13 0 7-2 11-8 13z"/></svg>ミント <b id="mnt"></b></span><button id="srt">種類順</button><button id="snd2">教授に送る</button><button id="bkb">バイソン図鑑</button></div></div>
   <div id="bxg"></div><div id="sendb"><button class="btn sub" id="sno">やめる</button><button class="btn" id="sgo"></button></div></div>
  <div class="ov" id="bxd"><div class="card" id="bxc"></div></div>
  <div class="layer" id="ph"><img id="phi" alt="記念写真"><p id="phm">長押しでも保存できます</p><div class="row"><button class="btn sub" id="phs">保存する</button><button class="btn" id="phc">とじる</button></div></div>
@@ -459,7 +461,7 @@ function startField(){show('fv');
  trees=[];guard=0;while(trees.length<26&&guard++<5000){const x=60+Math.random()*(WW-120),y=200+Math.random()*(WH-200);
   if(Math.hypot(x-MX,(y-MY)*1.2)<420||!far(x,y,list,170)||!far(x,y,trees,190))continue;trees.push({x,y,s:.75+Math.random()*.6})}
  trees.forEach(t=>{const d=document.createElement('div');d.className='tree';d.style.left=t.x+'px';d.style.top=t.y+'px';d.style.width=(110*t.s)+'px';d.style.zIndex=Math.round(t.y);d.innerHTML='<img src="img/tree.webp" alt="">';w.appendChild(d)});
- list.forEach((o,i)=>{const d=document.createElement('div');d.className='bis'+(flip(o)?' flip':'')+(o.done===2?' away':'');d.style.left=o.x+'px';d.style.top=o.y+'px';d.style.zIndex=Math.round(o.y);d.dataset.i=i;d.innerHTML='<img src="'+imgOf(o)+'" alt="">';o.el=d;if(o.done===1)gotTag(o);if(o.done===2)d.style.display='none';w.appendChild(d)});
+ list.forEach((o,i)=>{const d=document.createElement('div');d.className='bis'+(o.k=='star'?' kid':'')+(flip(o)?' flip':'')+(o.done===2?' away':'');d.style.left=o.x+'px';d.style.top=o.y+'px';d.style.zIndex=Math.round(o.y);d.dataset.i=i;d.innerHTML='<img src="'+imgOf(o)+'" alt="">';o.el=d;if(o.done===1)gotTag(o);if(o.done===2)d.style.display='none';w.appendChild(d)});
  marks();
  cam={x:MX,y:MY-190,s:vw()/(WW*.36)};applyCam();
  $('fpw').textContent=fmt(PW);$('hud').style.opacity=0;$('hint').classList.remove('on');['zbtn','camB','skB'].forEach(x=>$(x).classList.remove('on'));canTouch=false;
@@ -570,6 +572,7 @@ function drawBox(){const g=$('bxg'),dex=boxTab==='dex',n=Object.keys(D.dex).leng
 function sendTx(){const n=pk.size,t=D.sent+n;$('sgo').disabled=!n;$('sgo').innerHTML=n?n+'匹を送る<br><small>'+(t>=3?'ミント '+Math.floor(t/3)+'つ':'あと'+(3-t)+'匹でミント')+'</small>':'送る子をえらんでね'+(D.sent?'<br><small>あと'+(3-D.sent)+'匹でミント</small>':'')}
 $('srt').onclick=()=>{se('click');srt=srt?0:1;drawBox()};
 $('snd2').onclick=()=>{se('click');sendM=!sendM;pk.clear();drawBox();if(sendM&&!D.tut.send){D.tut.send=1;save();talk(['3匹送ってくれるごとに、ミントを1つあげるよ。種類や★は、なんでもいいからね。','ペットの子と、ロックした子は送れないようになってるよ。…送った子はもどってこないから、よく考えてね。'])}};
+$('bkb').onclick=()=>{se('click');SM.guide($('app'),()=>se('click'))};
 $('sno').onclick=()=>{se('click');sendM=false;pk.clear();drawBox()};
 $('sgo').onclick=()=>{const L=D.box.filter(b=>pk.has(b.id));if(!L.length)return;se('click');const hi=L.filter(b=>b.s>=3).length;modal('<h3>'+L.length+'匹を教授に送る?</h3><p class="t">送ったバイソンは、もどってきません。'+(hi?'<br><b style="color:#C2331F">★3以上の子が'+hi+'匹います。</b>':'')+'</p><div class="g2"><button class="btn sub" id="mx">やめる</button><button class="btn" id="my">送る</button></div>');$('mx').onclick=()=>{se('click');closeM()};
  $('my').onclick=()=>{closeM();const t=D.sent+L.length,m=Math.floor(t/3);D.box=D.box.filter(b=>!pk.has(b.id));D.sent=t%3;D.mint+=m;save();sendM=false;pk.clear();drawBox();se(m?'hit':'pop');talk([L.length+'匹、たしかにあずかったよ。広場でのびのびしてもらうね。',m?'お礼に、ミントを'+m+'つどうぞ。…あ、1枚だけ食べちゃった。ないしょだよ。':'あと'+(3-D.sent)+'匹で、ミントをあげるね。'])}};
