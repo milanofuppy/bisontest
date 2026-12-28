@@ -122,15 +122,17 @@ function osc(type,f,t,d,v,bus,{a=.005,f2,filt,q=1,det=0,shape}={}){if(!AC)return
  let n=o;if(filt){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=filt;fl.Q.value=q;o.connect(fl);n=fl}n.connect(g).connect(bus||sfxBus);o.start(t);o.stop(t+d+.05)}
 function nz(t,d,v,fq,type='bandpass',bus,{a=.002,f2,q=1}={}){if(!AC)return;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=WZG(AC);s.buffer=noiseBuf;f.type=type;f.frequency.setValueAtTime(fq,t);f.Q.value=q;if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+d);env(g,t,a,v,d);s.connect(f).connect(g).connect(bus||sfxBus);s.start(t,Math.random()*.5);s.stop(t+d+.05)}
 const MB=()=>musBus;
-const CH={G:['G','B','D'],Em:['E','G','B'],C:['C','E','G'],D:['D','F#','A'],Bm:['B','D','F#'],Am:['A','C','E'],F:['F','A','C'],B7:['B','D#','F#'],Dm:['D','F','A'],Gm:['G','A#','D'],Bb:['A#','D','F'],A:['A','C#','E']};
+const CH={G:['G','B','D'],Em:['E','G','B'],C:['C','E','G'],D:['D','F#','A'],Bm:['B','D','F#'],Am:['A','C','E'],F:['F','A','C'],B7:['B','D#','F#'],E:['E','G#','B'],Dm:['D','F','A'],Gm:['G','A#','D'],Bb:['A#','D','F'],A:['A','C#','E']};
 const TR={
  title:{n:6,e:.27,c:'C Am F G C Em F G F G Em Am F G C C',m:`E5 - G5 - C6 -|C6 - - - A5 -|A5 - F5 - A5 -|G5 - - - D5 -|E5 - G5 - E5 -|B5 - - - G5 -|A5 - C6 - A5 -|B5 - - - - -|C6 - A5 - F5 -|B5 - G5 - D5 -|G5 - E5 - B4 -|C5 - - - E5 -|F5 - A5 - C6 -|D6 - B5 - G5 -|C6 - - - - -|. . G5 - E5 -`},
  day:{n:6,e:.2,c:'G Em C D G Em Am D C D Bm Em Am D G G Em Bm C G Am Em C D Em Bm C G Am D G G',m:`D5 - B4 - D5 -|G5 - - - E5 -|E5 - C5 - E5 -|D5 - - - - -|B4 - D5 - G5 -|B5 - - - G5 -|A5 - G5 E5 C5 -|D5 - - - F#5 -|G5 - E5 - G5 -|F#5 - D5 - A5 -|B5 - - A5 F#5 -|G5 - - - - -|E5 - C5 - A4 -|F#5 - E5 - D5 -|G5 - - - D5 -|G5 - - - . .|G5 - F#5 E5 B4 -|F#5 - - - D5 -|E5 - G5 - C6 -|B5 - - - - -|C6 - B5 A5 E5 -|B5 - - - G5 -|G5 - E5 - C5 -|D5 - E5 - F#5 -|G5 - F#5 E5 B4 -|F#5 - - - A5 -|G5 - E5 - G5 -|D5 - - - B4 -|C5 - E5 - A5 -|A5 - F#5 - D5 -|G5 - - - - -|. . D5 - E5 F#5`},
  dusk:{n:6,e:.172,six:1,c:'Em D C B7 Em D C B7 Am Em D G C Am B7 Em',m:`E5 F#5 G5 B5 - G5|A5 - F#5 D5 - F#5|G5 F#5 E5 C5 - E5|D#5 - F#5 B4 - -|E5 F#5 G5 B5 - E6|D6 - A5 F#5 - A5|G5 A5 G5 E5 - G5|F#5 - D#5 B4 - -|A5 B5 C6 E6 - C6|B5 - G5 E5 - G5|F#5 G5 A5 D6 - A5|B5 - - G5 - -|C6 B5 A5 G5 - E5|A5 G5 E5 C5 - E5|F#5 - A5 D#5 - F#5|E5 - - - - -`},
  shop:{n:8,e:.19,c:'D Bm G A D Bm G A',m:`F#5 . A5 . D6 . A5 .|B5 . F#5 . D5 . F#5 .|G5 . B5 . G5 . D5 .|E5 . A5 . C#6 . A5 .|F#5 A5 . D6 . A5 F#5 .|D5 F#5 . B5 . F#5 D5 .|B5 . G5 . D5 . G5 .|C#5 . E5 . A5 . . .`},
- boss:{n:6,e:.152,c:'Dm C Bb A Dm Gm A Dm Bb C Dm Dm Gm A Dm A',m:`D5 - F5 - A5 -|G5 - E5 - C5 -|F5 - D5 - A#4 -|E5 - C#5 - A4 -|A5 - D6 - A5 -|A#5 - G5 - D5 -|C#5 - E5 - G5 -|F5 - - - D5 -|D6 - - - A#5 -|C6 - G5 - E5 -|A5 - - - F5 -|D5 - E5 - F5 -|G5 - A#5 - D6 -|C#6 - A5 - E5 -|F5 - E5 - D5 -|E5 - - - A4 -`}};
+ boss:{n:6,e:.152,c:'Dm C Bb A Dm Gm A Dm Bb C Dm Dm Gm A Dm A',m:`D5 - F5 - A5 -|G5 - E5 - C5 -|F5 - D5 - A#4 -|E5 - C#5 - A4 -|A5 - D6 - A5 -|A#5 - G5 - D5 -|C#5 - E5 - G5 -|F5 - - - D5 -|D6 - - - A#5 -|C6 - G5 - E5 -|A5 - - - F5 -|D5 - E5 - F5 -|G5 - A#5 - D6 -|C#6 - A5 - E5 -|F5 - E5 - D5 -|E5 - - - A4 -`},
+ dry:{n:6,e:.165,c:'Am G F E Am G F E Dm Am F E',m:`A5 - C6 B5 A5 G5|G5 - B5 A5 G5 F5|F5 - A5 G5 F5 E5|E5 - - G#5 - B5|A5 - C6 B5 A5 C6|D6 - B5 G5 - B5|C6 - A5 F5 G5 A5|B5 - G#5 E5 - -|D5 - F5 A5 - F5|E5 - A5 C6 - A5|A5 G5 F5 A5 G5 F5|E5 - - - - -`},
+ rage:{n:6,e:.136,c:'Dm Dm Bb A Gm Dm A A Dm C Bb A Gm A Dm A',m:`D6 - A5 F5 - A5|D6 E6 F6 D6 - A5|A#5 - D6 F6 - D6|C#6 - A5 E5 - -|G5 A5 A#5 D6 - A#5|A5 - F5 D5 - F5|E5 F5 G5 A5 - C#6|E6 - - C#6 - -|F6 - D6 A5 - D6|E6 - C6 G5 - C6|D6 - A#5 F5 - A#5|C#6 - A5 E5 - A5|A#5 A5 G5 D5 - G5|A5 - C#6 E6 - C#6|D6 - A5 F5 - D5|A5 - - C#6 - E6`}};
 for(const k in TR){const t=TR[k];t.c=t.c.split(' ');t.m=t.m.split('|').map(b=>b.trim().split(/\s+/));t.bars=t.c.length}
-const TNAME={title:'みずうみのオルゴール',day:'水やりワルツ',dusk:'夕やけタランテラ',shop:'花屋さんの歩きかた',boss:'女王の円舞曲'};
+const TNAME={title:'みずうみのオルゴール',day:'水やりワルツ',dusk:'夕やけタランテラ',shop:'花屋さんの歩きかた',boss:'女王の円舞曲',dry:'ひでりのファンダンゴ',rage:'怒れる春の女王'};
 const mus={k:null,i:0,next:0,g:null};
 const fq=(n,o,tr=0)=>NF(n+o)*Math.pow(2,tr/12);
 const P={
@@ -143,6 +145,7 @@ const P={
  bass:(f,t,d,v)=>{osc('triangle',f,t,d,v,MB(),{a:.008,filt:700});osc('sine',f,t,d,v*.6,MB(),{a:.008})},
  brush:(t,v)=>nz(t,.1,v*.8,4200,'bandpass',MB(),{a:.014,q:.8}),tamb:(t,v)=>nz(t,.07,v*1.1,5600,'bandpass',MB(),{a:.008,q:1.1}),
  acc1:(f,t,d,v)=>osc('square',f,t,d,v*1.5,MB(),{a:.03,filt:1300,shape:'lin'}),
+ cast:(t,v)=>{nz(t,.045,v,2300,'bandpass',MB(),{q:4});osc('triangle',1150,t,.03,v*.35,MB(),{a:.002})},
  drum:(t,v)=>osc('sine',120,t,.22,v,MB(),{f2:52})};
 /* 育つ曲: WAVEが進むほど楽器がふえ、10WAVEごとに調が上がる */
 function musStep(k,i,t){const T=TR[k],n=T.n,bar=Math.floor(i/n)%T.bars,s=i%n,E=T.e,c=CH[T.c[bar]],tok=T.m[bar][s];
@@ -152,6 +155,10 @@ function musStep(k,i,t){const T=TR[k],n=T.n,bar=Math.floor(i/n)%T.bars,s=i%n,E=T
  if(k=='title'){if(mel)P.box(mel,t,.085);const ar=[0,1,2,1,2,1];P.pluck(fq(c[ar[s]],s==0?3:4,0),t,s==0?.06:.028,.9);if(s==0&&bar%2==0)c.forEach(x=>P.str(fq(x,4),t,E*n*2,.007));return}
  if(k=='shop'){if(mel){P.pizz(mel,t,.1);P.box(mel*2,t,.012)}if(s%4==0)P.bass(root(s==4?1.5:1),t,.2,.13);if(s%4==2)c.forEach(x=>P.pizz(fq(x,4),t,.035));if(s%2)P.tamb(t,.012);return}
  if(k=='boss'){if(mel){P.acc(mel,t,len*E*.95,.02);P.str(mel/2,t,len*E,.03)}if(s==0){P.bass(root(),t,E*2,.2);P.drum(t,.3)}else if(s%2==0){c.forEach(x=>P.acc1(fq(x,4),t,E*.8,.009));P.brush(t,.03)}P.tamb(t,s%2?.008:.016);if(s==4)P.drum(t,.14);if(bar>=8&&s==0)c.forEach(x=>P.str(fq(x,5),t,E*n,.008));return}
+ /* 日照り: かわいたギターとカスタネット */
+ if(k=='dry'){if(mel){P.pluck(mel,t,.1,len*E+.35);P.pluck(mel/2,t,.035,.4)}if(s==0||s==3)P.bass(root(s?1.5:1),t,E*1.6,.15);if(s%3!=0)c.forEach((x,j)=>P.pluck(fq(x,4),t+j*.012,.026,.22));P.cast(t,s==0||s==3?.05:s==5?.036:.016);if(s==0)P.drum(t,.17);if(bar>=8&&s==0)c.forEach(x=>P.str(fq(x,4),t,E*n,.009));return}
+ /* 本気の女王 */
+ if(k=='rage'){if(mel){P.acc(mel,t,len*E*.92,.018);P.str(mel/2,t,len*E,.032);P.str(mel,t,len*E,.012)}P.bass(root(s==4?1.5:1),t,E*.85,s%2?.07:.17);if(s==0||s==3)P.drum(t,s?.2:.34);if(s==5&&bar%2)P.drum(t,.2);if(s%3!=0)c.forEach(x=>P.acc1(fq(x,4),t,E*.6,.008));P.tamb(t,s%3?.009:.02);if(s==0)c.forEach(x=>P.str(fq(x,3),t,E*n,.012));return}
  /* 畑の曲 */
  if(mel){if(lv<1)P.pluck(mel,t,.12,len*E+.4);else if(lv<2){P.pluck(mel,t,.1,len*E+.4);P.box(mel*2,t,.012)}else{P.flute(mel,t,len*E*.96,.06);P.pluck(mel,t,.055)}if(lv>=3&&bar>=T.bars/2)P.box(mel*2,t,.022)}
  const six=T.six;

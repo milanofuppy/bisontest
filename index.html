@@ -404,7 +404,7 @@ button{font-family:var(--font);color:var(--ink)}
   <div class="logo"><img id="tpet" alt="" hidden><span class="outline">わらびーの</span><br><b class="outline">草刈りバイソン</b></div>
   <div class="btns"><button class="btn" id="start">はじめる</button><button class="btn sub" id="recbtn">記録</button></div>
   <button class="tbt" id="bxb"><svg viewBox="0 0 32 32" fill="none" stroke="#3A2A1E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h24v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#C98F55"/><path d="M4 12l3-7h18l3 7z" fill="#E4B87C"/><path d="M12 12v5h8v-5" fill="#FFF6E2"/></svg>ボックス</button><button class="tbt" id="rsb"><svg viewBox="0 0 32 32" fill="none" stroke="#3A2A1E" stroke-width="2.6" stroke-linecap="round"><circle cx="14" cy="14" r="10" fill="#FFF6E2"/><path d="M21.5 21.5l7 7" stroke-width="4.4"/><path d="M10.5 12.4v.6M17.5 12.4v.6" stroke-width="2.8"/><path d="M9.6 16.6q4.4 4.6 8.8 0"/></svg>リサーチ<i hidden></i></button>
-  <div class="ver">Ver.12.7 テスト版</div>
+  <div class="ver">Ver.12.8 テスト版</div>
   <button class="round" id="newsb" aria-label="おしらせ"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="#FFF6E2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><i></i></button>
 </div>
 
@@ -1837,7 +1837,7 @@ const REW3=[['reward_ft_horn.png','角笛を吹くマリナ女王'],['reward_ft_
 {const _ml=musList;musList=function(){_ml();const l=$('mlist'),d=document.createElement('div');d.className='mlh';d.textContent='F1RST TAKE';l.appendChild(d);musRows(l,TRACKSF,ftRwOk(),false,'F1RST TAKEをクリアすると聴ける');
  const h=t=>{const d=document.createElement('div');d.className='mlh';d.textContent=t;l.insertBefore(d,ftH);return d},ftH=d;const at=(t,TR,cl,msg)=>{h(t);const box=document.createElement('div');musRows(box,TR,cl,false,msg);while(box.firstChild)l.insertBefore(box.firstChild,ftH)};
  at('ステージ3 水やりバイソン',TRACKS3,mzBest()>=10||mzTA().length>0||(window.SM&&SM.TEST),'WAVE 10まで行くと聴ける');at('笑顔リサーチ',TRACKSR,true,'')}}
-const TRACKS3=[['m:title','みずうみのオルゴール','ペットえらび'],['m:day','水やりワルツ','昼の村'],['m:dusk','夕やけタランテラ','夕方と夜の村'],['m:shop','花屋さんの歩きかた','買い物'],['m:boss','女王の円舞曲','マリナ女王',1]],TRACKSR=[['r:z3','しっぽふりふり','笑顔リサーチ']];
+const TRACKS3=[['m:title','みずうみのオルゴール','ペットえらび'],['m:day','水やりワルツ','昼の村'],['m:dusk','夕やけタランテラ','夕方と夜の村'],['m:shop','花屋さんの歩きかた','買い物'],['m:dry','ひでりのファンダンゴ','日照り'],['m:boss','女王の円舞曲','マリナ女王',1],['m:rage','怒れる春の女王','本気のマリナ女王',1]],TRACKSR=[['r:z3','しっぽふりふり','笑顔リサーチ']];
 function mzRec(){try{return JSON.parse(localStorage.getItem('wara-mizuyari-rec'))||[]}catch(e){return[]}}
 function mzTA(){try{return JSON.parse(localStorage.getItem('wara-mizuyari-ta'))||[]}catch(e){return[]}}
 function mzBest(){const r=mzRec();return r.length?r[0].w:0}
