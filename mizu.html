@@ -393,6 +393,24 @@ rt{font-size:.58em;font-weight:900;line-height:1}#pn small{display:block;font-si
 .long .pill{font-size:16px;padding-right:8px;gap:4px}.long .bill{width:24px;height:17px}.long #wave{font-size:10px;padding:2px 4px}.slim .long .pill{font-size:13px;padding:3px 6px 3px 4px}
 /* くわしい結果(ほかのステージと同じ見た目) */
 .slim .dtin span{white-space:normal!important}
+/* あそびかた: 春の村の絵。わらびーは絵の下から2割の所にいるので、カードは上の8割におさめる(入らない小さい画面では、下へ送ると見える) */
+#intro{display:block;padding:0;background:#8CCBFA}#intro[hidden]{display:none}
+.insc{box-sizing:border-box;min-height:100%;display:grid;grid-template-rows:4fr 1fr;background:url(img/c06eaa93ed.webp) 70% 5%/auto 112% no-repeat}
+.incw{display:flex;justify-content:center;align-items:flex-start;padding:calc(max(env(safe-area-inset-top),var(--sat,0px)) + 58px) 7% 4px}#intro li{margin-bottom:5px}
+@media (max-height:640px){.incw{padding-top:calc(max(env(safe-area-inset-top),var(--sat,0px)) + 12px)}}
+/* 作戦会議 */
+#plan .pbody{height:min(27vh,230px);max-height:none}.pbody canvas[data-fl]{width:32px;height:36px;display:block}
+.plw{display:grid;grid-template-columns:66px 50px 1fr;gap:2px 6px;align-items:center;padding:4px 0;border-bottom:1.5px dashed #D9C9A8;font-weight:900}.plw em{font-style:normal;color:var(--deep);white-space:nowrap}.plw div{display:flex;flex-wrap:wrap;gap:3px}
+.plw u{text-decoration:none;font-size:11px;line-height:1.5;border:2px solid var(--ink);border-radius:999px;padding:0 7px;white-space:nowrap;background:#C9E7B8}.plw u.b{background:#FFD0BD}.plw u.q{background:var(--tomato);color:var(--cream)}.plw u.s{background:#FFE29A}.plw.un{color:#A08B72}
+.plf{display:grid;grid-template-columns:34px 1fr auto;gap:0 8px;align-items:center;padding:4px 0;border-bottom:1.5px dashed #D9C9A8}.plf canvas{grid-row:1/3}.plf b{font-weight:900}.plf b small{font-size:10.5px;background:var(--ink);color:var(--cream);border-radius:999px;padding:0 7px;margin-left:6px;white-space:nowrap}.plf em{font-style:normal;font-weight:900;color:var(--deep)}.plf span{grid-column:2/4;font-size:11.5px;color:#6A5038;line-height:1.4}
+.plp{display:flex;gap:8px;align-items:center;margin-top:4px}.plp img{height:54px;flex:none}.plp div{line-height:1.4}.plp b{font-weight:900;font-size:15px}.plp small{font-size:11.5px;color:#6A5038;font-weight:800;display:block}
+.pln{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:6px 0 2px}.pln span{color:#7A5E44;font-size:12px}.pln b{font-weight:900}.pln u{text-decoration:none;display:inline-block;font-size:11.5px;line-height:1.5;border:2px solid var(--ink);border-radius:999px;padding:0 8px;margin:0 4px 2px 0;background:#FFFDF6}.pln u.up{background:#FFD9CC}.pln u.dn{background:#CFE6F5}
+.nar .phead .outline{font-size:21px;letter-spacing:0;-webkit-text-stroke-width:6px;white-space:nowrap}.nar .phead{gap:6px}
+/* 低い画面: 地図のタブは説明を短くして地図を広く。ほかの2つのタブは、地図の場所まで使って大きく見せる */
+@media (max-height:640px){#plan .pbody{height:108px}#plan.big .pnote{display:none}#plan.big .pcard{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:4px}#plan.big .pbody{flex:1;height:0}}@media (max-height:440px){#plan .pbody{height:76px}}.nar .ptabs{gap:4px}.nar .ptabs button{font-size:12px;letter-spacing:-.03em}
+.slim .insc{background-position-x:70.6%}.slim .phead .outline{font-size:14px;letter-spacing:0;-webkit-text-stroke-width:5px;white-space:nowrap}.slim .phead{gap:4px;padding-right:46px}.slim .ptime{font-size:12px;padding:1px 6px;border-width:2px}.slim .pnote{font-size:9.5px}.slim .pcard{padding:6px 8px 8px}.slim .ptabs{margin-bottom:5px}.slim .ptabs button{font-size:10px;letter-spacing:-.06em;min-height:30px;padding:2px 0}.slim .pbody{font-size:12px;margin-bottom:6px}.slim .pcard .btn{min-height:40px;font-size:15px;padding:5px}.slim .plw{grid-template-columns:50px 32px minmax(0,1fr);font-size:11.5px}.slim .plw{gap:2px 3px}.slim .plw b{letter-spacing:-.04em}.slim .plw u{font-size:9px;padding:0 4px;letter-spacing:-.04em}.slim .pcd{font-size:80px}
+/* 結果のボタンの文字を、せまい画面では小さくする。横長のスマホでは、たてに並べる */
+#over .btns.two .btn{font-size:clamp(11px,4cqi,15px);padding:8px 3px}#over .btns.two .btn:first-child{font-size:15px}.slim #over .btns.two{grid-template-columns:1fr}.slim #over .btns.two .btn{font-size:14px}
 .dtnote{text-wrap:pretty}
 .dtw em u.mq{color:#8A3FBA}
 .dttab{display:grid;grid-template-columns:1.32fr 1.32fr .72fr 1fr .8fr;gap:4px;margin:0 0 8px}
@@ -436,13 +454,24 @@ rt{font-size:.58em;font-weight:900;line-height:1}#pn small{display:block;font-si
   <div class="btns pbtns"><button class="btn" id="pgo">この子と行く!</button><div class="two2 th"><button class="btn sub" id="bkb">バイソン図鑑</button><button class="btn sub" id="zukb">花ずかん</button><button class="btn sub" id="recb">記録</button></div></div></div>
 
 <div class="layer page" id="mode" hidden><div class="phd"><button class="round" id="mback" aria-label="もどる">BACK</button><span class="outline">モードをえらぶ</span></div><div class="modl"><button data-m="ta"><b>タイムアタック</b><i>10WAVE・約15分</i><span>マリナ女王をしりぞけるまでの早さをきそう</span><em id="mbt"></em></button><button data-m="sv"><b>サバイバル</b><i>終わりなし・20分〜</i><span>家が壊されるまでに行けたWAVEをきそう</span><em id="mbs"></em></button></div></div>
-<div class="layer" id="intro" hidden><button class="round lhome" data-home aria-label="タイトルへ">HOME</button><div class="card"><h2>あそびかた<small id="inm"></small></h2><ul>
+<div class="layer" id="intro" hidden><button class="round lhome" data-home aria-label="タイトルへ">HOME</button><div class="insc"><div class="incw"><div class="card"><h2>あそびかた<small id="inm"></small></h2><ul>
   <li><i>1</i><span>ドラッグでわらびーを動かす。じょうろの水は、近くのバイソンや、かわいた花へ自動で出るよ</span></li>
   <li><i>2</i><span>水がへったら、小川か湖のそばへ。立っているだけでくめる</span></li>
   <li><i>3</i><span>下の種をおすと、足もとに花がさく。咲いた花がバイソンから守ってくれる</span></li>
   <li><i>4</i><span>体力がへったら、家の右下の「かいふく」へ。お金はすぐ消えるから、いそいで拾おう</span></li>
   <li><i>5</i><span id="in5"></span></li></ul>
-  <div class="btns"><button class="btn" id="go">水やりいこうぜ!</button><div class="try" id="tryb"><small>テスト用(記録なし)</small><button class="btn sub" id="go5" hidden>WAVE5 中ボス</button><button class="btn sub" id="go10">WAVE10 女王</button><button class="btn sub" id="go21">WAVE21から</button><small id="qfs" hidden>女王のどこから?</small><button class="btn sub" data-qf="0" hidden>はじめから</button><button class="btn sub" data-qf="1" hidden>前にはく火</button><button class="btn sub" data-qf="2" hidden>まるい火と日照り</button><button class="btn sub" data-qf="3" hidden>空の火</button></div></div></div></div>
+  <div class="btns"><button class="btn" id="go">水やりいこうぜ!</button><div class="try" id="tryb"><small>テスト用(記録なし)</small><button class="btn sub" id="go5" hidden>WAVE5 中ボス</button><button class="btn sub" id="go10">WAVE10 女王</button><button class="btn sub" id="go21">WAVE21から</button><small id="qfs" hidden>女王のどこから?</small><button class="btn sub" data-qf="0" hidden>はじめから</button><button class="btn sub" data-qf="1" hidden>前にはく火</button><button class="btn sub" data-qf="2" hidden>まるい火と日照り</button><button class="btn sub" data-qf="3" hidden>空の火</button></div></div></div></div></div></div>
+
+<div class="layer" id="plan" hidden>
+  <div class="phead"><button class="round" data-home aria-label="タイトルへ">HOME</button><span class="outline">作戦会議</span><div class="ptime" id="pltime">1:00</div></div>
+  <div class="pnote" id="plnote">場所をタップすると説明が出るよ</div>
+  <div class="pcd" id="plcd"></div>
+  <div class="card pcard" id="plcard">
+    <div class="ptabs" id="pltab" role="tablist"><button class="on" data-t="map">村の地図</button><button data-t="wave">WAVE予定表</button><button data-t="fl">花と相棒</button></div>
+    <div class="pbody" id="plbody"></div>
+    <div class="btns"><button class="btn" id="plgo">いざ しゅつじん!</button></div>
+  </div>
+</div>
 
 <div class="layer dim" id="shop" hidden><div class="card shopc"><div class="shh"><img id="clerk" alt=""><div><h2>おしゅんの花屋さん</h2><small id="shsub"></small></div><div class="ptime" id="shopt">30</div></div><div class="shm"><span class="bill"></span><b id="shmon"></b><span id="shhp"></span></div><div id="shl"></div><button class="btn" id="shgo"></button></div></div>
 
@@ -682,6 +711,7 @@ const TR={
  dry:{n:6,e:.165,c:'Am G F E Am G F E Dm Am F E',m:`A5 - C6 B5 A5 G5|G5 - B5 A5 G5 F5|F5 - A5 G5 F5 E5|E5 - - G#5 - B5|A5 - C6 B5 A5 C6|D6 - B5 G5 - B5|C6 - A5 F5 G5 A5|B5 - G#5 E5 - -|D5 - F5 A5 - F5|E5 - A5 C6 - A5|A5 G5 F5 A5 G5 F5|E5 - - - - -`},
  rage:{n:6,e:.136,c:'Dm Dm Bb A Gm Dm A A Dm C Bb A Gm A Dm A',m:`D6 - A5 F5 - A5|D6 E6 F6 D6 - A5|A#5 - D6 F6 - D6|C#6 - A5 E5 - -|G5 A5 A#5 D6 - A#5|A5 - F5 D5 - F5|E5 F5 G5 A5 - C#6|E6 - - C#6 - -|F6 - D6 A5 - D6|E6 - C6 G5 - C6|D6 - A#5 F5 - A#5|C#6 - A5 E5 - A5|A#5 A5 G5 D5 - G5|A5 - C#6 E6 - C#6|D6 - A5 F5 - D5|A5 - - C#6 - E6`}};
 for(const k in TR){const t=TR[k];t.c=t.c.split(' ');t.m=t.m.split('|').map(b=>b.trim().split(/\s+/));t.bars=t.c.length}
+TR.plan={n:16,bars:8,e:60/112/4};
 const TNAME={title:'みずうみのオルゴール',day:'水やりワルツ',dusk:'夕やけタランテラ',shop:'花屋さんの歩きかた',boss:'女王の円舞曲',dry:'ひでりのファンダンゴ',rage:'怒れる春の女王'};
 const mus={k:null,i:0,next:0,g:null};
 const fq=(n,o,tr=0)=>NF(n+o)*Math.pow(2,tr/12);
@@ -697,8 +727,22 @@ const P={
  acc1:(f,t,d,v)=>osc('square',f,t,d,v*1.5,MB(),{a:.03,filt:1300,shape:'lin'}),
  cast:(t,v)=>{nz(t,.045,v,2300,'bandpass',MB(),{q:4});osc('triangle',1150,t,.03,v*.35,MB(),{a:.002})},
  drum:(t,v)=>osc('sine',120,t,.22,v,MB(),{f2:52})};
+/* 作戦会議の曲: 夏の村・冬の村と同じもの(index.html の playStep の plan)。音の大きさも、あちらの曲の音量(.8)にそろえる */
+let plA=null,plB=null;const PLB=()=>{if(plA!=musBus){plA=musBus;plB=AC.createGain();plB.gain.value=.8/.42;plB.connect(musBus)}return plB};
+const PLF=('E5 . . . . . F5 E5 C5 . . . B4 . . . A4 . . . B4 . C5 . B4 . . . . . . . B5 . . . A5 . B5 . C6 . . . B5 . A5 . F5 . . . E5 . F5 . E5 . . . . . . .').split(' '),PLK=['E4 B4 E5 F5 E5 B4 A4 B4','E4 B4 E5 F5 A5 F5 E5 B4','A3 E4 A4 B4 C5 B4 A4 E4','E4 B4 E5 F5 E5 C5 B4 F4'].map(x=>x.split(' '));
+const PI2={
+ taiko:(t,v)=>{osc('sine',118,t,.55,v,PLB(),{f2:56});osc('triangle',78,t,.35,v*.35,PLB(),{f2:48});nz(t,.1,v*.28,450,'lowpass',PLB())},
+ ka:t=>{osc('square',1150,t,.025,.05,PLB(),{filt:3400});nz(t,.03,.06,3000,'bandpass',PLB(),{q:3})},
+ koto:(n,t,v)=>{const f=NF(n);osc('triangle',f,t,.9,v,PLB(),{filt:5000});osc('sawtooth',f*1.003,t,.2,v*.35,PLB(),{filt:3200});osc('sine',f*3,t,.1,v*.18,PLB())},
+ fue:(n,t,d,v=.06)=>{const f=NF(n),o=AC.createOscillator(),g=zg(AC),l=AC.createOscillator(),lg=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f*.96,t);o.frequency.linearRampToValueAtTime(f,t+.07);l.frequency.value=5.2;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.014,t+d*.7);l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.setValueAtTime(v,t+d*.75);g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(g).connect(PLB());o.start(t);l.start(t);o.stop(t+d+.05);l.stop(t+d+.05);osc('triangle',f*2,t,d,v*.07,PLB(),{a:.06,shape:'lin'});nz(t,.14,v*.45,f*2.2,'bandpass',PLB(),{q:4})},
+ hora:t=>{osc('sawtooth',NF('E3'),t,1.6,.05,PLB(),{a:.25,filt:850,shape:'lin'});osc('sine',NF('E4'),t,1.6,.03,PLB(),{a:.3,shape:'lin'});osc('sawtooth',NF('E3'),t+1.7,1.1,.05,PLB(),{a:.15,filt:900,f2:NF('A3'),shape:'lin'})}};
+function planMus(i,t){const s=i%64,ph=i>>6,bar=s>>4,k=s%16,b=60/112,I=PI2;
+ if(k==0)I.taiko(t,.55);if(k==3||k==6)I.taiko(t,.32);if(k==8)I.taiko(t,.48);if(k==14||k==15)I.taiko(t,.3+(k-14)*.15);if(k==4||k==12)I.ka(t);
+ if(k==0)osc('sine',NF(bar==2?'A1':'E1'),t,b*4,.05,PLB(),{a:.1,shape:'lin'});
+ if(s%2==0){I.koto(PLK[bar][(s>>1)%8],t,s%4==0?.045:.03);const j=(s>>1)+ph*32,n=PLF[j];if(n!='.'){let L=1;while(L<8&&PLF[j+L]=='.')L++;I.fue(n,t,Math.min(L*b/2,b*3.5)*.95)}}
+ if(i==0)I.hora(t)}
 /* 育つ曲: WAVEが進むほど楽器がふえ、10WAVEごとに調が上がる */
-function musStep(k,i,t){const T=TR[k],n=T.n,bar=Math.floor(i/n)%T.bars,s=i%n,E=T.e,c=CH[T.c[bar]],tok=T.m[bar][s];
+function musStep(k,i,t){if(k=='plan')return planMus(i,t);const T=TR[k],n=T.n,bar=Math.floor(i/n)%T.bars,s=i%n,E=T.e,c=CH[T.c[bar]],tok=T.m[bar][s];
  const w=G&&G.wave||1,lv=k=='day'||k=='dusk'?(w<3?0:w<6?1:w<12?2:w<18?3:4):4,tr=k=='day'||k=='dusk'?[0,2,-2,1][Math.floor((w-1)/10)%4]:0;
  let len=1;if(tok!='-'&&tok!='.'){let b=bar,q=s+1;while(len<12){if(q>=n){q=0;b++;if(b>=T.bars)break}if(T.m[b][q]!='-')break;len++;q++}}
  const mel=tok!='-'&&tok!='.'?NF(tok)*Math.pow(2,tr/12):0,root=x=>fq(c[0],'GAB'.includes(c[0][0])?2:3,tr)*(x||1);
@@ -718,7 +762,7 @@ function musStep(k,i,t){const T=TR[k],n=T.n,bar=Math.floor(i/n)%T.bars,s=i%n,E=T
  if(lv>=2){P.brush(t,s%2?.006:.012)}
  if(lv>=3&&s==0)c.forEach(x=>P.str(fq(x,4,tr),t,E*n,.0085));
  if(lv>=4&&s%2==1)P.box(fq(c[(s>>1)%3],5,tr),t,.013)}
-function musWant(){if(!G)return'title';if(G.state=='shop')return'shop';if(G.state=='over'||G.state=='title')return'title';if(G.en.some(b=>b.type=='boss'&&!b.dead))return ta()&&G.en.some(b=>b.type=='boss'&&!b.dead&&b.half)?'rage':'boss';if(isDry()&&G.state=='play')return'dry';return((G.wave-1)%10)<5?'day':'dusk'}
+function musWant(){if(!G)return'title';if(G.state=='shop')return'shop';if(G.state=='plan')return'plan';if(G.state=='over'||G.state=='title')return'title';if(G.en.some(b=>b.type=='boss'&&!b.dead))return ta()&&G.en.some(b=>b.type=='boss'&&!b.dead&&b.half)?'rage':'boss';if(isDry()&&G.state=='play')return'dry';return((G.wave-1)%10)<5?'day':'dusk'}
 SM.au&&SM.au.add(()=>{if(!AC||!master)return;try{master.disconnect()}catch(e){}AC=null;audioInit();if(muted)master.gain.value=0;for(const k in sfxT)delete sfxT[k];bgmOn();mus.next=0});
 function musTick(){if(VIEW||document.hidden||!AC||muted||AC.state!='running'){mus.next=0;return}const w=musWant();if(w!=mus.k){mus.k=w;mus.i=0;mus.next=AC.currentTime+.12}if(!mus.next||mus.next<AC.currentTime-.2)mus.next=AC.currentTime+.06;
  while(mus.next<AC.currentTime+.18){musStep(mus.k,mus.i,mus.next);mus.i=(mus.i+1)%(TR[mus.k].n*TR[mus.k].bars);mus.next+=TR[mus.k].e}}
@@ -739,6 +783,8 @@ function SFX(k){if(!AC||muted||SIM||AC.state!='running')return;const t=AC.curren
  buy:()=>[523,659,784,1046].forEach((f,i)=>osc('square',f,t+i*.07,.15,.03,0,{filt:3500})),no:()=>osc('square',200,t,.14,.035,0,{f2:150,filt:1200}),bolt:()=>{nz(t,.3,.13,900,'lowpass');osc('sawtooth',1400,t,.12,.035,0,{f2:120})},
  fire:()=>{nz(t,.3,.07,520,'lowpass',0,{a:.05});nz(t,.26,.022,1900,'bandpass',0,{a:.05,q:.7})},cross:()=>[587,880].forEach((f,i)=>osc('triangle',f,t+i*.11,.16,.07)),
  stomp:()=>{osc('sine',110,t,.45,.35,0,{f2:35});nz(t,.3,.13,320,'lowpass')},over:()=>[392,349,311,262].forEach((f,i)=>osc('triangle',f,t+i*.22,.4,.08)),pop:()=>osc('sine',700,t,.08,.05,0,{f2:1100}),
+ tick:()=>{osc('square',990,t,.06,.05,0,{filt:3500});osc('sine',90,t,.3,.25,0,{f2:50})},tick1:()=>{osc('square',1320,t,.06,.05,0,{filt:3500});osc('sine',110,t,.3,.25,0,{f2:50})},
+ taiko:()=>{for(const[d,v]of[[0,.5],[.16,.4],[.32,.6]]){osc('sine',120,t+d,.6,v,0,{f2:52});nz(t+d,.15,v*.3,500,'lowpass')}[330,440,494].forEach(f=>osc('sawtooth',f,t+.32,1,.03,0,{a:.05,filt:1600,shape:'lin'}))},
  rain:()=>nz(t,2.4,.03,3000,'highpass',0,{a:.4}),win:()=>[523,659,784,1046,1319].forEach((f,i)=>osc('triangle',f,t+i*.1,.35,.08))}[k]||(()=>{}))()}
 
 /* ===== ゲームの中身(描画なしでも動く) ===== */
@@ -1248,14 +1294,14 @@ function render0(cz){const p=G.p,cp=FLY&&FLY.nx!=null?{x:FLY.nx,y:FLY.ny-20}:cz?
 /* つれていく子は、ボックスの「ペット」。ボックスが空なら教授が子バイソンを貸してくれる */
 const PET0={k:'star',nat:'まじめ',s:1};let sel=SM.pet()||{...PET0};
 let paused=false,joy=null,tick=0,last=0,VW=0,VH=0,SC=1,DPR=1,BARH=110;
-const LAY=['title','pets','mode','intro','shop','cont','rev','pmenu','over','recs','zukan','noppo'];
+const LAY=['title','pets','mode','intro','plan','shop','cont','rev','pmenu','over','recs','zukan','noppo'];
 const HOMEI='<svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg>',BACKI='<svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
-function show(id){for(const l of LAY)$(l).hidden=l!=id;const play=G&&(G.state=='play')&&!G.cut&&(!id||id=='pmenu'||id=='noppo');$('hud').hidden=!play;$('bar').hidden=!play;if(play)barFit();stageEl.classList.toggle('paged',!!id&&id!='title')}
+function show(id){for(const l of LAY)$(l).hidden=l!=id;const play=G&&(G.state=='play')&&!G.cut&&(!id||id=='pmenu'||id=='noppo');$('hud').hidden=!play;$('bar').hidden=!play;if(play)barFit();stageEl.classList.toggle('planning',id=='plan');stageEl.classList.toggle('paged',!!id&&id!='title'&&id!='plan')}
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 let toT=0;function toast(s,warn){const e=$('toast');e.textContent=s;e.className='on'+(warn?' warn':'');clearTimeout(toT);toT=setTimeout(()=>e.className='',1500)}
 function banner(a,b=''){$('bant').textContent=a;$('bant').style.fontSize=a.length>11?'min(6cqi,24px)':'';$('bant').style.whiteSpace=a.length>11?'nowrap':'';$('bans').textContent=b;const e=$('banner');e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
 const later=(f,ms)=>{const g=G;setTimeout(()=>{if(G===g&&G.state=='play')f()},ms)};
-function ui(k){if(k=='wave'){const w=G.wave;banner('WAVE '+w,w%10==0?'マリナ女王がやってくる!':ta()&&w>=7?'西の橋と東の橋に、大きな群れが同時に来る!':G.gates.map(g=>ROUTE[g].n).join('・')+'からバイソンが来る!');if(w%10==0)shake=6}
+function ui(k){if(k=='wave'){const w=G.wave;seeUp(G.mode,w);banner('WAVE '+w,w%10==0?'マリナ女王がやってくる!':ta()&&w>=7?'西の橋と東の橋に、大きな群れが同時に来る!':G.gates.map(g=>ROUTE[g].n).join('・')+'からバイソンが来る!');if(w%10==0)shake=6}
  else if(k=='noppo'){paused=true;joy=null;$('npn').textContent=PM[G.pet.k].n+'に';{const m=MO(),v=i=>+shotV(i).toFixed(1)+'倍',g=!ta()&&G.wave<20?'(WAVE20まで、さらに強くなる)':'';$('nwt').textContent='放水 '+v(0)+'・足 '+m.w.sp+'倍・水が遠くまで届く'+g;$('npt').textContent='体当たり '+v(1)+'・体力 '+v(2)+'・スキルも強化'+g}SFX('win');show('noppo')}
  else if(k=='dryw'){const q=G.en.some(b=>b.type=='boss'&&!b.dead);SFX('dryw');if(q)toast('日照りが来る! いまのうちに水をくもう',1);else banner('日照りが来る!','いまのうちに、水をくんでおこう')}
  else if(k=='dry'){SFX('dry');banner('日照りだ!','花が早くかわく。水は、水たまりか湖で')}
@@ -1372,6 +1418,55 @@ cv.addEventListener('click',()=>{if(FLY&&FLY.t+FLY.st>.4)flyEnd();else if(cutOn(
 function toTitle(first){FLY=null;CNT=0;if(!first&&G)save();if(!first){audioOff();if(SM.P)return SM.P.close();location.href='index.html';return}paused=false;joy=null;newGame(sel);G.state='title';G.p.x=690;G.p.y=1165;G.p.x=728;G.p.y=1172;G.p.dir=-1;G.pet.x=640;G.pet.y=1180;G.pet.dir=1;for(const[k,x,y]of[['hima',470,1130],['otori',520,1180],['kusha',800,1175],['nemu',845,1130],['paku',440,1190],['ibara',880,1185]])G.fl.push({k,x,y,st:3,wet:1,dry:false,lv:1,hp:1,mhp:1,hit:0,act:0,cd:9,id:++SEED});cam.x=0;show('title')}
 function begin(o){FLY=null;CNT=0;newGame(sel,o||{});dropSave();if(!o)save();paused=false;cam.x=650;cam.y=1000;show(null);if(!o)banner('したくの時間','種を植えて、バイソンをむかえうとう')}
 const MN={ta:'タイムアタック',sv:'サバイバル'};
+/* ===== 作戦会議(ほかのステージと同じ形)。G.state=='plan' のあいだは step を呼ばないので、記録の時間は進まない。自動セーブもしない ===== */
+/* 行ったことのあるWAVE(モードごと)。13.7までに遊んだ分は、記録・くわしい結果・とちゅうのセーブから分かる分を足す。おためしは数えない */
+const SNK='wara-mizuyari-seen';
+function seeAll(){try{return JSON.parse(localStorage.getItem(SNK))||{}}catch(e){return{}}}
+function seeUp(m,w){if(SIM||G&&G.trial)return;const o=seeAll();if(o[m]>=w)return;o[m]=w;try{localStorage.setItem(SNK,JSON.stringify(o))}catch(e){}}
+function seenW(m){let n=+seeAll()[m]||0;for(const r of recs(m))n=Math.max(n,m=='ta'?TA.end:r.w|0);const q=dtAll()[m]||{};for(const r of[q.last,q.best])if(r)n=Math.max(n,...Object.keys(r.W||{}).map(Number));
+ try{const s=JSON.parse(localStorage.getItem(SK));if(s&&(s.mode||'sv')==m)n=Math.max(n,s.phase=='rest'?s.wave-1:s.wave)}catch(e){}if(n)seeUp(m,n);return n}
+/* 始まったときに画面に出る「のこり◯頭」と同じ数(startWave の数え方) */
+const wvN=w=>w%10==0?Math.round(waveN(w)*.55)+1:waveN(w)+(ta()&&w==5?7:0);
+const PLAN_T=60;let planT=-1,planLast=99,planT0='map',planSel='home',PV={z:.3,x:0,y:0};
+/* 地図の場所: x,y=場所 tx,ty=名前を出す所 rt=通る道 */
+function planSpots(){const t=ta(),S=[
+ {k:'home',n:'家',x:650,y:1100,tx:650,ty:1175,d:['バイソンがねらう、わらびーの家。',t?'家の体力がなくなると、こわされる。復活すると続きから遊べる(1回につき記録に+1分)。':'家の体力がなくなると、こわされて、そこでおわり。']},
+ {k:'heal',n:'かいふく',x:HEAL.x,y:HEAL.y-10,tx:930,ty:1235,d:['印の中に立っているあいだ、わらびーの体力が回復する。','わらびーがたおれたときも、ここで起き上がる。']},
+ {k:'shun',n:'おしゅんの花屋さん',s:'花屋さん',x:900,y:460,tx:900,ty:560,d:['わらびーや花、ペット、家を強くするものを売っている。',(t?'WAVE 3・6・9':'WAVE 4・9・14…')+'のあとに店が開く。買い物の時間は30秒。']},
+ {k:'cw',n:'西の橋',x:240,y:sy(240),tx:240,ty:sy(240)+88,rt:'W',d:['小川をわたれる所。','北西の道から来るバイソンが、ここを通る。']},
+ {k:'cn',n:'飛び石',x:650,y:sy(650),tx:650,ty:sy(650)+88,rt:'N',f:'まんなかの飛び石',d:['小川をわたれる所。','北の道から来るバイソンが、ここを通る。']},
+ {k:'ce',n:'東の橋',x:1060,y:sy(1060),tx:1060,ty:sy(1060)+88,rt:'E',d:['小川をわたれる所。','北東の道から来るバイソンが、ここを通る。']},
+ {k:'river',n:'小川',x:445,y:sy(445),tx:445,ty:sy(445)-72,d:['そばに立っているだけで、じょうろに水がくめる。','わらびーは、橋と飛び石の所だけわたれる。']},
+ {k:'lake',n:'湖',x:300,y:1290,tx:300,ty:1290,d:['そばに立っているだけで、じょうろに水がくめる。','湖の中には入れない。']},
+ {k:'rw',n:'北西の道',x:205,y:120,tx:205,ty:75,rt:'W',d:['バイソンが来る道。','西の橋をわたって、家へ向かう。']},
+ {k:'rn',n:'北の道',x:648,y:120,tx:648,ty:75,rt:'N',d:['バイソンが来る道。','まんなかの飛び石をわたって、家へ向かう。']},
+ {k:'re',n:'北東の道',x:1095,y:120,tx:1095,ty:75,rt:'E',d:['バイソンが来る道。','東の橋をわたって、家へ向かう。']}];
+ /* 小道は、そこからバイソンが来るWAVEに行ったことがあるときだけ */
+ if(!t){const g=new Set();for(let w=1;w<=planSeen;w++)gatesFor(w).forEach(k=>g.add(k));if(g.has('SW'))S.push({k:'rsw',n:'西の小道',x:120,y:985,tx:150,ty:985,rt:'SW',d:['バイソンが来る道。','小川をわたらずに、家へ向かう。']});if(g.has('SE'))S.push({k:'rse',n:'東の小道',x:1180,y:985,tx:1150,ty:985,rt:'SE',d:['バイソンが来る道。','小川をわたらずに、家へ向かう。']})}
+ return S}
+let planSeen=0,PLS=[];
+function showPlan(){newGame(sel);G.state='plan';paused=false;joy=null;planSeen=seenW(G.mode);PLS=planSpots();planT=PLAN_T;planLast=99;planSel='home';$('plcd').textContent='';$('plcd').className='pcd';$('pltime').classList.remove('hot');$('pltime').textContent=fmt(PLAN_T);show('plan');planTab('map')}
+function planTick(dt){if(planT<0)return;planT-=dt;const s=Math.ceil(Math.max(0,planT));if(s!=planLast){planLast=s;$('pltime').textContent=fmt(s);$('pltime').classList.toggle('hot',s<=10);if(s<=5&&s>=1){const c=$('plcd');c.textContent=s;c.className='pcd';void c.offsetWidth;c.className='pcd go';SFX(s<=1?'tick1':'tick')}}if(planT<=0)planGo()}
+function planGo(){if(!G||G.state!='plan')return;planT=-1;$('plcd').textContent='';SFX('taiko');begin()}
+function planTab(t){planT0=t;$('plan').classList.toggle('big',t!='map');for(const b of $('pltab').children){const o=b.dataset.t==t;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)}const b=$('plbody');b.innerHTML=t=='map'?planMap():t=='wave'?planWave():planFl();flDraw(b);b.scrollTop=0}
+function planMap(){const q=PLS.find(s=>s.k==planSel);return`<h3>${q.f||q.n}</h3><ul>${q.d.map(x=>`<li>${x}</li>`).join('')}</ul><p class="cond">赤い線は、バイソンが来る道</p>`}
+function planWave(){const t=ta(),n=planSeen,end=t?TA.end:n+3;let h=`<h3>${MN[G.mode]}<small>${t?'10WAVE':'終わりなし'}</small></h3><p class="cond">まだ行ったことのないWAVEは「???」。数は、来るバイソンの頭数</p>`;
+ for(let w=1;w<=end;w++){if(w>n){h+=`<div class="plw un"><b>WAVE ${w}</b><em>???</em></div>`;continue}
+  const c=FK.filter(k=>flv(k)==w).map(k=>`<u>${FL[k].n}の種</u>`);if(t&&w==5)c.push('<u class="b">中ボス</u>');if(w%10==0)c.push('<u class="q">マリナ女王</u>');if(isShop(w))c.push('<u class="s">このあと 花屋が開く</u>');h+=`<div class="plw"><b>WAVE ${w}</b><em>${wvN(w)}頭</em><div>${c.join('')}</div></div>`}
+ return h+(t?'':'<p class="cond" style="margin-top:4px">このあとも続く</p>')}
+function planFl(){const p=PM[G.pet.k],n1=v=>+v.toFixed(1);let h='<div class="grp">花</div>';for(const k of FK)h+=`<div class="plf">${flPic(k)}<b>${FL[k].n}<small>${FKJ[k]}</small></b><em>${yen(seedCost(k))}</em><span>${FL[k].d}</span></div>`;
+ return h+`<p class="cond" style="margin-top:4px">値段はWAVE 1のとき。WAVEが進むと少しずつ上がる</p><div class="grp">相棒</div><div class="plp"><img src="${SM.img(G.pet.k,G.pet.s)}" alt=""><div><b>${p.n}</b><small>スキル「${p.ab}」</small><small>${p.d}</small></div></div><div class="pln"><span>体当たり</span><b>1回 ${n1(petAtk())}</b><span>頻度</span><b>同じ相手に ${n1(petHz())}秒に1回</b><span>体力</span><b>${Math.round(petHp())}</b><span>性格</span><b>${G.pet.nat}<br>${SM.eff(G.pet.nat)}</b></div><p class="cond">数字はWAVE 1のとき。WAVEが進むと強くなる</p>`}
+function planTap(x,y){if(!PV.z)return;const u=(x-PV.x)/PV.z,v=(y-PV.y)/PV.z;if(u<0||v<0||u>MW||v>PLH)return;let q=null,m=30/PV.z;for(const s of PLS)for(const[a,b]of[[s.x,s.y],[s.tx,s.ty]]){const d=hyp(a-u,b-v);if(d<m){m=d;q=s.k}}if(!q)q=v>ly(u)?'lake':Math.abs(v-sy(u))<60?'river':null;if(!q)return;planSel=q;SFX('pop');planTab('map')}
+/* せまい地図では名前を短くし、もっと小さい横長の画面では、えらんだ所のほかは印だけにする */
+const PLH=1340;
+function planDraw(){const a=cv.getBoundingClientRect(),t0=$('plnote').getBoundingClientRect().bottom-a.top+6,b0=$('plcard').getBoundingClientRect().top-a.top-9,z=Math.min((VW-18)/MW,(b0-t0)/PLH),w=MW*z,h=PLH*z,x=(VW-w)/2,y=t0+Math.max(0,(b0-t0-h)/2),u=1/z,q=PLS.find(s=>s.k==planSel);const L=clamp(z/.22,.5,1);ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#8FBF72';ctx.fillRect(0,0,VW,VH);PV={z:z*PLH<60?0:z,x,y};if(!PV.z)return;
+ ctx.save();rr(x,y,w,h,12);ctx.clip();ctx.translate(x,y);ctx.scale(z,z);if(mapC)ctx.drawImage(mapC,0,0,MW*MS,PLH*MS,0,0,MW,PLH);
+ for(const k of new Set(PLS.filter(s=>s.rt).map(s=>s.rt))){const r=ROUTE[k],o=q.rt==k;ctx.save();ctx.setLineDash([9*u*L,6*u*L]);ctx.lineDashOffset=-tick*16*u*L;pathLine(ctx,r.p,(o?6.4:4.6)*u*L,o?'#FFE36A':'rgba(255,246,226,.9)');pathLine(ctx,r.p,2.4*u*L,'#C2331F');ctx.restore();
+  for(let i=0;i<r.p.length-1;i++){const[c,d]=r.p[i],[e,f]=r.p[i+1],l=hyp(e-c,f-d);if(l<200)continue;ctx.save();ctx.translate((c+e)/2,(d+f)/2);ctx.rotate(Math.atan2(f-d,e-c));ctx.scale(L,L);ctx.beginPath();ctx.moveTo(8*u,0);ctx.lineTo(-5*u,-6*u);ctx.lineTo(-5*u,6*u);ctx.closePath();ctx.fillStyle='#C2331F';ctx.fill();ctx.lineWidth=1.6*u;ctx.strokeStyle='#FFF6E2';ctx.stroke();ctx.restore()}}
+ for(const t of trees)if(t.x<MW-40&&t.y>130&&t.y<PLH)drawTree(t);
+ const big=(X,Y,s,f)=>{ctx.save();ctx.translate(X,Y);ctx.scale(s,s);ctx.translate(-X,-Y);f();ctx.restore()};big(858,508,1.5,()=>drawNpc(NPC.find(n=>n.k=='shun')));big(HOUSE.x,HOUSE.y,1.35,drawHome);big(HEAL.x,HEAL.y,1.35,()=>drawNpc(HEAL));
+ {const r=(q.k=='home'||q.k=='shun'?30:22)*u*L;ctx.save();ctx.setLineDash([7*u*L,5*u*L]);ctx.lineDashOffset=-tick*20*u*L;ctx.beginPath();ctx.arc(q.x,q.y-(q.k=='home'?20:0),r,0,TAU);ctx.lineWidth=5*u*L;ctx.strokeStyle=INK;ctx.stroke();ctx.lineWidth=2.8*u*L;ctx.strokeStyle='#FFE36A';ctx.stroke();ctx.restore()}
+ ctx.restore();rr(x,y,w,h,12);ink(3);const f=clamp(z*42,7.5,12),tn=z<.12,T=s=>{const o=s==q,n=tn?s.n:z<.2&&s.s||s.n,F=tn?9:f;if(tn&&!o){el(ctx,x+s.tx*z,y+s.ty*z,3.4,3.4,0,s.rt&&s.k[0]=='r'?'#FFD0BD':CREAM,1.6);return}ctx.font=FONT+F+'px '+FF;const m=ctx.measureText(n).width/2+9;tag(n,clamp(x+s.tx*z,x+m,x+w-m),y+s.ty*z,F,o?'#FFE36A':s.rt&&s.k[0]=='r'?'#FFD0BD':CREAM)};for(const s of PLS)if(s!=q)T(s);T(q)}
 function startBtn(){const s=loadSave();if(!s)return openPets();$('continfo').innerHTML=MN[s.mode]+'<br>WAVE '+s.wave+'・'+fmt(s.t)+'・'+PM[s.pet.k].n+'といっしょ'+(s.state=='shop'?'<br><b>お店の続きから</b>':s.state=='rev'?'<br><b>家がこわされたところから</b>':'<br><b>止めたところから</b>');$('contface').src=SM.img(s.pet.k,s.pet.s||1);show('cont')}
 /* モードえらび */
 function openMode(){for(const b of $('mode').querySelectorAll('[data-m]'))b.classList.toggle('on',b.dataset.m==MODE);const a=recs('ta')[0],b=recs('sv')[0];$('mbt').textContent=a?'ベスト '+fmt(a.t):'はじめての人は、こっち';$('mbs').textContent=b?'ベスト WAVE '+b.w:'どこまで守りぬける?';show('mode');
@@ -1412,7 +1507,7 @@ function tagAt(w,h,y,low){let x=VW/2,z=1;if(EB&&x+w/2>EB.x-6&&y+h/2>EB.y1-2&&y-h
 function barFit(){const a=stageEl.getBoundingClientRect(),b=$('seeds').getBoundingClientRect();SEEDT=b.top-a.top-12;BARH=VH-SEEDT+24}
 addEventListener('resize',resize);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOn()});addEventListener('pagehide',()=>{if(G)save()});
-function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;tick+=dt;if(G){if(FLY)stepFly(Math.min(dt,.034));if(CNT)stepCnt(dt);if(!paused&&G.state!='title'){step(Math.min(dt,.034),input());if(G.state=='play')stepMini(Math.min(dt,.034))}if(G.state=='shop')shopBtn();else if(G.state!='over'||$('over').hidden)render();if(G.state=='play'&&!paused){hud();if(isDry()&&!G.cut)SFX('cica')}if(!$('pets').hidden)petCv()}musTick();requestAnimationFrame(loop)}
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;tick+=dt;if(G){if(FLY)stepFly(Math.min(dt,.034));if(CNT)stepCnt(dt);if(G.state=='plan')planTick(dt);if(!paused&&G.state!='title'&&G.state!='plan'){step(Math.min(dt,.034),input());if(G.state=='play')stepMini(Math.min(dt,.034))}if(G.state=='shop')shopBtn();else if(G.state=='plan')planDraw();else if(G.state!='over'||$('over').hidden)render();if(G.state=='play'&&!paused){hud();if(isDry()&&!G.cut)SFX('cica')}if(!$('pets').hidden)petCv()}musTick();requestAnimationFrame(loop)}
 /* ボタン */
 document.querySelectorAll('[data-home]').forEach(b=>{if(b.textContent=='HOME')b.innerHTML=HOMEI;b.addEventListener('click',()=>{SFX('pop');b.closest('#over')?adMaybe(()=>toTitle()):toTitle()})});$('zback').innerHTML=BACKI;
 /* ゲーム内CM(ほかのステージと同じしくみ・同じ順番の続き)。曲は止めずに音だけ下げて、終わったら戻す。
@@ -1427,7 +1522,7 @@ addEventListener('message',e=>{const d=e.data,a=$('adov');if(!d||typeof d!='obje
 const on=(id,f)=>$(id).addEventListener('click',()=>{SFX('pop');f()});
 on('odet',()=>dtOpen(G.mode,'last'));on('dtx',()=>{if(VIEW&&SM.P){SM.P.close();SM.P.recs&&SM.P.recs();return}$('dtl').hidden=true;if(VIEW)openRecs(VIEW[1])});$('dtx').innerHTML=BACKI;
 $('dttab').addEventListener('click',e=>{const b=e.target.closest('button');if(b){SFX('pop');dtTab(b.dataset.t)}});$('dtb').addEventListener('click',e=>{const b=e.target.closest('.dtch button');if(!b)return;SFX('pop');if(b.dataset.z)DTZ=+b.dataset.z;else DTQ=+b.dataset.q;dtTab(DTT)});addEventListener('resize',()=>{if(!$('dtl').hidden&&DTT=='f')dtMap(DTR)});
-on('recb',()=>openRecs(MODE));on('rback',openPets);on('zukb',()=>openZuk('pets'));on('bkb',()=>SM.guide(stageEl,()=>SFX('pop')));on('pgo',()=>{pickPet();openMode()});for(const b of $('mode').querySelectorAll('[data-m]'))b.onclick=()=>{SFX('pop');pickMode(b.dataset.m)};on('mback',openPets);if(!SM.TEST)$('tryb').hidden=true;$('rback').innerHTML=$('mback').innerHTML=BACKI;on('go',()=>begin());
+on('recb',()=>openRecs(MODE));on('rback',openPets);on('zukb',()=>openZuk('pets'));on('bkb',()=>SM.guide(stageEl,()=>SFX('pop')));on('pgo',()=>{pickPet();openMode()});for(const b of $('mode').querySelectorAll('[data-m]'))b.onclick=()=>{SFX('pop');pickMode(b.dataset.m)};on('mback',openPets);if(!SM.TEST)$('tryb').hidden=true;$('rback').innerHTML=$('mback').innerHTML=BACKI;on('go',showPlan);on('plgo',planGo);for(const b of $('pltab').children)b.onclick=()=>{SFX('pop');planTab(b.dataset.t)};cv.addEventListener('pointerdown',e=>{if(G&&G.state=='plan')planTap(...sp(e))});
 const TU=l=>({pow:l,fpow:l,pet:Math.ceil(l/2),slot:Math.ceil(l*.4),hmax:Math.ceil(l*.4),tank:Math.ceil(l*.4),grow:Math.ceil(l*.3),range:Math.ceil(l*.2),foot:Math.ceil(l*.2),mag:1});
 const qfShow=v=>{$('qfs').hidden=!v;for(const b of document.querySelectorAll('[data-qf]'))b.hidden=!v},go10=f=>{begin({w:10,m:900,lv:2,up:TU(5),f});banner('おためし','育った花だんで、女王をむかえうとう')};on('go10',()=>{if(MODE!='ta')return go10(0);qfShow($('qfs').hidden);setTimeout(()=>{$('intro').scrollTop=$('intro').scrollHeight},30)});for(const b of document.querySelectorAll('[data-qf]'))b.onclick=()=>{SFX('pop');go10(+b.dataset.qf)};on('go5',()=>{begin({w:5,m:500,lv:1,up:TU(2)});banner('おためし','WAVE 5の中ボスへ')});on('go21',()=>{if(MODE=='ta'){begin({w:7,m:700,lv:2,up:TU(3)});banner('おためし','WAVE 7から');return}begin({w:21,m:2500,lv:4,up:TU(12)});banner('おためし','育った花だんで、WAVE 21へ')});
 on('cgo',()=>{const s=loadSave();if(!s)return openPets();MODE=s.mode;const st=s.state;G=s;G.state='play';sel=SM.load().box.find(b=>b.k==G.pet.k&&b.nat==G.pet.nat&&b.s==(G.pet.s||1))||{k:G.pet.k,nat:G.pet.nat,s:G.pet.s||1};paused=false;cam.x=G.p.x;cam.y=G.p.y;if(st=='shop'){G.state='shop';drawShop(1);show('shop');save();return}if(st=='rev'){G.state='rev';revAsk();return}goOn();if(G.phase!='fight')banner('つづきから','WAVE '+G.wave+' のまえ')});on('cnew',()=>{openPets()});
