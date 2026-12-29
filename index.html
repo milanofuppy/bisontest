@@ -404,7 +404,7 @@ button{font-family:var(--font);color:var(--ink)}
   <div class="logo"><img id="tpet" alt="" hidden><span class="outline">わらびーの</span><br><b class="outline">草刈りバイソン</b></div>
   <div class="btns"><button class="btn" id="start">はじめる</button><button class="btn sub" id="recbtn">記録</button></div>
   <button class="tbt" id="bxb"><svg viewBox="0 0 32 32" fill="none" stroke="#3A2A1E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h24v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#C98F55"/><path d="M4 12l3-7h18l3 7z" fill="#E4B87C"/><path d="M12 12v5h8v-5" fill="#FFF6E2"/></svg>ボックス</button><button class="tbt" id="rsb"><svg viewBox="0 0 32 32" fill="none" stroke="#3A2A1E" stroke-width="2.6" stroke-linecap="round"><circle cx="14" cy="14" r="10" fill="#FFF6E2"/><path d="M21.5 21.5l7 7" stroke-width="4.4"/><path d="M10.5 12.4v.6M17.5 12.4v.6" stroke-width="2.8"/><path d="M9.6 16.6q4.4 4.6 8.8 0"/></svg>リサーチ<i hidden></i></button>
-  <div class="ver">Ver.13.5 テスト版</div>
+  <div class="ver">Ver.13.6 テスト版</div>
   <button class="round" id="newsb" aria-label="おしらせ"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="#FFF6E2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><i></i></button>
 </div>
 
@@ -1992,7 +1992,11 @@ document.getElementById('dtx').onclick=()=>{S.click&&S.click();$('dtl').hidden=t
 {const b=document.getElementById('cdet');if(b)b.onclick=()=>dtOpen(DT_K,'last')}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="detail"]');if(b)dtOpen(DT_K,'last')});
 function dtRecKey(){if(DT_K=='s1'&&typeof RCH!='undefined'&&$('rch')&&!$('rch').hidden)return RCH==3?'ft':RCH==2?'s2':'s1';return DT_K}
-function dtRecBtns(){const el=$('rdet');if(!el)return;const k=dtRecKey(),D=(dtGet(k)||(DT_TEST?{sample:1}:null));if(!D){el.hidden=true;return}
+/* 春の村の分は mizu.html が持っている。上に重ねて開き、閉じたらこの記録の画面に戻る */
+function mzDet(el){let D=null;try{D=JSON.parse(localStorage.getItem('wara-mizuyari-det'))}catch(e){}const A=[['ta','タイムアタック'],['sv','サバイバル']].filter(([m])=>D&&D[m]&&(D[m].best||D[m].last));el.hidden=!A.length;
+ el.innerHTML=A.map(([m,n])=>'<div class="rsec">くわしい結果 '+n+'</div><div class="dtrb">'+(D[m].best?'<button class="btn sub" data-w="'+m+'-best">🏆 ベストの回</button>':'')+(D[m].last?'<button class="btn sub" data-w="'+m+'-last">🕒 直前の回</button>':'')+'</div>').join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>openSub('mizu.html#det-'+b.dataset.w))}
+if(window.WARA)WARA.recs=()=>{RCH=4;openRecs()};
+function dtRecBtns(){const el=$('rdet');if(!el)return;if(typeof RCH!='undefined'&&RCH==4)return mzDet(el);const k=dtRecKey(),D=(dtGet(k)||(DT_TEST?{sample:1}:null));if(!D){el.hidden=true;return}
  el.innerHTML='<div class="rsec">くわしい結果</div><div class="dtrb">'+((D.best||D.sample)?'<button class="btn sub" data-w="best">🏆 ベストの回</button>':'')+((D.last||D.sample)?'<button class="btn sub" data-w="last">🕒 直前の回</button>':'')+'</div>';el.hidden=false;
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>dtOpen(k,b.dataset.w))}
 {const o=openRecs;openRecs=function(){const r=o.apply(this,arguments);try{dtRecBtns()}catch(e){}return r}}
