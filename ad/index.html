@@ -67,8 +67,8 @@ html,body{margin:0;height:100%;background:#111;font-family:-apple-system,"Hiragi
 #sheet b{display:block;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sheet em{display:block;font-style:normal;font-size:12px;color:#b5b5bd}
 #sget{flex:none;border-radius:999px;background:#8E8E96;color:#fff;text-decoration:none;font-size:16px;font-weight:700;padding:9px 20px}
-/* 最後まで見るともらえるCM(リサーチ) */
-#app.rw #chev{display:none}#app.rw #skip{opacity:1;background:rgba(255,255,255,.22)}#app.rw #skip svg{display:none}#app.rw #skip span{display:inline}
+/* 見るともらえるCM(リサーチ)。スキップできるようになってからなら、スキップしてももらえる */
+#app.rw #chev{display:none}#app.rw #skip{opacity:1;background:rgba(255,255,255,.22)}#app.rw #skip:not(.ok) svg{display:none}#app.rw #skip span{display:inline}
 #rask{position:absolute;inset:0;z-index:9;background:rgba(20,20,26,.72);display:none;align-items:center;justify-content:center;padding:20px}#rask.on{display:flex}
 #rask>div{background:#fff;color:#333;border-radius:24px;padding:26px 20px 20px;width:min(100%,320px);text-align:center}
 #rask b{display:block;font-size:18px;line-height:1.5}#rask p{font-size:13.5px;line-height:1.6;color:#555;margin:8px 0 18px;font-weight:600}
@@ -149,8 +149,9 @@ function start(k){clearInterval(tick);
  setTimeout(()=>{$('gf').classList.add('vis');$('spin').style.display='none';T0=now();barLoop();
   if(k=='pote')setTimeout(()=>{if(phase=='wait')placePinHand()},700);else if(k=='bodi')jumpHand();else if(k=='renda')tapHand()},350);
  tick=setInterval(()=>step(k),100)}
-function barLoop(){const t=now()-T0;if(RW){if(!asking)$('bar').firstElementChild.style.width=Math.min(100,t/(ADS[cur].len||AD_LEN)*100)+'%';if(!ended)raf=requestAnimationFrame(barLoop);return}$('bar').firstElementChild.style.width=Math.min(100,t/SKIP_LEN*100)+'%';
- if(t>=SKIP_LEN)$('skip').classList.add('ok');else raf=requestAnimationFrame(barLoop)}
+function skipTx(s){$('skip').querySelector('span').textContent=s;$('skip').setAttribute('aria-label',s)}
+function barLoop(){const t=now()-T0;$('bar').firstElementChild.style.width=Math.min(100,t/SKIP_LEN*100)+'%';
+ if(t>=SKIP_LEN){$('skip').classList.add('ok');if(RW)skipTx('スキップ')}else raf=requestAnimationFrame(barLoop)}
 function toStage(x,y){const fr=$('gf').getBoundingClientRect(),sr=$('stage').getBoundingClientRect();return[fr.left-sr.left+x,fr.top-sr.top+y]}
 function placePinHand(){if(ev('stageNo')!==0)return;const r=ev("(()=>{const r=cv.getBoundingClientRect();return[r.left,r.top,r.width,r.height]})()");if(!r)return;
  const p=toStage(r[0]+316/360*r[2],r[1]+356/780*r[3]);hand([p[0]-20,p[1]-8])}
@@ -188,12 +189,12 @@ function close(){if(EMB){clearInterval(tick);ended=true;try{parent.postMessage({
 function kickSnd(){if(muted||!W)return;/* 実際のタップの中で一度オフ→オンにして、音の再生を確実に許可させる */if(cur=='soap'){ev('adSnd(true)');return}const id=cur=='renda'?'gmute':cur=='pote'?'snd':'m';const on=cur=='renda'?!!ev('G.bgm'):cur=='pote'?ev('!muted'):ev('!mute');if(on)ev("document.getElementById('"+id+"').click()");ev("document.getElementById('"+id+"').click()")}
 function syncMute(){if(!W)return;const want=!muted;if(cur=='soap'){ev('adSnd('+want+')')}else if(cur=='renda'){if(!!ev('G.bgm')!==want)ev("document.getElementById('gmute').click()")}else if(cur=='pote'){if(ev('!muted')!==want)ev("document.getElementById('snd').click()")}else{if(ev('!mute')!==want)ev("document.getElementById('m').click()")}}
 $('rgo').onclick=()=>{asking=false;$('rask').classList.remove('on')};$('rno').onclick=close;
-$('skip').onclick=()=>{if(RW){if(!ended){asking=true;$('rask').classList.add('on')}return}if(!$('end').classList.contains('on'))showEnd()};
+$('skip').onclick=()=>{if(RW&&!$('skip').classList.contains('ok')){if(!ended){asking=true;$('rask').classList.add('on')}return}if(!$('end').classList.contains('on'))showEnd()};
 $('close').onclick=close;
 $('chev').onclick=()=>showEnd();
 $('mute').onclick=()=>{muted=!muted;setMute();syncMute()};
 document.querySelectorAll('.mb').forEach(b=>b.onclick=()=>open(b.dataset.k));
 const Q=new URLSearchParams(location.search),EMB=Q.get('embed')=='1';
-if(EMB){$('menu').style.display='none';document.getElementById('app').style.width='100%';muted=Q.get('snd')!='1';RW=Q.get('rw')=='1';if(RW){document.getElementById('app').classList.add('rw');$('skip').querySelector('span').textContent='閉じる';$('skip').setAttribute('aria-label','閉じる');try{parent.postMessage({ad:'ready'},'*')}catch(e){}}open(ADS[Q.get('k')]?Q.get('k'):'pote')}
+if(EMB){$('menu').style.display='none';document.getElementById('app').style.width='100%';muted=Q.get('snd')!='1';RW=Q.get('rw')=='1';if(RW){document.getElementById('app').classList.add('rw');skipTx('閉じる');try{parent.postMessage({ad:'ready'},'*')}catch(e){}}open(ADS[Q.get('k')]?Q.get('k'):'pote')}
 </script>
 </body></html>

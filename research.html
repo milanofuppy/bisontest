@@ -378,7 +378,7 @@ const TUTR=['4時間リサーチのBPは、このルーレットで決めるよ�
 const TUTF=['ここがひみつの広場だよ。スワイプで見わたして、バイソンを見つけたらタップしてね。','ミニバイソンルーレットで「ゲット!」に止まれば、バイソンボックスに入るよ。はじめて見る笑顔には「NEW」がついてるよ。'];
 const TUTN=['バイソンの笑い方には、1つずつ名前があるんだ。','ふせたまま笑うのが「ふせ笑(え)」、のびをしながら笑うのが「のび笑(え)」。…かっこわらい、じゃないよ。','1つの種類に4つの笑顔があるから、ぜんぶ見つけてね。'];
 const TUTP=['つかまえた子は「バイソンボックス」にいるよ。気に入った子を「ペット」にすると、タイトルでわらびーのとなりに来てくれるんだ。','水やりバイソンには、そのペットがいっしょに来るよ。'+SKL,'性格が合わないときは「ミント」。3匹をぼくに送ってくれたら、お礼に1つあげるよ。','ミントを使うと、好きな1匹の性格を1回ひきなおせるよ。…ふぅ。のどがかわいた。水、飲まなきゃ。'];
-const ASK=[['リサーチは、いつできるの?',['4時間リサーチは、4時間ごとに1回分たまるよ。3回分までためておけるから、寝てるあいだもだいじょうぶ。','「CMを見て、もう1回リサーチ」をおすと、1日1回だけ、もう1回分もらえるよ。3回分たまっていても、べつにもらえるんだ。','CMは、最後まで見てね。とちゅうで閉じると、もらえないんだ。…ぼくは、だいたいとちゅうで寝ちゃうけど。','プレイリサーチは1日1回。どのステージでも、クリアするか、家がこわされるまで遊ぶとできるようになるよ。日付は朝の4時に変わるんだ。','…ぼくも4時間ごとに起きてるよ。ほんとだよ。']],
+const ASK=[['リサーチは、いつできるの?',['4時間リサーチは、4時間ごとに1回分たまるよ。3回分までためておけるから、寝てるあいだもだいじょうぶ。','「CMを見て、もう1回リサーチ」をおすと、1日1回だけ、もう1回分もらえるよ。3回分たまっていても、べつにもらえるんだ。','CMは、15秒たつとスキップできるよ。その前に閉じると、もらえないんだ。…ぼくは、だいたいとちゅうで寝ちゃうけど。','プレイリサーチは1日1回。どのステージでも、クリアするか、家がこわされるまで遊ぶとできるようになるよ。日付は朝の4時に変わるんだ。','…ぼくも4時間ごとに起きてるよ。ほんとだよ。']],
  ['何匹あつまるの?',['BPで決まるよ。1億より下なら4匹、そこからふえて、2億4千万をこえると8匹。それがいちばん多いんだ。','プレイリサーチは、クリアしていれば、どんなに時間がかかっても6匹以上。リサーチの前に、もう一度遊んで記録をよくするのもいいよ。']],
  ['「○○笑(え)」ってなに?',TUTN],
  ['★ってなに?',['★は、笑顔のめずらしさ。1種類につき4つの笑顔があって、★が多いほど出にくいんだ。','BPが高いと、★の多い笑顔が少し出やすくなるよ。★で能力の強さは変わらないから、安心してね。','…ぼくの笑顔? ★5だよ。まだだれも見てないからね。']],
@@ -394,17 +394,17 @@ function hub(){D=SM.load();save();show('hb');hubTick();const p=D.play,r=p.rec,g=
 const recTx=r=>SM.SN[r.st]+' '+(r.st=='mz'?'WAVE '+r.w:r.ok?jt(r.t):'失敗(進んだ分 '+r.p+'%)'),jt=s=>Math.floor(s/60)+'分'+String(Math.floor(s%60)).padStart(2,'0')+'秒';
 function hubTick(){if(!$('hb').classList.contains('on'))return;const c=SM.charge(D),l=Math.ceil(SM.left(D)/1000),pd=D.pend;[...document.querySelectorAll('.pips i')].forEach((e,i)=>e.classList.toggle('on',i<c.n));
  $('chT').textContent=c.n>=SM.CMAX?'まんたん!':'つぎまで '+Math.floor(l/3600)+':'+String(Math.floor(l%3600/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');
- const kn=SM.stock(D),cu=SM.cmUsed(D),cb=$('goC'),ch=cu?'また明日<small>朝の4時から、また見られるよ</small>':'CMを見て、もう1回リサーチ<small>1日1回・最後まで見るともらえるよ</small>';$('cmN').hidden=!D.cm.n;$('cmN').textContent='+'+D.cm.n;cb.disabled=cu;if(cb._h!==ch)cb.innerHTML=cb._h=ch;
+ const kn=SM.stock(D),cu=SM.cmUsed(D),cb=$('goC'),ch=cu?'また明日<small>朝の4時から、また見られるよ</small>':'CMを見て、もう1回リサーチ<small>1日1回・15秒見るともらえるよ</small>';$('cmN').hidden=!D.cm.n;$('cmN').textContent='+'+D.cm.n;cb.disabled=cu;if(cb._h!==ch)cb.innerHTML=cb._h=ch;
  $('goA').disabled=kn<1&&!pd;$('goA').textContent=pd?'リサーチのつづきへ ▶':'BPルーレットへ ▶';if(pd)$('goB').disabled=true;const al=bulkN(),ga=$('goAll');ga.hidden=al<2||!D.tut.first;if(al>1)ga.innerHTML='まとめてリサーチ('+al+'回分)<small>BPルーレットはおまかせ・つかまえた子をすぐ見る</small>';
  const s=pd?'リサーチのとちゅうだったみたいだね。つづきからできるよ。':kn?'バイソンたちが、広場にあつまってるよ。見にいく?':D.play.rec&&!D.play.used?'今日の記録で、リサーチができるよ。':'いまは、みんなお昼寝中。…ぼくも、ふぁ…';if($('hbs').textContent!==s)$('hbs').textContent=s}
 setInterval(hubTick,1000);
 $('hbx').onclick=()=>{se('click');bye()};
 $('goA').onclick=()=>{se('click');D=SM.load();if(D.pend){if(D.pend.pw)return resume();}else{if(!SM.useCharge(D))return hub();D.pend={pw:0,src:'r'};save()}openBP()};
 $('goB').onclick=()=>{se('click');D=SM.load();const p=D.play;if(!p.rec||p.used||D.pend)return hub();R=p.rec;PW=SM.pwOf(R);p.used=1;D.pend={pw:PW,src:'p'};save();todayGot.length=0;calcPlay()};
-/* CMを見て、もう1回: 最後まで見た合図(done)が来たその場で1回分を残す。閉じる合図(close)では片づけるだけ */
+/* CMを見て、もう1回: 最後まで見たか、15秒たってスキップした合図(done)が来たその場で1回分を残す。閉じる合図(close)では片づけるだけ */
 let _ad=null;
 function adDuck(on){if(WP&&WP.duck)WP.duck(on);if(tm&&RSG){const g=RSG.g.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(on?0:.8,t+.4)}}
-function adEnd(msg){if(!_ad)return;clearTimeout(_ad.w);const got=_ad.got;_ad=null;const a=$('adov');a.hidden=true;a.innerHTML='';adDuck(0);try{window.focus()}catch(e){}hub();if(got)se('hit');if(got||msg)talk([msg||'最後まで見てくれて、ありがとう。リサーチが1回分ふえたよ。'])}
+function adEnd(msg){if(!_ad)return;clearTimeout(_ad.w);const got=_ad.got;_ad=null;const a=$('adov');a.hidden=true;a.innerHTML='';adDuck(0);try{window.focus()}catch(e){}hub();if(got)se('hit');if(got||msg)talk([msg||'見てくれて、ありがとう。リサーチが1回分ふえたよ。'])}
 $('goC').onclick=()=>{if(_ad)return;D=SM.load();if(SM.cmUsed(D))return hub();se('click');let n=0;try{n=+localStorage.getItem('wara-kusakari-bison-adn')||0;localStorage.setItem('wara-kusakari-bison-adn',String(n+1))}catch(e){}
  let ov=$('adov');if(!ov){ov=document.createElement('div');ov.id='adov';$('app').appendChild(ov)}
  ov.innerHTML='<iframe src="ad/index.html?embed=1&rw=1&k='+['pote','bodi','renda','soap'][n%4]+'&snd='+(sndOn()?1:0)+'&v='+Date.now()+'" title="広告" allow="autoplay"></iframe>';ov.hidden=false;
