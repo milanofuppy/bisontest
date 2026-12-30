@@ -81,8 +81,6 @@ button{font-family:var(--font);color:var(--ink)}
 .logo b{font-size:clamp(28px,10.5cqi,46px);margin-top:6px;-webkit-text-stroke-width:8px;white-space:nowrap}
 #title .btns{width:min(78%,240px);margin-bottom:6%}
 #intro{background:url() center/cover;justify-content:flex-start;padding-top:calc(env(safe-area-inset-top) + 62px)}
-#intro .bison{position:absolute;left:1%;bottom:2%;width:46%;animation:stomp .5s ease-in-out infinite alternate;filter:drop-shadow(0 5px 0 rgba(58,42,30,.25))}
-@keyframes stomp{to{transform:translateY(-6px) rotate(-3deg)}}
 #intro .card{text-align:left;animation-delay:.25s;animation-fill-mode:both}
 #intro .card h2{text-align:center}
 #intro ul{margin:0 0 12px;padding:0;list-style:none;font-size:13.5px;font-weight:800;line-height:1.55}
@@ -196,7 +194,7 @@ button{font-family:var(--font);color:var(--ink)}
 .thanks:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes pulse{to{transform:scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.card,#intro .bison,#wave.hot{animation:none}}
+@media (prefers-reduced-motion:reduce){.card,#wave.hot{animation:none}}
 
 #over,#clear{overflow-y:auto;justify-content:safe center}
 .btns.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btns.two .btn:first-child{grid-column:1/-1}.btns.two .btn{padding:8px 6px;min-height:44px;font-size:15px;white-space:nowrap}
@@ -404,15 +402,15 @@ button{font-family:var(--font);color:var(--ink)}
   <div class="logo"><img id="tpet" alt="" hidden><span class="outline">わらびーの</span><br><b class="outline">草刈りバイソン</b></div>
   <div class="btns"><button class="btn" id="start">はじめる</button><button class="btn sub" id="recbtn">記録</button></div>
   <button class="tbt" id="bxb"><svg viewBox="0 0 32 32" fill="none" stroke="#3A2A1E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h24v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#C98F55"/><path d="M4 12l3-7h18l3 7z" fill="#E4B87C"/><path d="M12 12v5h8v-5" fill="#FFF6E2"/></svg>ボックス</button><button class="tbt" id="rsb"><svg viewBox="0 0 32 32" fill="none" stroke="#3A2A1E" stroke-width="2.6" stroke-linecap="round"><circle cx="14" cy="14" r="10" fill="#FFF6E2"/><path d="M21.5 21.5l7 7" stroke-width="4.4"/><path d="M10.5 12.4v.6M17.5 12.4v.6" stroke-width="2.8"/><path d="M9.6 16.6q4.4 4.6 8.8 0"/></svg>リサーチ<i hidden></i></button>
-  <div class="ver">Ver.14.0 テスト版</div>
+  <div class="ver">Ver.14.1 テスト版</div>
   <button class="round" id="newsb" aria-label="おしらせ"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="#FFF6E2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><i></i></button>
 </div>
 
 <div id="newsv" hidden><div class="nwc"><div class="nwh"><button class="round" id="nwback" aria-label="もどる"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="#FFF6E2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>おしらせ</h2><button class="round" id="nwclose" aria-label="とじる"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="nwlist"></div><div id="nwdet"></div></div></div>
-<div class="layer" id="intro" hidden>
-  <button class="round lhome" id="ihome" aria-label="タイトルへ"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg></button>
-  <img class="bison" id="ibison" alt="">
-  <div class="card">
+<div class="layer" id="intro" hidden><div class="dsc"><button class="round lhome" id="ihome" aria-label="もどる"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="outline dtt">草刈りバイソン</span>
+  <div class="card dmc"><div class="dmv" data-v="natsu"></div><p class="dml">草を刈って売ると、お金になります。<br>お金で塔や仲間をふやして、<br>バイソンの群れから家を守ります。<br>10回の群れを守りきったら、クリア!</p>
+  <div class="btns"><button class="btn" id="go">くさ刈りいこうぜ!</button></div><button class="dmore" id="dmore">くわしいあそびかた</button></div></div>
+  <div class="ddet" id="idet" hidden><div class="card">
     <h2>あそびかた</h2>
     <ul>
       <li><i>1</i><span>画面をドラッグしてわらびーを動かすと、まわりの草を刈るよ</span></li>
@@ -421,9 +419,8 @@ button{font-family:var(--font);color:var(--ink)}
       <li><i>4</i><span>バイソンは柵を壊して入ってくる。柵の内側から草刈り機で迎え撃て</span></li>
       <li><i>5</i><span>壊れた柵は近くに立てば修理。家が壊されたら負け!</span></li>
     </ul>
-    <div class="btns"><button class="btn" id="go">くさ刈りいこうぜ!</button></div>
-  </div>
-</div>
+<div class="btns"><button class="btn sub" id="idx">とじる</button></div></div></div>
+</div><script src="demo.js"></script>
 
 <div class="layer" id="plan" hidden>
   <div class="phead"><button class="round" id="phome" aria-label="タイトルへ"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg></button><span class="outline">作戦会議</span><div class="ptime" id="ptime">1:00</div></div>
@@ -486,7 +483,7 @@ const IMGSRC={"wara": "img/16c36f66cc.webp", "bison": "img/6ae183ea09.webp", "bg
 const IMG={};for(const k in IMGSRC){IMG[k]=new Image();IMG[k].src=IMGSRC[k]}
 const $=id=>document.getElementById(id);
 $('title').style.backgroundImage='url('+IMGSRC.bg_title+')';$('intro').style.backgroundImage='url('+IMGSRC.bg_intro+')';
-$('ibison').src=IMGSRC.bison;$('contface').src=IMGSRC.wcard;$('cont').style.background='linear-gradient(rgba(58,42,30,.45),rgba(58,42,30,.45)),url('+IMGSRC.bg_title+') center/cover';$('oface').src=IMGSRC.fbison;$('cface').src=IMGSRC.tame_s;
+$('contface').src=IMGSRC.wcard;$('cont').style.background='linear-gradient(rgba(58,42,30,.45),rgba(58,42,30,.45)),url('+IMGSRC.bg_title+') center/cover';$('oface').src=IMGSRC.fbison;$('cface').src=IMGSRC.tame_s;
 const stageEl=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');
 const rnd=(a,b)=>a+Math.random()*(b-a),hyp=Math.hypot,clamp=(v,a,b)=>v<a?a:v>b?b:v,pick=a=>a[Math.random()*a.length|0];
 const FONT='900 ',FF='"M PLUS Rounded 1c",sans-serif',INK='#3A2A1E',CREAM='#FFF6E2';
@@ -1573,7 +1570,7 @@ function musPlay(k,t){if(muted)setSound(true);else S.click();audioInit();mus.for
 function musStop(silent){if(!mus.force)return;mus.force=null;mus.next=0;$('mnow').hidden=true;$('music').classList.remove('playing');if(!silent)musList()}
 function openMusic(){S.click();mus.force='off';$('mnow').hidden=true;$('music').classList.remove('playing');musList();show('music');mus.force='off'}
 $('rmusic').onclick=openMusic;$('mstop').onclick=()=>{S.click();mus.force='off';$('mnow').hidden=true;$('music').classList.remove('playing');musList()};
-$('mback').onclick=()=>{musStop(true);openRecs()};$('mhome').onclick=toTitle;$('ihome').onclick=toTitle;$('phome').onclick=toTitle;$('ctop').onclick=toTitle;
+$('mback').onclick=()=>{musStop(true);openRecs()};$('mhome').onclick=toTitle;$('ihome').onclick=()=>{toTitle();show('stages')};$('dmore').onclick=()=>{S.click();$('idet').hidden=false};$('idx').onclick=()=>{S.click();$('idet').hidden=true};$('phome').onclick=toTitle;$('ctop').onclick=toTitle;
 $('discimg').src=IMGSRC.disc;$('music').style.setProperty('--mbg','url('+IMGSRC.bg_music+')');$('recs').style.setProperty('--pbg','url('+IMGSRC.bg_title+')');
 
 function loadGame(d){init();G.ex=d.ex||{g:0,m:0,o:d.earned||0,b:0,r:0,l:0};G.rvL=d.rv||0;Object.assign(G,{t:d.t,money:d.money,earned:d.earned,unl:new Set(d.unl),done:new Set(d.done),pay:d.pay||{},wallLv:d.wallLv,perk:d.perk||{},bossPending:d.bossPending,cutLv:d.cutLv,bagLv:d.bagLv,ms:d.ms,flags:d.flags||{}});
@@ -1882,7 +1879,8 @@ function openSub(u){if(subEl)return;S.click();if(!muted){audioInit();try{AC.resu
 function titleSub(){if(!window.SM)return;try{const D=SM.load(),n=SM.ready(D),b=$('rsb').querySelector('i');SM.save(D);b.hidden=!n;b.textContent=n;const p=SM.pet(D),im=$('tpet');im.hidden=!p;if(p){im.src=SM.img(p.k,p.s);im.style.scale=SM.canFlip(p.k)&&!SM.RIGHT[p.k+'_'+p.s]?'-1 1':'1 1'}
  const w=mzBest(),ta=mzTA()[0];$('stg3t').textContent=ta||w?'ベスト '+[ta?fmtH(ta.t):'',w?'WAVE '+w:''].filter(Boolean).join('・'):'花を咲かせて、バイソンから守りぬく'}catch(e){}}
 $('rsb').onclick=()=>openSub('research.html');$('bxb').onclick=()=>openSub('research.html#box');$('stg3').onclick=()=>openSub('mizu.html');$('sim3').style.backgroundImage='url(mz_stage.webp)';$('sim3').style.backgroundPosition='50% 55%';
-{const _t=toTitle;toTitle=function(){const r=_t.apply(this,arguments);titleSub();return r};for(const k of['shome','rhome','mhome','ihome','phome','ctop'])$(k).onclick=toTitle;$('totitle').onclick=()=>toTitle();$('otitle').onclick=()=>adMaybe(toTitle);$('ctitle').onclick=()=>adMaybe(toTitle)}
+{const _t=toTitle;toTitle=function(){const r=_t.apply(this,arguments);titleSub();return r};for(const k of['shome','rhome','mhome','phome','ctop'])$(k).onclick=toTitle;$('totitle').onclick=()=>toTitle();$('otitle').onclick=()=>adMaybe(toTitle);$('ctitle').onclick=()=>adMaybe(toTitle)}
+try{if(sessionStorage.getItem('wara-back')=='stages'){sessionStorage.removeItem('wara-back');openStages()}}catch(e){}
 titleSub();setInterval(()=>{if(alive()&&G&&G.state=='title'&&!subEl)titleSub()},20000);
 /* 記録に「水やり」のタブ */
 {const rc=$('rch'),tb=document.createElement('button');tb.dataset.c='4';tb.textContent='3 水やり';const ft=rc.querySelector('[data-c="3"]');rc.insertBefore(tb,ft||null);
