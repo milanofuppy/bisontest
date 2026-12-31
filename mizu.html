@@ -996,7 +996,7 @@ function awMeet(p){const g=G.aw;if(g.q||!g.m||G.wave!=TA.end||p.ko>0||G.sk||G.st
 function vsSpot(p,b){const D=AW.vs.d,X=(p.x+b.x)/2,Y=(p.y+b.y)/2,k=-1,bank=(x,y)=>y<sy(x),ok=(x,y)=>x>44&&x<WALL-60&&y>110&&y<ly(x)-18&&Math.abs(y-sy(x))>SW2+18&&!(Math.abs(x-HOUSE.x)<HOUSE.w/2+48&&y>HOUSE.y-95&&y<HOUSE.y+45)&&!NPC.some(n=>hyp(n.x-x,n.y-y)<62)&&!trees.some(t=>hyp(t.x-x,t.y-y)<46);
  let r=null,z=1e9;for(let j=-24;j<=24;j++)for(let i=-24;i<=24;i++){const x=X+i*20,y=Y+j*20,d=hyp(i,j)*20;if(d>=z)continue;const c=d+(bank(x+k*D,y)==bank(p.x,p.y)?0:110);if(c<z&&ok(x+k*D,y)&&ok(x-k*D,y)&&ok(x-k*(D+AW.gap),y)&&bank(x-k*D,y)==bank(b.x,b.y)){z=c;r=[x+k*D,y,x-k*D,y]}}
  return r||[p.x,p.y,b.x,b.y]}
-/* クッション: 止まる→近づく→帯と字幕→白く光る→ムービー。飛ばしたり閉じたりしたら、そのまま結果へ */
+/* クッション: 止まる→近づく→帯と字幕→白く光る→ムービー。タップするとムービーへ進む。閉じたら、そのまま結果へ */
 function stepVs(d,dt){const p=G.p,b=G.en.find(e=>e.type=='boss'&&!e.dead&&!e.cp),V=AW.vs,o=d.c,on=k=>o<k&&d.c>=k;d.c+=dt;const q=clamp((d.c-V.m[0])/(V.m[1]-V.m[0]),0,1),k=q*q*(3-2*q),L=i=>d.f[i]+(d.o[i]-d.f[i])*k,mv=q>0&&q<1,/* 左右を入れかわるときは、よけて通る */ar=(d.f[0]>d.f[2])*Math.sin(k*Math.PI)*42;
  p.x=L(0);p.y=L(1)+ar;p.dir=d.o[2]>d.o[0]?1:-1;p.mv=mv?1:0;if(mv)p.anim+=dt;if(b){b.x=L(2);b.y=L(3)-ar;b.dir=-p.dir;b.vx=mv?-p.dir*60:0;b.vy=0}
  if(on(V.m[0]))SFX('vs2');if(on(V.m[1])&&b){shake=5;puff(p.x,p.y,'#EAD7A8',7);puff(b.x,b.y,'#EAD7A8',9)}if(on(V.s)){SFX('vs3');shake=7}if(on(V.w-.3))SFX('vs4');
@@ -1628,9 +1628,9 @@ function duOpen(){DU.skip=0;DU.i=0;DU.ct=-1;DU.st=0;DU.glow=0;const e=$('duel');
 /* もう終わりか。動画の時間に合わせて、効果音も鳴らす */
 function duelOver(d){if(DU.skip)return 1;if(DU.glow)return d.t>=DU.glow;const v=DU.v;if(!v||v.ended)return 1;const c=v.currentTime;while(DU.i<DUS.length&&c>=DUS[DU.i][0]){if(DU.bus&&c-DUS[DU.i][0]<.4)DUS[DU.i][1](DU.bus);DU.i++}if(c>DU.ct+.001){DU.ct=c;DU.st=d.t}else if(d.t-DU.st>1.5){if(c>.5)return 1;v.pause();duGlow()}return 0}
 function duClose(){duBus(0);stageEl.classList.remove('vson');$('duel').hidden=true;$('duel').className='';try{if(DU.v)DU.v.pause()}catch(e){}}
-$('duel').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(duCan())DU.skip=1});
-/* とばせるか。戦っている指がそのままふれて消えないように、出てすぐは受けない */
-const duCan=()=>!!(G&&G.duel)&&(G.duel.c!=null?G.duel.c>.5:G.duel.t>.25);
+$('duel').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!duCan())return;const d=G.duel;if(d.c!=null){/* クッション中は、ムービーに進むだけ */d.c=AW.vs.T;d.k=1}else DU.skip=1});
+/* とばせるか。戦っている指がそのままふれて消えないように、出てすぐは受けない。クッションをタップで進めた(k)あとは、続けてふれた指でムービーまで消えないように少し長く */
+const duCan=()=>!!(G&&G.duel)&&(G.duel.c!=null?G.duel.c>.5:G.duel.t>(G.duel.k?.6:.25));
 /* ===== 操作する手 ===== R=右手で動かす(必殺技のボタンは左) L=左右を入れかえる。一時停止と音のボタンは動かさない */
 const HK='wara-mizuyari-hand';let HAND='R';try{if(localStorage.getItem(HK)=='L')HAND='L'}catch(e){}
 function setHand(h){HAND=h;stageEl.classList.toggle('lh',h=='L');$('hand').textContent='操作する手: '+(h=='L'?'左':'右');EBK=BBK=''}
