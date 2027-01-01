@@ -627,7 +627,7 @@ const PK={
  tsuno:{r:330,f:80,fs:.1,fmax:2,w:150,ov:.1,back:5,ta:.9,td:.08,tm:.5},
  oji:{v:.2,s:.01,max:.3,p:.02,ov:.01,pmax:.15},
  todo:{cd:15,v:.45,x:1,s:.25,r:135,ta:.8,ts:.2,tr:.1,rm:1.9},
- kiyo:{cd:[20,1,12],t:5,rb:6,d:3.2,ov:.1,tn:.25,t0:.5,nm:4}};
+ kiyo:{cd:[20,1,12],t:5,rb:6,d:3.2,ov:.1,tn:.25,t0:.5,nm:4,f:.25,k:.5,w:4,hd:1}};
 const PM=Object.fromEntries(PETS.map(p=>[p.k,p]));
 /* 性格。ポケスリの性格と同じ組み合わせ(上がるもの, 下がるもの)
    sp=おてつだいスピード→体当たりの頻度 pw=げんき回復→体力 rg=食材確率→お土産の量 cd=スキル確率→スキルの伸びる部分(SKM) gr=EXP→WAVEごとの成長
@@ -1141,10 +1141,16 @@ function petHit(a,e,m=1){hurtB(e,petAtk()*m,'p');if(e.type!='boss'&&!e.mb)e.fln=
 function petPass(a){if(a.k!='star'&&a.k!='america')return;for(const e of G.en)if(!e.dead&&e.y>-10&&!(e.pt>G.t)&&hyp(e.x-a.x,e.y-a.y)<e.r+14){petHit(a,e);a.inv=Math.max(a.inv,.35)}}
 function petGift(a,p){const up=petUp()*nm('rg'),T=tankMax();if(a.k!='todo'&&p.tank<T-1&&!(p.ko>0)&&Math.random()<.5){p.tank=Math.min(T,p.tank+T*PB.water*up);fly('💧',a.x,a.y-34,p.x,p.y-46,.6);pop('お土産! 水',a.x,a.y-74,'#CDEBF6',14)}
  else{const v=Math.max(5,Math.round(FL.hima.c*(1+.045*(G.wave-1))*PB.coin*up));earn(v);fly('💰',a.x,a.y-34,p.x,p.y-46,.6);pop('お土産! +'+yen(v),a.x,a.y-74,'#FFE27A',14)}G.st.gift=(G.st.gift||0)+1;a.act=.4;SFX('coin')}
-function kiyoRun(a,dt,p){a.bg-=dt;const[,ov]=petCd(),dm=petAtk()*PK.kiyo.d*(1+PK.kiyo.ov*ov)*Math.pow(3/(1+a.cl.length),.7),L=G.en.filter(e=>!e.dead&&e.y>-10&&hyp(e.x-p.x,e.y-p.y)<230).sort((m,n)=>hyp(m.x-p.x,m.y-p.y)-hyp(n.x-p.x,n.y-p.y)).slice(0,1+a.cl.length),B=[a,...a.cl];
+/* 分身1匹が1秒にけずる量。n=自分もふくめた数 */
+const kiyoD=n=>petAtk()*PK.kiyo.d*(1+PK.kiyo.ov*petCd()[1])*Math.pow(3/n,.7),kiyoN=()=>3+Math.min(PK.kiyo.nm-2,Math.floor(PK.kiyo.tn*LV('pet')+PK.kiyo.t0+1e-6));
+function kiyoRun(a,dt,p){const dm=kiyoD(1+a.cl.length),L=G.en.filter(e=>!e.dead&&e.y>-10&&hyp(e.x-p.x,e.y-p.y)<230).sort((m,n)=>hyp(m.x-p.x,m.y-p.y)-hyp(n.x-p.x,n.y-p.y)).slice(0,1+a.cl.length),B=[a,...a.cl];/* 近くに敵がいない間は、残り時間をへらさない(a.hd=あと何秒まで止められるか) */if(!L.length&&a.hd>0)a.hd-=dt;else a.bg-=dt;
  B.forEach((c,i)=>{const e=L[i%Math.max(1,L.length)],X=e?e.x+(i-1)*e.r*.8:p.x+(i-1)*34,Y=e?e.y+6:p.y+14,d=hyp(X-c.x,Y-c.y);c.anim=(c.anim||0)+dt;c.mv=d>6;if(d>6){const v=Math.min(d,346*dt);c.x+=(X-c.x)/d*v;c.y+=(Y-c.y)/d*v;if(Math.abs(X-c.x)>4)c.dir=X>c.x?1:-1}
   if(e&&hyp(e.x-c.x,e.y-c.y)<e.r+34){hurtB(e,dm*dt,'w','p');if(i==0)push(e,e.x-c.x,e.y-c.y,14*dt);c.fx=(c.fx||0)-dt;if(c.fx<=0){c.fx=.38;fx('bite',e.x,e.y-e.h*.4,20,'#C98BEA',{d:.25});SFX('hit')}}});
  if(a.y>ly(a.x)-8)a.y=ly(a.x)-8;if(a.bg<=0){for(const c of a.cl)fx('glitch',c.x,c.y-26,36,'',{d:.6});a.cl=[];a.rb=PK.kiyo.rb;SFX('bug')}}
+/* きよわが増殖してよいか。近くの敵の体力の合計が、増殖1回でけずれる量の f 倍あって、それが k 秒つづいたら。
+   たまってから敵がいる間に待った秒数 a.rw で、だんだんゆるくなり、w 秒で「敵2匹」だけになる */
+function kiyoOk(a,L){const q=PK.kiyo,n=kiyoN(),H=L.reduce((s,e)=>s+e.hp,0),N=q.f*kiyoD(n)*n*q.t*SKM(),d=G.t-(a.rl??G.t);a.rl=G.t;if(d>1.5)a.c0=null;if(G.en.some(e=>!e.dead&&e.y>0))a.rw=(a.rw||0)+Math.min(d,1.5);
+ if(!(H>=N||L.length>1&&H>=N*(1-(a.rw||0)/q.w))){a.c0=null;return false}a.c0=a.c0??G.t;return G.t-a.c0>=q.k-1e-6}
 /* スキル。使う意味がないときは false を返して、とっておく */
 const PSK={
  normal(a,p){let T=null;for(const e of G.en)if(!e.dead&&e.y>-10&&hyp(e.x-a.x,e.y-a.y)<290&&hyp(e.x-p.x,e.y-p.y)<330&&(!T||e.hp>T.hp))T=e;if(!T||a.tk)return false;const[c,ov]=petCd();a.cd=c;a.tg=T;a.tk={t:0,ph:0,m:PK.normal.x*(1+PK.normal.ov*ov)*SKM()};pop('とっしん!',a.x,a.y-72,'#FFE27A',15);return true},
@@ -1159,7 +1165,7 @@ const PSK={
   a.cd=q.cd;for(const e of Z)sleepB(e,t);if(B){B.slw=t;pop('ふぁぁ…',B.x,B.y-B.h-20,'#E6DCFF',17)}a.act=.8;fx('cloud',a.x,a.y-20,R,'#F3EEFF',{d:.8});for(let i=0;i<3;i++)fx('fly',a.x,a.y-40,0,'',{x2:a.x+(i-1)*70,y2:a.y-60-(i%2)*20,e:'🎵',d:.7});pop('ねんねん〜♪',a.x,a.y-72,'#E6DCFF',14);SFX('sleep');return true},
  todo(a,p){const q=PK.todo,T=tankMax(),R=q.r*Math.min(q.rm,1+q.tr*petTr()),A=G.en.filter(e=>!e.dead&&e.y>-10&&hyp(e.x-a.x,e.y-a.y)<R),w=!(p.ko>0)&&p.tank<=T*(1-q.v);if(!w&&A.length<3)return false;a.cd=q.cd;const d=petAtk()*q.x*Math.max(.4,1+q.s*petSk()+q.ts*petTr())*SKM();for(const e of A)hurtB(e,d,'p');if(!(p.ko>0)&&p.tank<T){p.tank=Math.min(T,p.tank+T*q.v);for(let i=0;i<3;i++)fx('fly',a.x,a.y-34,0,'',{x2:p.x+(i-1)*13,y2:p.y-44,e:'💧',d:.4+i*.08})}
   a.act=.5;a.jp=.5;fx('ring',a.x,a.y-6,R,'#8FD6F0',{d:.55});puff(a.x,a.y-26,'#8FD0F0',16);if(R>q.r)for(let i=0;i<8;i++)fx('fly',a.x,a.y-30,0,'',{x2:a.x+Math.cos(i*.785)*R*.85,y2:a.y-6+Math.sin(i*.785)*R*.6,e:'💧',d:.4});pop('ぶるぶるっ!',a.x,a.y-72,'#CDEBF6',15);SFX('water');return true},
- kiyo(a,p){const L=G.en.filter(e=>!e.dead&&e.y>0&&hyp(e.x-p.x,e.y-p.y)<220),Q=L.find(e=>e.type=='boss');if(L.length<2&&!Q)return false;a.cd=petCd()[0];a.tk=a.tg=null;a.bg=PK.kiyo.t*SKM();a.cl=Array.from({length:2+Math.min(PK.kiyo.nm-2,Math.floor(PK.kiyo.tn*LV('pet')+PK.kiyo.t0+1e-6))},(_,i)=>({x:a.x+(i%2?14:-14)*(1+(i>>1)),y:a.y+2+(i>>1)*5,dir:i%2?-1:1}));fx('glitch',a.x,a.y-26,60,'',{d:.7});pop('増殖!!',a.x,a.y-74,'#E3B8FA',17);SFX('bug');
+ kiyo(a,p){const L=G.en.filter(e=>!e.dead&&e.y>0&&hyp(e.x-p.x,e.y-p.y)<220),Q=L.find(e=>e.type=='boss');if(!Q&&!kiyoOk(a,L))return false;a.c0=null;a.rw=0;a.hd=PK.kiyo.hd;a.cd=petCd()[0];a.tk=a.tg=null;a.bg=PK.kiyo.t*SKM();a.cl=Array.from({length:kiyoN()-1},(_,i)=>({x:a.x+(i%2?14:-14)*(1+(i>>1)),y:a.y+2+(i>>1)*5,dir:i%2?-1:1}));fx('glitch',a.x,a.y-26,60,'',{d:.7});pop('増殖!!',a.x,a.y-74,'#E3B8FA',17);SFX('bug');
   const c=L.filter(e=>e.type!='boss');const hit=Q&&!Q.lot&&Math.random()<MO().mq;if(Q)Q.lot=1;if(hit&&G.en.filter(e=>e.type=='boss'&&!e.dead).length<2){copyB(Q);ui('mq')}else if(c.length&&G.en.length<60&&Math.random()<.5)copyB(pick(c));return true}};
 const kamiD=()=>BT.n.hp*PK.kami.d;
 function stepPet(a,dt){const p=G.p,K=a.k,M=petHp();if(a.hp==null){a.hp=a.mh=M;a.inv=0;a.nh=9;a.tc=1;a.gf=rnd(20,35);a.cd=Math.min(a.cd||0,6)}if(a.mh!=M){a.hp=Math.min(M,a.hp*M/a.mh);a.mh=M}a.act-=dt;a.ht-=dt;a.inv-=dt;
