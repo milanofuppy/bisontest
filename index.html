@@ -376,7 +376,7 @@ button{font-family:var(--font);color:var(--ink)}
 </style>
 <style>html.pwa body{padding-top:22px}html.pwa #stage{height:calc(100dvh - 34px);width:min(calc(100vw - 12px),calc((100dvh - 34px)*.62))}</style><script>try{if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("pwa")}catch(e){}</script><style>#adov{position:absolute;inset:0;z-index:30;background:#000}#adov[hidden]{display:none}#adov iframe{width:100%;height:100%;border:0;display:block}</style></head>
 <body>
-<script src="smile.js"></script><script src="wsub.js"></script>
+<script src="smile.js"></script><script src="wsub.js"></script><script src="movie.js"></script>
 <div id="stage">
 <canvas id="cv" aria-label="草刈りバイソン。ドラッグでわらびーを動かす"></canvas>
 
@@ -402,7 +402,7 @@ button{font-family:var(--font);color:var(--ink)}
   <div class="logo"><img id="tpet" alt="" hidden><span class="outline">わらびーの</span><br><b class="outline">草刈りバイソン</b></div>
   <div class="btns"><button class="btn" id="start">はじめる</button><button class="btn sub" id="recbtn">記録</button></div>
   <button class="tbt" id="bxb"><svg viewBox="0 0 32 32" fill="none" stroke="#3A2A1E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h24v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#C98F55"/><path d="M4 12l3-7h18l3 7z" fill="#E4B87C"/><path d="M12 12v5h8v-5" fill="#FFF6E2"/></svg>ボックス</button><button class="tbt" id="rsb"><svg viewBox="0 0 32 32" fill="none" stroke="#3A2A1E" stroke-width="2.6" stroke-linecap="round"><circle cx="14" cy="14" r="10" fill="#FFF6E2"/><path d="M21.5 21.5l7 7" stroke-width="4.4"/><path d="M10.5 12.4v.6M17.5 12.4v.6" stroke-width="2.8"/><path d="M9.6 16.6q4.4 4.6 8.8 0"/></svg>リサーチ<i hidden></i></button>
-  <div class="ver">Ver.16.1 テスト版</div>
+  <div class="ver">Ver.17.0 テスト版</div>
   <button class="round" id="newsb" aria-label="おしらせ"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="#FFF6E2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><i></i></button>
 </div>
 
@@ -458,7 +458,7 @@ button{font-family:var(--font);color:var(--ink)}
   <div class="rsec">最速記録</div><div id="rbest"></div>
   <div class="rsec">クリアの記録</div><div class="rlist" id="rlist"></div><button class="btn sub rmore" id="rmore" hidden>さらに見る</button>
  </div>
- <div class="btns pbtns"><button class="btn" id="rrew" hidden>ごほうびを見る</button><button class="btn sub" id="rtips">📖 バイソンTips図鑑</button><button class="btn sub" id="rmusic">♪ わらびーのplaylist</button><button class="btn sub" id="rrank">🏆 最速記録ランキング</button></div>
+ <div class="btns pbtns"><button class="btn" id="rrew" hidden>ごほうびを見る</button><button class="btn sub" id="rtips">📖 バイソンTips図鑑</button><button class="btn sub" id="rmov">🎬 はじまりのムービー</button><button class="btn sub" id="rmusic">♪ わらびーのplaylist</button><button class="btn sub" id="rrank">🏆 最速記録ランキング</button></div>
 </div>
 <div class="layer page" id="tipz" hidden>
  <div class="phd"><button class="round" id="zback" aria-label="記録にもどる"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="outline">バイソンTips図鑑</span></div>
@@ -1593,7 +1593,7 @@ function goPage(u){try{if(G&&G.state=='play')saveGame()}catch(e){}try{sessionSto
  fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{window.__pg++;try{musBus&&musBus.disconnect();sfxBus&&sfxBus.disconnect()}catch(e){}document.open();document.write(t);document.close()}).catch(()=>{location.href=u})}
 function setPause(v){paused=v;if(v&&G.state=='play')$('ptips').innerHTML=tipHTML(pickTip());show(v?'pmenu':null);joy=null}
 let last=0;
-function loop(ts){if(!alive())return;if(SUBON>1){last=ts;requestAnimationFrame(loop);return}const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+function loop(ts){if(!alive())return;if(SUBON>1||window._mvon){last=ts;requestAnimationFrame(loop);return}const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
  if(G.state=='play'&&!paused){if(G.hs>0)G.hs-=dt;else update(dt);if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').classList.remove('on')}}
  if(G.state=='intro'){G.cam.x=HOME.x+Math.sin(ts/3000)*80;G.cam.y=HOME.y+100;G.t+=dt}
  if(G.state=='plan'){G.t+=dt;planTick(dt)}
@@ -1660,14 +1660,16 @@ $('pgo').onclick=()=>{if(G.state=='plan')startBattle()};
 function begin(){recFlush();$('recs').hidden=true;planT=-1;$('pcd').textContent='';S.click();$('saver').hidden=true;$('gallery').hidden=true;$('snd').classList.remove('hint');init();shownMoney=0;paused=false;mus.mood='calm';mus.step=0;show(null);clearSave();recStart();toast('WAVEは全部で'+LASTW+'回!草を刈って備えよう',3.4)}
 function toTitle(){recFlush();planT=-1;$('pcd').textContent='';if(G&&G.state=='play')saveGame();S.click();$('saver').hidden=true;$('gallery').hidden=true;init();G.state='title';paused=false;$('toast').classList.remove('on');show('title')}
 const PROTO=false;
-function openStages(){S.click();REC=recGet();$('stg2').classList.remove('locked');$('slock').hidden=true;$('stg2t').textContent='雪をかいて、冬のバイソンと女王に立ち向かう';$('snote').textContent='';show('stages')}
+function openStages(){S.click();if(!getSave())MV.ready('natsu');REC=recGet();$('stg2').classList.remove('locked');$('slock').hidden=true;$('stg2t').textContent='雪をかいて、冬のバイソンと女王に立ち向かう';$('snote').textContent='';show('stages')}
 $('sim1').style.backgroundImage='url('+IMGSRC.bg_intro+')';$('sim1').style.backgroundPosition='70% 88%';$('sim2').style.backgroundImage='url('+IMGSRC.bg_winter+')';$('sim2').style.backgroundPosition='70% 88%';
 $('shome').onclick=toTitle;
-$('stg2').onclick=()=>{S.click();goPage('winter.html')};$('stgft').onclick=()=>{S.click();goPage('ft.html')};(()=>{let sv=null,n=0,R=null;try{sv=localStorage.getItem('wara-kusakari-bison-save-ft');n=parseInt(localStorage.getItem('wara-kusakari-bison-ft-takes'))||(localStorage.getItem('wara-kusakari-bison-ft-used')?1:0);R=JSON.parse(localStorage.getItem('wara-kusakari-bison-rec-ft')||'null')}catch(e){}const em=document.querySelector('#stgft em'),bd=document.querySelector('#stgft .ftonce');
+/* 導入ムービー: はじめての1回だけ。とちゅうのセーブがあるときは流さない */
+const toIntro=()=>MV.first('natsu',()=>{show('intro');G.state='intro'}),hasSv=k=>{try{return!!localStorage.getItem(k)}catch(e){return false}};
+$('stg2').onclick=()=>{S.click();const f=()=>goPage('winter.html');hasSv('wara-kusakari-bison-save-w2')?f():MV.first('fuyu',f,{page:1})};$('stgft').onclick=()=>{S.click();goPage('ft.html')};(()=>{let sv=null,n=0,R=null;try{sv=localStorage.getItem('wara-kusakari-bison-save-ft');n=parseInt(localStorage.getItem('wara-kusakari-bison-ft-takes'))||(localStorage.getItem('wara-kusakari-bison-ft-used')?1:0);R=JSON.parse(localStorage.getItem('wara-kusakari-bison-rec-ft')||'null')}catch(e){}const em=document.querySelector('#stgft em'),bd=document.querySelector('#stgft .ftonce');
  if(sv){em.textContent='挑戦中!タップでつづきから';bd.textContent='挑戦中'}else{const b=R&&R.best;if(b){const t=b.t+(b.rv||0)*60;em.textContent='ベスト '+Math.floor(t/60)+'分'+String(Math.floor(t%60)).padStart(2,'0')+'秒'}bd.style.display=n?'':'none';if(n){const a=n%100,c=n%10;bd.textContent=n+((a>=11&&a<=13)?'th':c==1?'st':c==2?'nd':c==3?'rd':'th')+' TAKE'}}})();$('ftno').onclick=()=>{S.click();$('ftask').hidden=true};$('ftyes').onclick=()=>{S.click();$('ftask').hidden=true;goPage('ft.html')};
 $('start').onclick=openStages;
-$('stg1').onclick=()=>{S.click();$('recs').hidden=true;const d=getSave();if(d&&d.wave){$('continfo').textContent='WAVE '+(d.wave.n)+'/'+LASTW+' ・ プレイ時間 '+fmt(d.t)+' ・ ¥'+Math.round(d.money);show('cont')}else{show('intro');G.state='intro'}};
-$('cnew').onclick=()=>{S.click();clearSave();show('intro');G.state='intro'};
+$('stg1').onclick=()=>{S.click();$('recs').hidden=true;const d=getSave();if(d&&d.wave){$('continfo').textContent='WAVE '+(d.wave.n)+'/'+LASTW+' ・ プレイ時間 '+fmt(d.t)+' ・ ¥'+Math.round(d.money);show('cont')}else toIntro()};
+$('cnew').onclick=()=>{S.click();clearSave();toIntro()};
 $('cgo').onclick=()=>{S.click();const d=getSave();$('snd').classList.remove('hint');$('saver').hidden=true;$('gallery').hidden=true;try{loadGame(d);G.rv=d.rv||0}catch(e){clearSave();init()}shownMoney=G.money;paused=false;mus.mood='calm';mus.step=0;show(null);toast('つづきから再開!',2.2)};
 $('go').onclick=showPlan;$('retry').onclick=()=>adMaybe(begin);$('again').onclick=()=>adMaybe(begin);$('restart').onclick=begin;
 let _adNext=null;try{if(/adtest/.test(location.search))sessionStorage.setItem('wara-adtest','1')}catch(e){}
@@ -1860,6 +1862,8 @@ window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!='object')r
 document.addEventListener('click',e=>{const bt=e.target.closest&&e.target.closest('#ftmv [data-k]');if(!bt)return;S.click();const k=bt.dataset.k;if(!k){$('ftmv').hidden=true;return}try{sessionStorage.setItem('ft-demo',k)}catch(_){}goPage('ft.html')});
 
 
+$('rmov').onclick=()=>{S.click();$('mvls').hidden=false};document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#mvls [data-k]');if(!b)return;S.click();if(b.dataset.k)MV.play(b.dataset.k);else $('mvls').hidden=true});
+
 /* リサーチ用に、今日の結果を残す */
 {const pl=r=>{try{if(window.SM&&!G.test&&!G.demo&&!G.movie&&!G.replay)SM.play(r)}catch(e){}};const _c=recClear;recClear=function(){const t=G.t+(G.rv||0)*PEN;pl({st:'s1',ok:1,t:Math.round(t)});return _c.apply(this,arguments)};const _o=gameOver;gameOver=function(){pl({st:'s1',ok:0,p:Math.max(1,Math.min(99,Math.round((G.wave.cleared||0)/LASTW*100)))});return _o.apply(this,arguments)}}
 
@@ -1878,7 +1882,7 @@ function openSub(u){if(subEl)return;S.click();if(!muted){audioInit();try{AC.resu
  setTimeout(()=>{if(subEl===e&&!e.classList.contains('on')){let ok=0;try{ok=!!f.contentWindow.SM}catch(x){}if(ok)WARA.ready();else{e.remove();subEl=null;SUBON=0;toast('開けませんでした。もう一度おしてね',2.4);$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2400)}}},9000)}
 function titleSub(){if(!window.SM)return;try{const D=SM.load(),n=SM.ready(D),b=$('rsb').querySelector('i');SM.save(D);b.hidden=!n;b.textContent=n;const p=SM.pet(D),im=$('tpet');im.hidden=!p;if(p){im.src=SM.img(p.k,p.s);im.style.scale=SM.canFlip(p.k)&&!SM.RIGHT[p.k+'_'+p.s]?'-1 1':'1 1'}
  const w=mzBest(),ta=mzTA()[0];$('stg3t').textContent=ta||w?'ベスト '+[ta?fmtH(ta.t):'',w?'WAVE '+w:''].filter(Boolean).join('・'):'花を咲かせて、バイソンから守りぬく'}catch(e){}}
-$('rsb').onclick=()=>openSub('research.html');$('bxb').onclick=()=>openSub('research.html#box');$('stg3').onclick=()=>openSub('mizu.html');$('sim3').style.backgroundImage='url(mz_stage.webp)';$('sim3').style.backgroundPosition='50% 55%';
+$('rsb').onclick=()=>MV.first('kenkyu',()=>openSub('research.html'),{sub:1});$('bxb').onclick=()=>openSub('research.html#box');$('stg3').onclick=()=>{const f=()=>openSub('mizu.html');hasSv('wara-mizuyari-save')?f():MV.first('haru',f,{sub:1})};$('sim3').style.backgroundImage='url(mz_stage.webp)';$('sim3').style.backgroundPosition='50% 55%';
 {const _t=toTitle;toTitle=function(){const r=_t.apply(this,arguments);titleSub();return r};for(const k of['shome','rhome','mhome','phome','ctop'])$(k).onclick=toTitle;$('totitle').onclick=()=>toTitle();$('otitle').onclick=()=>adMaybe(toTitle);$('ctitle').onclick=()=>adMaybe(toTitle)}
 try{if(sessionStorage.getItem('wara-back')=='stages'){sessionStorage.removeItem('wara-back');openStages()}}catch(e){}
 titleSub();setInterval(()=>{if(alive()&&G&&G.state=='title'&&!subEl)titleSub()},20000);
@@ -2001,6 +2005,7 @@ function dtRecBtns(){const el=$('rdet');if(!el)return;if(typeof RCH!='undefined'
 
 }
 </script>
+<div class="ftask ftmv" id="mvls" hidden><div class="ftaskc"><b>はじまりのムービー</b><div class="ftmvb"><button class="btn" data-k="natsu">🌻 夏の村</button><button class="btn" data-k="fuyu">⛄ 冬の村</button><button class="btn" data-k="haru">🌸 春の村</button><button class="btn" data-k="kenkyu">😊 笑顔リサーチ</button><button class="btn sub" data-k="">もどる</button></div></div></div>
 <div class="ftask ftmv" id="ftmv" hidden><div class="ftaskc"><div class="ftt2"><span class="ftj">バイソン</span> F1RST TAKE</div><p>ムービーを見返す</p><div class="ftmvb"><button class="btn" data-k="rp-horn">📯 角笛ムービー</button><button class="btn" data-k="rp-stamp">🦬 大群ムービー</button><button class="btn" data-k="rp-logo">🎞 F1RST TAKE ロゴ</button><button class="btn sub" data-k="movie">🌑 お蔵入り「闇の玉」</button><button class="btn sub" data-k="">もどる</button></div></div></div>
 </body>
 </html>
