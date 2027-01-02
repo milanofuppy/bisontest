@@ -376,7 +376,7 @@ button{font-family:var(--font);color:var(--ink)}
 </style>
 <style>html.pwa body{padding-top:22px}html.pwa #stage{height:calc(100dvh - 34px);width:min(calc(100vw - 12px),calc((100dvh - 34px)*.62))}</style><script>try{if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("pwa")}catch(e){}</script><style>#adov{position:absolute;inset:0;z-index:30;background:#000}#adov[hidden]{display:none}#adov iframe{width:100%;height:100%;border:0;display:block}</style></head>
 <body>
-<script src="smile.js"></script><script src="wsub.js"></script><script src="movie.js"></script>
+<script src="tate.js"></script><script src="smile.js"></script><script src="wsub.js"></script><script src="movie.js"></script>
 <div id="stage">
 <canvas id="cv" aria-label="草刈りバイソン。ドラッグでわらびーを動かす"></canvas>
 
@@ -402,7 +402,7 @@ button{font-family:var(--font);color:var(--ink)}
   <div class="logo"><img id="tpet" alt="" hidden><span class="outline">わらびーの</span><br><b class="outline">草刈りバイソン</b></div>
   <div class="btns"><button class="btn" id="start">はじめる</button><button class="btn sub" id="recbtn">記録</button></div>
   <button class="tbt" id="bxb"><svg viewBox="0 0 32 32" fill="none" stroke="#3A2A1E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h24v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#C98F55"/><path d="M4 12l3-7h18l3 7z" fill="#E4B87C"/><path d="M12 12v5h8v-5" fill="#FFF6E2"/></svg>ボックス</button><button class="tbt" id="rsb"><svg viewBox="0 0 32 32" fill="none" stroke="#3A2A1E" stroke-width="2.6" stroke-linecap="round"><circle cx="14" cy="14" r="10" fill="#FFF6E2"/><path d="M21.5 21.5l7 7" stroke-width="4.4"/><path d="M10.5 12.4v.6M17.5 12.4v.6" stroke-width="2.8"/><path d="M9.6 16.6q4.4 4.6 8.8 0"/></svg>リサーチ<i hidden></i></button>
-  <div class="ver">Ver.17.0 テスト版</div>
+  <div class="ver">Ver.17.1 テスト版</div>
   <button class="round" id="newsb" aria-label="おしらせ"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="#FFF6E2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><i></i></button>
 </div>
 
@@ -479,6 +479,7 @@ button{font-family:var(--font);color:var(--ink)}
 <script>
 {
 const MYPAGE=window.__pg=(window.__pg||0)+1,alive=()=>window.__pg===MYPAGE;
+const setInterval=(f,t)=>{const i=window.setInterval(()=>alive()?f():clearInterval(i),t);return i};/* ページが変わったら、くり返しを止める */
 const IMGSRC={"wara": "img/16c36f66cc.webp", "bison": "img/6ae183ea09.webp", "bg_winter": "img/b9f71db666.webp", "doctor": "img/856984de5b.webp", "mira1": "img/6b40ee9b81.webp", "mira2": "img/e91a310997.webp", "awa": "img/01e81df629.webp", "wcard": "img/8b7f5a8e33.webp", "wmus": "img/6c77abfe8f.webp", "wchibi": "img/ea9bdc2913.webp", "c_mirafuy": "img/fddc4fb8d6.webp", "wsit": "img/24a5e4d4e4.webp", "c_mi2": "img/cb9fd915cd.webp", "s_rv2": "img/fdb739b84c.webp", "fbison": "img/ce0ce2dd61.webp", "c_awasuit": "img/d225c7bab6.webp", "c_pepelove": "img/a73b62f7d7.webp", "bg_title": "img/525f3cb821.webp", "c_pepef": "img/3b41d3b6fe.webp", "c_toxi": "img/c525d0c474.webp", "s_rv1": "img/5757f32e6a.webp", "c_lmira": "img/44dcd7ba60.webp", "c_awa3d": "img/000edb5626.webp", "w_rv3": "img/87b88b0aeb.webp", "dog_sit": "img/4816474150.webp", "c_goldeen": "img/35ec14872e.webp", "bg_intro": "img/e2fc63cd2d.webp", "w_rv1": "img/c5ecdc62f0.webp", "c_psy": "img/b7ed89609b.webp", "dog_lie": "img/986f2e7489.webp", "c_kecleon": "img/69d2014bd3.webp", "wgold": "img/2f77a96d6a.webp", "c_peperun": "img/bbf9018d63.webp", "c_mi1": "img/262667e8c4.webp", "blaze": "img/a23fdcab6d.webp", "c_awa2": "img/dc83dc8339.webp", "clerk": "img/6fdd692ee5.webp", "dog_run": "img/b5c7b9788e.webp", "tame_s": "img/2b6b27e184.webp", "bg_music": "img/b41e1e02df.webp", "disc": "img/75727b10eb.webp", "c_mirafu": "img/86a8b070ab.webp", "dog_up": "img/079ef08d6a.webp", "s_rv3": "img/e7b95ae3b6.webp", "c_mewbike": "img/7a16217cc9.webp", "potato": "img/ca09b00d92.webp", "pepeback": "img/df78b6128d.webp", "w_rv2": "img/a4aedb3999.webp", "c_wa": "img/beeec666c2.webp", "boss_froar": "img/14d47ba754.webp", "boss_walk": "img/66eff5df7e.webp", "boss_R": "img/92a9e22277.webp", "boss_stomp": "img/784da31fa1.webp", "boss_B": "img/17a976a8c9.webp", "boss_rear": "img/055d935d62.webp", "boss_L": "img/1e603d3a8c.webp", "boss_fwalk": "img/ede34c4ebe.webp", "boss_F": "img/f7f33199e2.webp"};
 const IMG={};for(const k in IMGSRC){IMG[k]=new Image();IMG[k].src=IMGSRC[k]}
 const $=id=>document.getElementById(id);
@@ -892,7 +893,7 @@ const sp=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.client
 cv.addEventListener('pointerdown',e=>{if(G&&G.state=='plan'){const[x,y]=sp(e);planTap(x,y);return}if(G&&G.state=='play'&&!paused){const[x,y]=sp(e);joy={id:e.pointerId,bx:x,by:y,x,y};G.flags.moved=1}});
 addEventListener('pointermove',e=>{if(joy&&e.pointerId==joy.id){const[x,y]=sp(e);joy.x=x;joy.y=y}});
 const up=e=>{if(joy&&e.pointerId==joy.id)joy=null};addEventListener('pointerup',up);addEventListener('pointercancel',up);
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1;if(e.key=='Escape'&&G&&G.state=='play')setPause(!paused)});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1;if(e.key=='Escape'&&G&&G.state=='play')setPause(!paused)});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 
 /* ================= helpers ================= */
 let toastT=0;function toast(m,d=2.6,warn){const t=$('toast');t.textContent=m;t.classList.add('on');t.classList.toggle('warn',!!warn);toastT=d}
@@ -1139,7 +1140,7 @@ function update(dt){
  const atHouse=G.bis.some(b=>b.atHouse);
  if(!atHouse&&!W.active)H.hp=Math.min(H.max,H.hp+2*dt);
  if(atHouse&&!G.flags.houseT){G.flags.houseT=1;S.alarm();toast('家が襲われてる!急いで戻れ!',2.4,1);setTimeout(()=>G&&(G.flags.houseT=0),9000)}
- if(G.houseInv>0)G.houseInv-=dt;if(H.hp<=0&&G.state=='play'){G.state='over';S.boom();setTimeout(revAsk,700)}
+ if(G.houseInv>0)G.houseInv-=dt;if(H.hp<=0&&G.state=='play'){G.state='over';saveDown();S.boom();setTimeout(revAsk,700)}
  // towers
  for(const t of G.towers){if(t.broken||t.kind=='d')continue;t.cd-=dt;if(t.cd>0)continue;const rng=t.kind=='w'?460:t.kind=='b'?400:320;let tg=null,bd=rng;for(const b of G.bis){if(b.dead)continue;const d=hyp(b.x-t.x,b.y-t.y);if(d<bd){bd=d;tg=b}}
   if(tg){t.cd=t.kind=='w'?1.2:t.kind=='b'?1.8:.85;t.aim=tg.x>t.x?1:-1;G.shots.push({x:t.x,y:t.y-(t.kind=='w'?140:t.kind=='b'?60:96),b:tg,r:0,k:t.kind,dm:t.kind=='w'?12+cnt()*2:t.kind=='b'?34+cnt()*4:8+cnt()*2});if(hyp(t.x-p.x,t.y-p.y)<420)(t.kind=='w'?S.arrow:S.zap)()}}
@@ -1512,12 +1513,14 @@ $('reward').onclick=()=>{S.click();RCH=1;openGallery()};$('gclose').onclick=()=>
 $('gall').onclick=async()=>{S.click();const fs=(galF[RCH]||[]).filter(Boolean);if(!(await shareFiles(fs))){toast('ここからは まとめて保存できないみたい。1枚ずつ長押しで保存してね',3.5)}};
 /* ---- save ---- */
 const SKEY='wara-kusakari-bison-save';
+/* 家がこわされた所の保存。閉じて続きから始めても、復活1回と数える */
+let _dn=0;function saveDown(){if(!G||G.test||G.demo||G.movie)return;const s=G.state;_dn=1;G.state='play';try{saveGame()}catch(e){}G.state=s;_dn=0}
 function saveGame(){if(G&&G.state=='play')recFlush();if(!G||G.state!='play')return;try{const W=G.wave,d={t:G.t,money:G.money,earned:G.earned,ex:G.ex,rv:G.rv||0,unl:[...G.unl],grow:Array.from(G.grow,v=>Math.round(v*50)),done:[...G.done],pay:G.pay,wallLv:G.wallLv,perk:G.perk,
  fence:G.fence.map(f=>[f.key,Math.round(f.hp),f.broken?1:0]),towers:G.towers.map(t=>[t.kind,t.x,t.y,Math.round(t.hp),t.max,t.broken?1:0]),helpers:G.helpers.map(h=>[h.k,h.sp,h.x|0,h.y|0]),dog:G.dog?[G.dog.x|0,G.dog.y|0]:null,
  house:G.house.hp,shops:[G.cg,G.cm].map(c=>[c.stock,c.pile,c.cashier?1:0,c.built?1:0]),grill:[G.grill.built?1:0,G.grill.inp,G.grill.out,G.grill.lv],clinic:G.clinic.built?1:0,
  wave:{n:W.n,t:W.t,active:W.active,q:W.q,side:W.side,side2:W.side2,cleared:W.cleared,warned:W.warned,boss:W.boss},c:[G.kills,G.cutN,G.hardN,G.soldG,G.soldY,G.faints,G.fixN],
- bossPending:G.bossPending,cutLv:G.cutLv,bagLv:G.bagLv,ms:G.ms,flags:G.flags,p:[G.p.x|0,G.p.y|0,Math.max(1,Math.round(G.p.hp)),G.p.stack.join('')],
- bis:G.bis.filter(b=>!b.dead).map(b=>[b.type,b.name,b.x|0,b.y|0,Math.round(b.hp),b.max,b.out?1:0,b.fs?b.fs.key:'']).concat(G.rvHold?G.rvHold.list.filter(b=>!b.dead).map(rvSaveRow):[]),drops:G.drops.map(m=>[m.x|0,m.y|0]),laps:(G.laps||[]).map(v=>v==null?null:r1(v)),at:Date.now()};
+ ct:G.clearT>0?G.clearT:0,bossPending:G.bossPending,cutLv:G.cutLv,bagLv:G.bagLv,ms:G.ms,flags:G.flags,p:[G.p.x|0,G.p.y|0,Math.max(1,Math.round(G.p.hp)),G.p.stack.join('')],
+ bis:G.bis.filter(b=>!b.dead).map(b=>[b.type,b.name,b.x|0,b.y|0,Math.round(b.hp),b.max,b.out?1:0,b.fs?b.fs.key:'']).concat(G.rvHold?G.rvHold.list.filter(b=>!b.dead).map(rvSaveRow):[]),drops:G.drops.map(m=>[m.x|0,m.y|0]),laps:(G.laps||[]).map(v=>v==null?null:r1(v)),at:Date.now()};if(_dn)d.dn=1;
  localStorage.setItem(SKEY,JSON.stringify(d))}catch(e){}}
 function getSave(){try{return JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){return null}}
 function clearSave(){try{localStorage.removeItem(SKEY)}catch(e){}}
@@ -1525,10 +1528,11 @@ function clearSave(){try{localStorage.removeItem(SKEY)}catch(e){}}
 const RKEY='wara-kusakari-bison-rec';
 function recGet(){try{const r=JSON.parse(localStorage.getItem(RKEY)||'null');if(r&&r.v==1)return r}catch(e){}return{v:1,playT:0,tries:0,clears:0,kills:0,inc:0,best:null,hist:[]}}
 let REC=recGet();
-function recPut(){try{localStorage.setItem(RKEY,JSON.stringify(REC))}catch(e){}}
+let recNg=0;const recRe=()=>{if(!recNg)REC=recGet()};
+function recPut(){try{localStorage.setItem(RKEY,JSON.stringify(REC))}catch(e){recNg=1}}
 function recFlush(){if(!G||G.fT==null)return;const dt=G.t-G.fT,dk=G.kills-G.fK,de=G.earned-G.fE;if(dt<=0&&dk<=0&&de<=0)return;
- REC.playT+=Math.max(0,dt);REC.kills+=Math.max(0,dk);REC.inc+=Math.max(0,de);G.fT=G.t;G.fK=G.kills;G.fE=G.earned;recPut()}
-function recStart(){G.fT=G.t;G.fK=G.kills;G.fE=G.earned;G.laps=[];REC.tries++;recPut();lapShow(null)}
+ recRe();REC.playT+=Math.max(0,dt);REC.kills+=Math.max(0,dk);REC.inc+=Math.max(0,de);G.fT=G.t;G.fK=G.kills;G.fE=G.earned;recPut()}
+function recStart(){G.fT=G.t;G.fK=G.kills;G.fE=G.earned;G.laps=[];recRe();REC.tries++;recPut();lapShow(null)}
 const r1=v=>Math.round(v*10)/10;
 const fmtT=s=>Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0');
 const fmtH=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+'時間'+m+'分':m+'分'+x+'秒'};
@@ -1538,7 +1542,7 @@ function lapShow(n){const e=$('lap');if(n==null){e.hidden=true;return}const t=G.
  e.hidden=false;e.className='';void e.offsetWidth;
  if(b==null){e.textContent='W'+n+' '+fmt(t);e.className='neu'}
  else{const d=t-b;if(d<0){e.textContent='✦W'+n+' '+fmtDiff(d);e.className='good';S.coin()}else{e.textContent='⚠W'+n+' '+fmtDiff(d);e.className='bad'}}}
-function recClear(){recFlush();const t=r1(G.t),rv=G.rv||0,prev=REC.best;G.laps[LASTW]=G.t;
+function recClear(){recFlush();recRe();const t=r1(G.t),rv=G.rv||0,prev=REC.best;G.laps[LASTW]=G.t;
  REC.clears++;REC.hist.push({d:Date.now(),t,inc:Math.round(G.earned),rv});if(REC.hist.length>3000)REC.hist.splice(0,REC.hist.length-3000);
  const sc=t+rv*PEN,nb=!prev||sc<recScore(prev);if(nb)REC.best={d:Date.now(),t,inc:Math.round(G.earned),rv,laps:G.laps.map(v=>v==null?null:r1(v))};recPut();
  return{nb,diff:prev?sc-recScore(prev):null}}
@@ -1587,10 +1591,10 @@ function loadGame(d){init();G.ex=d.ex||{g:0,m:0,o:d.earned||0,b:0,r:0,l:0};G.rvL
  const mw=muted;muted=true;for(const a of d.bis){const b=spawnBison(a[0],0);if(!b)continue;b.name=a[1];b.x=a[2];b.y=a[3];b.hp=a[4];b.max=a[5];b.out=!!a[6];b.fs=G.fence.find(f=>f.key==a[7])||pickSeg(b.fs.s,b.x,b.y)||b.fs}muted=mw;
  G.drops=d.drops.map(([x,y])=>({x,y,vx:0,vy:0,z:0,vz:0,t:1,claim:null}));
  G.solids=buildSolids();G.cam={x:P.x,y:P.y};updMission(true);
- G.laps=d.laps||[];G.fT=G.t;G.fK=G.kills;G.fE=G.earned;const ln=G.laps.length-1;lapShow(ln>0&&G.laps[ln]!=null?ln:null)}
+ G.laps=d.laps||[];G.fT=G.t;G.fK=G.kills;G.fE=G.earned;const ln=G.laps.length-1;lapShow(ln>0&&G.laps[ln]!=null?ln:null);if(d.wave.active&&d.wave.boss&&!(d.wave.q||[]).includes('boss')&&!d.bis.some(b=>b[0]=='boss')){/* 女王をたおした直後に閉じた */G.bossDead=true;G.clearT=d.ct||3}}
 addEventListener('pagehide',saveGame);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
 function goPage(u){try{if(G&&G.state=='play')saveGame()}catch(e){}try{sessionStorage.setItem('wara-snd',muted?'0':'1')}catch(e){}if(!muted){audioInit();if(AC&&AC.resume)AC.resume()}
- fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{window.__pg++;try{musBus&&musBus.disconnect();sfxBus&&sfxBus.disconnect()}catch(e){}document.open();document.write(t);document.close()}).catch(()=>{location.href=u})}
+ fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{window.__pg++;try{window.MV&&MV.stop&&MV.stop()}catch(e){}window._mvon=0;window._adk=0;try{musBus&&musBus.disconnect();sfxBus&&sfxBus.disconnect()}catch(e){}document.open();document.write(t);document.close()}).catch(()=>{location.href=u})}
 function setPause(v){paused=v;if(v&&G.state=='play')$('ptips').innerHTML=tipHTML(pickTip());show(v?'pmenu':null);joy=null}
 let last=0;
 function loop(ts){if(!alive())return;if(SUBON>1||window._mvon){last=ts;requestAnimationFrame(loop);return}const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
@@ -1668,9 +1672,9 @@ const toIntro=()=>MV.first('natsu',()=>{show('intro');G.state='intro'}),hasSv=k=
 $('stg2').onclick=()=>{S.click();const f=()=>goPage('winter.html');hasSv('wara-kusakari-bison-save-w2')?f():MV.first('fuyu',f,{page:1})};$('stgft').onclick=()=>{S.click();goPage('ft.html')};(()=>{let sv=null,n=0,R=null;try{sv=localStorage.getItem('wara-kusakari-bison-save-ft');n=parseInt(localStorage.getItem('wara-kusakari-bison-ft-takes'))||(localStorage.getItem('wara-kusakari-bison-ft-used')?1:0);R=JSON.parse(localStorage.getItem('wara-kusakari-bison-rec-ft')||'null')}catch(e){}const em=document.querySelector('#stgft em'),bd=document.querySelector('#stgft .ftonce');
  if(sv){em.textContent='挑戦中!タップでつづきから';bd.textContent='挑戦中'}else{const b=R&&R.best;if(b){const t=b.t+(b.rv||0)*60;em.textContent='ベスト '+Math.floor(t/60)+'分'+String(Math.floor(t%60)).padStart(2,'0')+'秒'}bd.style.display=n?'':'none';if(n){const a=n%100,c=n%10;bd.textContent=n+((a>=11&&a<=13)?'th':c==1?'st':c==2?'nd':c==3?'rd':'th')+' TAKE'}}})();$('ftno').onclick=()=>{S.click();$('ftask').hidden=true};$('ftyes').onclick=()=>{S.click();$('ftask').hidden=true;goPage('ft.html')};
 $('start').onclick=openStages;
-$('stg1').onclick=()=>{S.click();$('recs').hidden=true;const d=getSave();if(d&&d.wave){$('continfo').textContent='WAVE '+(d.wave.n)+'/'+LASTW+' ・ プレイ時間 '+fmt(d.t)+' ・ ¥'+Math.round(d.money);show('cont')}else toIntro()};
+$('stg1').onclick=()=>{S.click();$('recs').hidden=true;const d=getSave();if(d&&d.wave){$('continfo').textContent='WAVE '+(d.wave.n)+'/'+LASTW+' ・ プレイ時間 '+fmt(d.t)+' ・ ¥'+Math.round(d.money)+(d.dn?' ・ 家がこわされた所から(復活1回・+1分)':'');show('cont')}else toIntro()};
 $('cnew').onclick=()=>{S.click();clearSave();toIntro()};
-$('cgo').onclick=()=>{S.click();const d=getSave();$('snd').classList.remove('hint');$('saver').hidden=true;$('gallery').hidden=true;try{loadGame(d);G.rv=d.rv||0}catch(e){clearSave();init()}shownMoney=G.money;paused=false;mus.mood='calm';mus.step=0;show(null);toast('つづきから再開!',2.2)};
+$('cgo').onclick=()=>{S.click();const d=getSave();let dn=0;$('snd').classList.remove('hint');$('saver').hidden=true;$('gallery').hidden=true;try{loadGame(d);G.rv=d.rv||0;dn=d.dn}catch(e){clearSave();init()}shownMoney=G.money;paused=false;mus.mood='calm';mus.step=0;show(null);toast('つづきから再開!',2.2);if(dn)revGo()};
 $('go').onclick=showPlan;$('retry').onclick=()=>adMaybe(begin);$('again').onclick=()=>adMaybe(begin);$('restart').onclick=begin;
 let _adNext=null;try{if(/adtest/.test(location.search))sessionStorage.setItem('wara-adtest','1')}catch(e){}
 
@@ -1680,9 +1684,9 @@ function adDuck(on){window._adk=on;try{if(AC&&musBus){const t=AC.currentTime;mus
 function adMaybe(next){let T=0;try{T=sessionStorage.getItem('wara-adtest')=='1'}catch(e){}if(!T&&Math.random()>=.3){next();return}
  try{let n=0;try{n=+localStorage.getItem('wara-kusakari-bison-adn')||0;localStorage.setItem('wara-kusakari-bison-adn',String(n+1))}catch(e){}
  const k=['pote','bodi','renda','soap'][n%4];try{S.click()}catch(e){}let ov=document.getElementById('adov');if(!ov){ov=document.createElement('div');ov.id='adov';document.getElementById('stage').appendChild(ov)}
- ov.innerHTML='<iframe src="ad/index.html?embed=1&k='+k+'&snd='+(muted?0:1)+'&v='+Date.now()+'" title="広告" allow="autoplay"></iframe>';ov.hidden=false;_adNext=next;adDuck(1)}
+ ov.innerHTML='<iframe src="ad/index.html?embed=1&k='+k+'&snd='+(muted?0:1)+'&v='+Date.now()+'" title="広告" allow="autoplay"></iframe>';ov.hidden=false;_adNext=next;adDuck(1);clearTimeout(window._adw);window._adw=setTimeout(()=>window.postMessage({ad:'close'},'*'),15000)}
  catch(err){if(T){const d=document.createElement('div');d.textContent='AD ERR: '+err;d.style.cssText='position:fixed;left:0;right:0;top:40%;z-index:99;background:#fff;color:#c00;padding:10px;font-size:13px';document.body.appendChild(d);setTimeout(()=>d.remove(),6000)}next()}}
-window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!='object'||d.ad!='close'||!_adNext&&!document.getElementById('adov'))return;const a=document.getElementById('adov');if(a){a.hidden=true;a.innerHTML=''}adDuck(0);const f=_adNext;_adNext=null;if(f)f()});
+window.addEventListener('message',e=>{const d=e.data;if(d&&d.ad)clearTimeout(window._adw);if(!d||typeof d!='object'||d.ad!='close'||!_adNext&&!document.getElementById('adov'))return;const a=document.getElementById('adov');if(a){a.hidden=true;a.innerHTML=''}adDuck(0);const f=_adNext;_adNext=null;if(f)f()});
 $('totitle').onclick=()=>toTitle();$('otitle').onclick=()=>adMaybe(toTitle);$('ctitle').onclick=()=>adMaybe(toTitle);
 $('pause').onclick=()=>{S.click();setPause(true)};$('resume').onclick=()=>{S.click();setPause(false)};
 

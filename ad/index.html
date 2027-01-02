@@ -183,6 +183,6 @@ $('chev').onclick=()=>showEnd();
 $('mute').onclick=()=>{muted=!muted;setMute();syncMute()};
 document.querySelectorAll('.mb').forEach(b=>b.onclick=()=>open(b.dataset.k));
 const Q=new URLSearchParams(location.search),EMB=Q.get('embed')=='1';
-if(EMB){$('menu').style.display='none';document.getElementById('app').style.width='100%';muted=Q.get('snd')!='1';RW=Q.get('rw')=='1';if(RW){document.getElementById('app').classList.add('rw');try{parent.postMessage({ad:'ready'},'*')}catch(e){}}open(ADS[Q.get('k')]?Q.get('k'):'pote')}
+if(EMB){$('menu').style.display='none';document.getElementById('app').style.width='100%';muted=Q.get('snd')!='1';RW=Q.get('rw')=='1';if(RW)document.getElementById('app').classList.add('rw');try{parent.postMessage({ad:'ready'},'*')}catch(e){}open(ADS[Q.get('k')]?Q.get('k'):'pote')}
 </script>
 </body></html>
