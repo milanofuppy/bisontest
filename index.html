@@ -402,7 +402,7 @@ button{font-family:var(--font);color:var(--ink)}
   <div class="logo"><img id="tpet" alt="" hidden><span class="outline">わらびーの</span><br><b class="outline">草刈りバイソン</b></div>
   <div class="btns"><button class="btn" id="start">はじめる</button><button class="btn sub" id="recbtn">記録</button></div>
   <button class="tbt" id="bxb"><svg viewBox="0 0 32 32" fill="none" stroke="#3A2A1E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h24v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#C98F55"/><path d="M4 12l3-7h18l3 7z" fill="#E4B87C"/><path d="M12 12v5h8v-5" fill="#FFF6E2"/></svg>ボックス</button><button class="tbt" id="rsb"><svg viewBox="0 0 32 32" fill="none" stroke="#3A2A1E" stroke-width="2.6" stroke-linecap="round"><circle cx="14" cy="14" r="10" fill="#FFF6E2"/><path d="M21.5 21.5l7 7" stroke-width="4.4"/><path d="M10.5 12.4v.6M17.5 12.4v.6" stroke-width="2.8"/><path d="M9.6 16.6q4.4 4.6 8.8 0"/></svg>リサーチ<i hidden></i></button>
-  <div class="ver">Ver.17.1 テスト版</div>
+  <div class="ver">Ver.17.2 テスト版</div>
   <button class="round" id="newsb" aria-label="おしらせ"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="#FFF6E2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><i></i></button>
 </div>
 
@@ -1886,7 +1886,8 @@ function openSub(u){if(subEl)return;S.click();if(!muted){audioInit();try{AC.resu
  setTimeout(()=>{if(subEl===e&&!e.classList.contains('on')){let ok=0;try{ok=!!f.contentWindow.SM}catch(x){}if(ok)WARA.ready();else{e.remove();subEl=null;SUBON=0;toast('開けませんでした。もう一度おしてね',2.4);$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2400)}}},9000)}
 function titleSub(){if(!window.SM)return;try{const D=SM.load(),n=SM.ready(D),b=$('rsb').querySelector('i');SM.save(D);b.hidden=!n;b.textContent=n;const p=SM.pet(D),im=$('tpet');im.hidden=!p;if(p){im.src=SM.img(p.k,p.s);im.style.scale=SM.canFlip(p.k)&&!SM.RIGHT[p.k+'_'+p.s]?'-1 1':'1 1'}
  const w=mzBest(),ta=mzTA()[0];$('stg3t').textContent=ta||w?'ベスト '+[ta?fmtH(ta.t):'',w?'WAVE '+w:''].filter(Boolean).join('・'):'花を咲かせて、バイソンから守りぬく'}catch(e){}}
-$('rsb').onclick=()=>MV.first('kenkyu',()=>openSub('research.html'),{sub:1});$('bxb').onclick=()=>openSub('research.html#box');$('stg3').onclick=()=>{const f=()=>openSub('mizu.html');hasSv('wara-mizuyari-save')?f():MV.first('haru',f,{sub:1})};$('sim3').style.backgroundImage='url(mz_stage.webp)';$('sim3').style.backgroundPosition='50% 55%';
+$('rsb').onclick=()=>MV.first('kenkyu',()=>openSub('research.html'),{sub:1});$('bxb').onclick=()=>openSub('research.html#box');/* 春の村は、つれていくバイソンがいないと入れない(とちゅうのセーブがある人は、そのまま続きから)。ムービーより先に調べる */
+$('stg3').onclick=()=>{const f=()=>openSub('mizu.html');if(hasSv('wara-mizuyari-save'))return f();if(window.SM&&!SM.load().box.length){S.click();return SM.talk(['やあ、ノポリだよ。春の村には、バイソンを1匹つれていくんだ。','まだ1匹もいないみたいだね。まずは笑顔リサーチへ行こう。ぼくが案内するよ。'],null,$('stage'),[['笑顔リサーチへ',()=>$('rsb').onclick()],['もどる',()=>S.click()]])}MV.first('haru',f,{sub:1})};$('sim3').style.backgroundImage='url(mz_stage.webp)';$('sim3').style.backgroundPosition='50% 55%';
 {const _t=toTitle;toTitle=function(){const r=_t.apply(this,arguments);titleSub();return r};for(const k of['shome','rhome','mhome','phome','ctop'])$(k).onclick=toTitle;$('totitle').onclick=()=>toTitle();$('otitle').onclick=()=>adMaybe(toTitle);$('ctitle').onclick=()=>adMaybe(toTitle)}
 try{if(sessionStorage.getItem('wara-back')=='stages'){sessionStorage.removeItem('wara-back');openStages()}}catch(e){}
 titleSub();setInterval(()=>{if(alive()&&G&&G.state=='title'&&!subEl)titleSub()},20000);
@@ -1896,7 +1897,7 @@ titleSub();setInterval(()=>{if(alive()&&G&&G.state=='title'&&!subEl)titleSub()},
  openRecs=function(){if(RCH!=4){tb.classList.remove('on');const r=_or.apply(this,arguments);[...rc.children].slice(0,2).forEach((x,i)=>x.textContent=['1 草刈り','2 雪かき'][i]);return r}
   S.click();rc.hidden=false;for(const x of rc.children)x.classList.toggle('on',+x.dataset.c==4);const A=mzTA(),L=mzRec(),a=A[0],b=L[0],nm=k=>window.SM&&SM.KM[k]?SM.KM[k].n:'';
   $('rstats').innerHTML=stats([['タイムアタック',a?fmtH(a.t):'-'],['そのときのペット',a?nm(a.p)+(a.nat?' <small>('+a.nat+')</small>':''):'-'],['サバイバル',b?'WAVE '+b.w:'-'],['そのときのペット',b?nm(b.p)+(b.nat?' <small>('+b.nat+')</small>':''):'-']]);
-  secs().forEach(e=>e.style.display='none');const ls=(h,L,v)=>'<p class="rnone" style="margin:10px 0 4px;font-weight:900">'+h+(L.length?'':'<br>まだ記録がないよ')+'</p>'+(L.length?'<div class="rlist open">'+L.slice(0,10).map((e,i)=>'<div class="rrow'+(i?'':' top')+'"><span>'+(i+1)+' '+nm(e.p)+'</span><b>'+v(e)+'</b><span>'+fmtD(e.d).slice(5,10)+'</span></div>').join('')+'</div>':'');$('rbest').innerHTML=ls('タイムアタック(10WAVE)',A,e=>fmtH(e.t)+(e.rv?'<small>復活'+e.rv+'</small>':''))+ls('サバイバル',L,e=>'WAVE '+e.w);$('rrew').hidden=true;show('recs')}}
+  secs().forEach(e=>e.style.display='none');const ls=(h,L,v)=>'<p class="rnone" style="margin:10px 0 4px;font-weight:900">'+h+(L.length?'':'<br>まだ記録がないよ')+'</p>'+(L.length?'<div class="rlist open">'+L.slice(0,10).map((e,i)=>'<div class="rrow'+(i?'':' top')+'"><span>'+(i+1)+' '+nm(e.p)+'</span><b>'+v(e)+'</b><span>'+fmtD(e.d).slice(5,10)+'</span></div>').join('')+'</div>':'');$('rbest').innerHTML=ls('タイムアタック(10WAVE)',A,e=>fmtH(e.t)+(e.rv?'<small>復活'+e.rv+'</small>':''))+ls('サバイバル',L,e=>'WAVE '+e.w+(e.c!=null?' <small>'+fmtH(e.c)+'</small>':''));$('rrew').hidden=true;show('recs')}}
 
 const DT_TEST=0;
 /* ================= くわしい結果(WAVEごとのタイム・お金・分布図・女王戦) ================= */
